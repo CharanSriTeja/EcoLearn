@@ -297,4 +297,88 @@ router.post('/login/student', async (req, res) => {
   }
 });
 
+// ===============================================
+//         UNIFIED LOGIN
+// ===============================================
+
+// @route   POST /api/auth/login
+// @desc    Unified login for any user type
+// @access  Public
+router.post('/login', async (req, res) => {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ message: 'Please provide email and password.' });
+  }
+
+  try {
+    // 1. Check Student Collection
+    let student = await Student.findOne({ email });
+    if (student) {
+      const isMatch = await bcrypt.compare(password, student.password);
+      if (isMatch) {
+        // --- STREAK LOGIC FOR STUDENT ---
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        let updatedStreak = student.streak || 0;
+        
+        if (student.lastActive) {
+          const lastActiveDate = new Date(student.lastActive);
+          const lastActiveDay = new Date(lastActiveDate.getFullYear(), lastActiveDate.getMonth(), lastActiveDate.getDate());
+          const diffTime = today - lastActiveDay;
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+          
+          if (diffDays === 1) updatedStreak += 1;
+          else if (diffDays > 1) updatedStreak = 1;
+        } else {
+          updatedStreak = 1;
+        }
+
+        student.streak = updatedStreak;
+        student.lastActive = now;
+        await student.save();
+
+        const payload = { user: { id: student.id, role: 'student' } };
+        return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '5h' }, (err, token) => {
+          if (err) throw err;
+          return res.json({ token, role: 'student' });
+        });
+      }
+    }
+
+    // 2. Check Teacher Collection
+    let teacher = await Teacher.findOne({ email });
+    if (teacher) {
+      const isMatch = await bcrypt.compare(password, teacher.password);
+      if (isMatch) {
+        const payload = { user: { id: teacher.id, role: 'teacher', name: teacher.name, school: teacher.school } };
+        return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '5h' }, (err, token) => {
+          if (err) throw err;
+          return res.json({ token, role: 'teacher' });
+        });
+      }
+    }
+
+    // 3. Check School Admin Collection (maps email to adminEmail)
+    let school = await School.findOne({ adminEmail: email });
+    if (school) {
+      const isMatch = await bcrypt.compare(password, school.password);
+      if (isMatch) {
+        const payload = { user: { id: school.id, schoolName: school.schoolName, role: 'school_admin' } };
+        return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '5h' }, (err, token) => {
+          if (err) throw err;
+          return res.json({ token, role: 'school_admin' });
+        });
+      }
+    }
+
+    // 4. If nothing matched
+    return res.status(400).json({ message: 'Invalid Credentials' });
+
+  } catch (error) {
+    console.error('Unified login error:', error.message);
+    res.status(500).json({ message: 'Server error during login.' });
+  }
+});
+
 module.exports = router;

@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import api from '../../utils/api'; // Use the centralized api instance
 import UserContext from '../../context/UserContext'; // Import the context
 import styles from './LoginForm.module.css';
@@ -7,8 +7,6 @@ import styles from './LoginForm.module.css';
 const LoginForm = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const role = searchParams.get('role') || 'student';
 
   // Get the refresh function from the context
   const { refreshStudentData } = useContext(UserContext);
@@ -19,9 +17,7 @@ const LoginForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const loginUrl = role === 'student' 
-      ? '/auth/login/student' 
-      : '/auth/login/teacher';
+    const loginUrl = '/auth/login'; // Unified login endpoint
     
     try {
       const response = await api.post(loginUrl, formData); // Use 'api' instance
@@ -32,9 +28,16 @@ const LoginForm = () => {
       // 2. CRUCIAL: Await the user data refresh
       await refreshStudentData();
       
-      // 3. Now navigate to the dashboard
+      // 3. Now navigate to the appropriate dashboard based on returned role
+      const role = response.data.role;
       alert('Login successful!');
-      navigate(role === 'student' ? '/student-dashboard' : '/teacher-dashboard');
+      if (role === 'school_admin') {
+          navigate('/school-dashboard');
+      } else if (role === 'teacher') {
+          navigate('/teacher-dashboard');
+      } else {
+          navigate('/student-dashboard');
+      }
 
     } catch (error) {
       const errorMessage = error.response?.data?.message || 'Please check your credentials.';
