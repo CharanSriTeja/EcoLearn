@@ -43,7 +43,7 @@ const FloatingChatbot = () => {
 
       // Make a POST request to YOUR backend endpoint
       const response = await axios.post(
-        'http://localhost:5000/api/chat',
+        `${import.meta.env.VITE_API_BASE_URL}/chat`,
         { message: currentInput }, // Send the user's message in the request body
         {
           headers: {

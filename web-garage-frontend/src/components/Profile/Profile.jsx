@@ -68,7 +68,7 @@ const Profile = () => {
       if (token) {
         axios.defaults.headers.common['x-auth-token'] = token;
         try {
-          const res = await axios.get('http://localhost:5000/api/profile');
+          const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/profile`);
           const userData = {
             ...res.data,
             category: res.data.educationType
@@ -92,7 +92,7 @@ const Profile = () => {
   const handleSave = async () => {
     try {
       const dataToSave = { ...editData, educationType: editData.category };
-      const res = await axios.put('http://localhost:5000/api/profile', dataToSave);
+      const res = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/profile`, dataToSave);
       const updatedData = { ...res.data, category: res.data.educationType };
       setProfileData(updatedData);
       setEditData(updatedData);

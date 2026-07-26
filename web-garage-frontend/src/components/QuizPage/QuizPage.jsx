@@ -411,7 +411,7 @@ useEffect(() => {
 const fetchQuizQuestions = async () => {
   setIsLoading(true);
   try {
-    const response = await axios.get('http://localhost:5000/api/quiz/generate');
+    const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/quiz/generate`);
 
     if (response.data && Array.isArray(response.data) && response.data.length > 0) {
       

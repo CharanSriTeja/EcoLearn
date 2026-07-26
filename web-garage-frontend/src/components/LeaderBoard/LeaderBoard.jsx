@@ -26,9 +26,9 @@ const Leaderboard = () => {
       setLoading(true);
       try {
         // Fetch all student data for the leaderboard in one go
-        const studentsPromise = axios.get('http://localhost:5000/api/leaderboard');
+        const studentsPromise = axios.get(`${import.meta.env.VITE_API_BASE_URL}/leaderboard`);
         // Fetch the list of schools for the filter dropdown
-        const schoolsPromise = axios.get('http://localhost:5000/api/schools');
+        const schoolsPromise = axios.get(`${import.meta.env.VITE_API_BASE_URL}/schools`);
 
         // Wait for both API calls to complete
         const [studentsRes, schoolsRes] = await Promise.all([studentsPromise, schoolsPromise]);

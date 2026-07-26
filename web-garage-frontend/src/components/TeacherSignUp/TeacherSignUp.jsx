@@ -22,7 +22,7 @@ const TeacherSignUp = () => {
     const fetchSchools = async () => {
       try {
         // This route is already working in your schoolRoutes.js
-        const response = await axios.get('http://localhost:5000/api/schools');
+        const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/schools`);
         setSchools(response.data);
       } catch (err) {
         console.error("Failed to fetch schools:", err);
@@ -47,7 +47,7 @@ const TeacherSignUp = () => {
     }
 
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/register/teacher', formData);
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/auth/register/teacher`, formData);
       alert(response.data.message);
       navigate('/login?role=teacher');
     } catch (error) {

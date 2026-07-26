@@ -70,7 +70,7 @@ const StudentDashboard = () => {
         setTasksLoading(true);
         try {
           const token = localStorage.getItem('token') || localStorage.getItem('userToken');
-          const response = await axios.get(`http://localhost:5000/api/tasks/student/${studentData._id}`, {
+          const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/tasks/student/${studentData._id}`, {
             headers: { 'x-auth-token': token }
           });
           setAssignedTasks(response.data);
@@ -93,7 +93,7 @@ const StudentDashboard = () => {
     if (studentData?.school && studentData?._id) {
       const fetchRank = async () => {
         try {
-          const response = await axios.get(`http://localhost:5000/api/leaderboard?school=${studentData.school}`);
+          const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/leaderboard?school=${studentData.school}`);
           const leaderboard = response.data;
           const index = leaderboard.findIndex(s => s.id === studentData._id);
           if (index !== -1) {
@@ -125,7 +125,7 @@ const StudentDashboard = () => {
     }
     const token = localStorage.getItem('token') || localStorage.getItem('userToken');
     try {
-      await axios.post('http://localhost:5000/api/submissions', {
+      await axios.post(`${import.meta.env.VITE_API_BASE_URL}/submissions`, {
         taskId: submittingTask._id,
         content: submissionContent
       }, {

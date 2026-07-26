@@ -17,7 +17,7 @@ const NotificationsPage = () => {
         setLoading(true);
         try {
           const token = localStorage.getItem('token') || localStorage.getItem('userToken');
-          const response = await axios.get(`http://localhost:5000/api/tasks/student/${studentData._id}`, {
+          const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/tasks/student/${studentData._id}`, {
             headers: { 'x-auth-token': token }
           });
           

@@ -955,7 +955,7 @@ const SchoolSignUp = ({ onSuccess }) => {
             };
 
             // Post the COMPLETE payload to the CORRECT /register/school endpoint.
-            const response = await axios.post('http://localhost:5000/api/auth/register/school', payload);
+            const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/auth/register/school`, payload);
             
             alert('School registration successful! Please log in.');
             onSuccess('login'); // Switch to the login view
@@ -1028,7 +1028,7 @@ const SchoolLogin = ({ onSuccess, onSignUp }) => {
                 password: formData.password
           };
         // 1. Make the actual login request to the backend
-        const response = await axios.post('http://localhost:5000/api/auth/login/school', payload);
+        const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/auth/login/school`, payload);
         
         console.log('Server Login Response:', response.data); // You will now see this in the console
 
@@ -1148,7 +1148,7 @@ useEffect(() => {
         };
 
         // 3. Make the API call with the correct header
-        const res = await axios.get('http://localhost:5000/api/dashboard/school-data', config);
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/dashboard/school-data`, config);
         setDashboardData(res.data);
 
       } catch (err) {

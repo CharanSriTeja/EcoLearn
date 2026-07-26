@@ -43,7 +43,7 @@ const StudentSignUp = () => {
     // Now, fetch the mentors for the new school
     if (schoolName) {
       setMentorLoading(true);
-      axios.get(`http://localhost:5000/api/teacher?schoolName=${encodeURIComponent(schoolName)}`)
+      axios.get(`${import.meta.env.VITE_API_BASE_URL}/teacher?schoolName=${encodeURIComponent(schoolName)}`)
         .then(res => setAvailableMentors(res.data))
         .catch(() => setError('Could not load teachers.'))
         .finally(() => setMentorLoading(false));
@@ -63,7 +63,7 @@ const StudentSignUp = () => {
     // Now, fetch the classes for the new mentor
     if (mentorId) {
       setClassLoading(true);
-      axios.get(`http://localhost:5000/api/classes/teacher/${mentorId}`)
+      axios.get(`${import.meta.env.VITE_API_BASE_URL}/classes/teacher/${mentorId}`)
         .then(res => setAvailableClasses(res.data))
         .catch(() => setError('Could not load classes.'))
         .finally(() => setClassLoading(false));
@@ -73,7 +73,7 @@ const StudentSignUp = () => {
 
   // 1. Fetch schools on initial component load
   useEffect(() => {
-    axios.get('http://localhost:5000/api/schools')
+    axios.get(`${import.meta.env.VITE_API_BASE_URL}/schools`)
       .then(response => {
         setAvailableSchools(response.data);
       })
@@ -93,7 +93,7 @@ const StudentSignUp = () => {
     }
     
     setMentorLoading(true);
-    axios.get(`http://localhost:5000/api/teacher?schoolName=${encodeURIComponent(formData.school)}`)
+    axios.get(`${import.meta.env.VITE_API_BASE_URL}/teacher?schoolName=${encodeURIComponent(formData.school)}`)
       .then(response => {
         setAvailableMentors(response.data);
       })
@@ -116,7 +116,7 @@ const StudentSignUp = () => {
     }
     
     setClassLoading(true);
-    axios.get(`http://localhost:5000/api/classes/teacher/${formData.mentor}`)
+    axios.get(`${import.meta.env.VITE_API_BASE_URL}/classes/teacher/${formData.mentor}`)
       .then(response => {
         setAvailableClasses(response.data);
       })
@@ -146,7 +146,7 @@ const StudentSignUp = () => {
   console.log('Submitting form with this data:', formData);
   try {
     // The formData now correctly includes school, mentor, and classId
-    await axios.post('http://localhost:5000/api/auth/register/student', formData);
+    await axios.post(`${import.meta.env.VITE_API_BASE_URL}/auth/register/student`, formData);
     alert('Student account created successfully!');
     navigate('/login?role=student');
   } catch (error) {

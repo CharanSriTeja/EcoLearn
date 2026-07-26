@@ -38,13 +38,13 @@ const TeacherDashboard = () => {
       
       try {
         // Fetch the teacher's profile and their associated classes
-        const profileRes = await axios.get('http://localhost:5000/api/profile', {
+        const profileRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/profile`, {
           headers: { 'x-auth-token': token }
         });
         setTeacher(profileRes.data);
         const teacherSchool = profileRes.data.school;
 
-        const classesRes = await axios.get(`http://localhost:5000/api/classes?school=${teacherSchool}`, {
+        const classesRes = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/classes?school=${teacherSchool}`, {
           headers: { 'x-auth-token': token }
         });
         setClasses(classesRes.data);
@@ -89,7 +89,7 @@ const TeacherDashboard = () => {
       if (taskId) {
         // Edit existing task
         const payload = { ...taskData };
-        const res = await axios.put(`http://localhost:5000/api/tasks/${taskId}`, payload, {
+        const res = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/tasks/${taskId}`, payload, {
           headers: { 'x-auth-token': token }
         });
         const updatedTask = res.data;
@@ -107,7 +107,7 @@ const TeacherDashboard = () => {
       } else {
         // Create new task
         const payload = { ...taskData, classId: selectedClass._id };
-        const res = await axios.post('http://localhost:5000/api/tasks', payload, {
+        const res = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/tasks`, payload, {
           headers: { 'x-auth-token': token }
         });
         const savedTask = res.data;
@@ -132,7 +132,7 @@ const TeacherDashboard = () => {
     if (!window.confirm("Are you sure you want to delete this task?")) return;
     const token = localStorage.getItem('token');
     try {
-      await axios.delete(`http://localhost:5000/api/tasks/${taskId}`, {
+      await axios.delete(`${import.meta.env.VITE_API_BASE_URL}/tasks/${taskId}`, {
         headers: { 'x-auth-token': token }
       });
       const updatedClasses = classes.map(c => {
@@ -158,7 +158,7 @@ const TeacherDashboard = () => {
     try {
       const config = { headers: { 'x-auth-token': token } };
       const payload = { name: classData.name };
-      const response = await axios.post('http://localhost:5000/api/classes', payload, config);
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/classes`, payload, config);
       const newClassFromServer = response.data;
 
       setClasses(prevClasses => [...prevClasses, newClassFromServer]);
@@ -171,7 +171,7 @@ const TeacherDashboard = () => {
   const handleUpdateSubmission = async (submissionId, status, score = null, feedback = '') => {
     const token = localStorage.getItem('token');
     try {
-      const res = await axios.put(`http://localhost:5000/api/submissions/${submissionId}`, { status, score, feedback }, {
+      const res = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/submissions/${submissionId}`, { status, score, feedback }, {
         headers: { 'x-auth-token': token }
       });
       const updatedSub = res.data;
