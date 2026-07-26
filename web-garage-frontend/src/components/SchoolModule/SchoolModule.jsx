@@ -171,7 +171,9 @@ const styles = {
     color: '#cbd5e1',
     cursor: 'pointer',
     transition: 'all 0.2s ease-in-out',
-    borderLeft: '4px solid transparent',
+    borderLeftWidth: '4px',
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'transparent',
     fontSize: '0.95rem',
     fontWeight: '500'
   },
@@ -895,7 +897,7 @@ const DashboardContent = ({ schoolName, stats, teachers, leaderboard }) => {
                   <span>#{index + 1}</span>
                 </td>
                 <td style={styles.tableCell}>{student.name}</td>
-                <td style={styles.tableCell}>{(student.totalPoints || 0).toLocaleString()}</td>
+                <td style={styles.tableCell}>{(student.ecoPoints || 0).toLocaleString()}</td>
               </tr>
             ))}
           </tbody>
@@ -1208,10 +1210,24 @@ useEffect(() => {
               <Users size={24} />
               Teachers Management
             </h3>
-            <p style={{ color: '#64748b', fontSize: '1.1rem' }}>
-              Comprehensive teacher management functionality will be implemented here. 
-              This will include adding, editing, and managing teacher profiles, assignments, and performance tracking.
-            </p>
+            <table style={styles.table}>
+              <thead>
+                <tr>
+                  <th style={styles.tableHeaderCell}>Name</th>
+                  <th style={styles.tableHeaderCell}>Email</th>
+                  <th style={styles.tableHeaderCell}>Subject</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dashboardData.teachers && dashboardData.teachers.map((teacher) => (
+                  <tr key={teacher._id}>
+                    <td style={styles.tableCell}>{teacher.name}</td>
+                    <td style={styles.tableCell}>{teacher.email}</td>
+                    <td style={styles.tableCell}>{teacher.subject || 'N/A'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         );
       case 'students':
@@ -1221,10 +1237,24 @@ useEffect(() => {
               <User size={24} />
               Students Management
             </h3>
-            <p style={{ color: '#64748b', fontSize: '1.1rem' }}>
-              Advanced student management system will be available here.
-              Features will include student enrollment, progress tracking, and eco-point management.
-            </p>
+            <table style={styles.table}>
+              <thead>
+                <tr>
+                  <th style={styles.tableHeaderCell}>Name</th>
+                  <th style={styles.tableHeaderCell}>Email</th>
+                  <th style={styles.tableHeaderCell}>Total Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dashboardData.students && dashboardData.students.map((student) => (
+                  <tr key={student._id}>
+                    <td style={styles.tableCell}>{student.name}</td>
+                    <td style={styles.tableCell}>{student.email}</td>
+                    <td style={styles.tableCell}>{(student.ecoPoints || 0).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         );
       case 'leaderboard':
@@ -1234,10 +1264,26 @@ useEffect(() => {
               <Award size={24} />
               School Leaderboard
             </h3>
-            <p style={{ color: '#64748b', fontSize: '1.1rem' }}>
-              Detailed leaderboard with advanced filtering and analytics will be implemented here.
-              This will show comprehensive student rankings and achievements.
-            </p>
+            <table style={styles.table}>
+              <thead>
+                <tr>
+                  <th style={styles.tableHeaderCell}>Rank</th>
+                  <th style={styles.tableHeaderCell}>Student</th>
+                  <th style={styles.tableHeaderCell}>Eco Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dashboardData.leaderboard && dashboardData.leaderboard.map((student, index) => (
+                  <tr key={student._id}>
+                    <td style={styles.tableCell}>
+                      <span>#{index + 1}</span>
+                    </td>
+                    <td style={styles.tableCell}>{student.name}</td>
+                    <td style={styles.tableCell}>{(student.ecoPoints || 0).toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         );
       case 'profile':

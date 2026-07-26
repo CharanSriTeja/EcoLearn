@@ -2,8 +2,6 @@ const express = require('express');
 const router = express.Router();
 const auth = require('../middleware/authMiddleware');
 const Class = require('../models/Class');
-// --- THIS IS THE FIX ---
-// You must import the Teacher model to use it.
 const Teacher = require('../models/Teacher'); 
 
 // @route   POST /api/classes
@@ -55,17 +53,29 @@ router.get('/teacher/:teacherId', async (req, res) => {
 // @desc    Get all classes for a specific school
 // @access  Private
 router.get('/', auth, async (req, res) => {
-    try {
-        const schoolName = req.query.school;
-        if (!schoolName) {
-            return res.status(400).json({ msg: 'School name is required.' });
-        }
-        const classes = await Class.find({ schoolName: schoolName }).populate('students', 'name');
-        res.json(classes);
-    } catch (err) {
-        console.error(err.message);
-        res.status(500).send('Server Error');
+  try {
+    const schoolName = req.query.school;
+    if (!schoolName) {
+      return res.status(400).json({ msg: 'School name query is required.' });
     }
+
+    // --- THE FIX IS HERE ---
+    // Use .populate() to replace the student IDs with actual student documents.
+    // We select only the '_id' and 'name' fields to keep the data payload small.
+    // Added filter for `teacher: req.user.id` so a teacher only sees their own classes.
+    const classes = await Class.find({ schoolName: schoolName, teacher: req.user.id })
+      .populate('students', '_id name')
+      .populate('tasks')
+      .populate({
+        path: 'submissions',
+        populate: { path: 'student', select: 'name _id' }
+      });
+      
+    res.json(classes);
+  } catch (err) {
+    console.error('Error fetching classes with students:', err.message);
+    res.status(500).send('Server Error');
+  }
 });
 
 module.exports = router;

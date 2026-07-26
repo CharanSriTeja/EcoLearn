@@ -3,6 +3,7 @@ const router = express.Router();
 const auth = require('../middleware/authMiddleware'); // 1. Import the middleware
 const Task = require('../models/Task');
 const Teacher = require('../models/Teacher'); // Import Teacher to verify role
+const Class = require('../models/Class'); // Import Class to update task references
 
 // @route   POST api/tasks
 // @desc    Create a new task
@@ -32,6 +33,12 @@ router.post('/', auth, async (req, res) => { // 2. Add 'auth' middleware here
     });
 
     const savedTask = await newTask.save();
+    
+    // Add task to the Class
+    await Class.findByIdAndUpdate(classId, {
+      $push: { tasks: savedTask._id }
+    });
+
     res.status(201).json(savedTask);
   } catch (err) {
     console.error(err.message);
@@ -55,10 +62,69 @@ router.get('/student/:studentId', auth, async (req, res) => { // 5. Also protect
     const tasks = await Task.find({ assignedTo: studentId });
 
     if (!tasks || tasks.length === 0) {
-      return res.status(404).json({ msg: 'No tasks found for this student' });
+      return res.json([]);
     }
 
     res.json(tasks);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server Error');
+  }
+});
+
+// @route   PUT api/tasks/:id
+// @desc    Update a task
+// @access  Private (Teacher Only)
+router.put('/:id', auth, async (req, res) => {
+  const { title, description, dueDate, points, assignedTo } = req.body;
+
+  try {
+    let task = await Task.findById(req.params.id);
+    if (!task) return res.status(404).json({ msg: 'Task not found' });
+
+    // Verify teacher owns the task
+    if (task.teacher.toString() !== req.user.id) {
+      return res.status(401).json({ msg: 'Not authorized to edit this task' });
+    }
+
+    const updatedTask = await Task.findByIdAndUpdate(
+      req.params.id,
+      { $set: { title, description, dueDate, points, assignedTo } },
+      { new: true }
+    );
+
+    res.json(updatedTask);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server Error');
+  }
+});
+
+// @route   DELETE api/tasks/:id
+// @desc    Delete a task
+// @access  Private (Teacher Only)
+router.delete('/:id', auth, async (req, res) => {
+  try {
+    const task = await Task.findById(req.params.id);
+    if (!task) return res.status(404).json({ msg: 'Task not found' });
+
+    // Verify teacher owns the task
+    if (task.teacher.toString() !== req.user.id) {
+      return res.status(401).json({ msg: 'Not authorized to delete this task' });
+    }
+
+    const classId = task.classId;
+
+    await Task.findByIdAndDelete(req.params.id);
+
+    // Remove task from class
+    if (classId) {
+      await Class.findByIdAndUpdate(classId, {
+        $pull: { tasks: req.params.id }
+      });
+    }
+
+    res.json({ msg: 'Task removed' });
   } catch (err) {
     console.error(err.message);
     res.status(500).send('Server Error');

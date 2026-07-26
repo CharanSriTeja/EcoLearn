@@ -17,7 +17,7 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 router.get('/generate', async (req, res) => {
   let rawText = ''; // Define rawText here to access it in the catch block
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
     const prompt = `
         Generate a list of 10 UNIQUE multiple-choice quiz questions about environmental science and sustainability. 
 

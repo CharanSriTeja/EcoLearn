@@ -45,7 +45,7 @@ exports.generateChatResponse = async (req, res) => {
 
     // --- If not a greeting and not in cache, call the Gemini API ---
     console.log('>>> No greeting or cache hit. Calling Gemini API...');
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
     const prompt = `You are "EcoGuide", a helpful and friendly AI assistant for an environmental education platform.
     Your audience is students. Your goal is to answer their questions about ecology, conservation, climate change, recycling, sustainability, and related topics.
     Follow these rules:

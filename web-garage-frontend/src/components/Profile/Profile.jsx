@@ -1,32 +1,33 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Edit, Save, X, Camera, User } from 'lucide-react';
+import { Edit, Save, X, Camera, User, ArrowLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 const Profile = () => {
   // Styles object from your original code
   const styles = {
     profileContainer: { maxWidth: '600px', margin: '2rem auto', padding: '1rem', fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" },
-    profileCard: { background: 'linear-gradient(135deg, #f0f9f0 0%, #e8f5e8 100%)', borderRadius: '20px', padding: '2rem', boxShadow: '0 8px 32px rgba(46, 125, 50, 0.15)', border: '1px solid rgba(76, 175, 80, 0.2)', transition: 'all 0.3s ease' },
-    header: { textAlign: 'center', marginBottom: '2rem', color: '#2e7d32' },
-    title: { fontSize: '1.8rem', fontWeight: '600', margin: '0', background: 'linear-gradient(135deg, #2e7d32, #4caf50)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' },
+    profileCard: { background: 'white', borderRadius: '12px', padding: '2rem', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)', border: '1px solid #e5e7eb', transition: 'all 0.3s ease' },
+    header: { textAlign: 'center', marginBottom: '2rem', color: '#1f2937' },
+    title: { fontSize: '1.8rem', fontWeight: '700', margin: '0', color: '#1f2937' },
     profileImageSection: { display: 'flex', justifyContent: 'center', marginBottom: '2rem' },
     imageContainer: { position: 'relative', display: 'inline-block' },
-    profileImage: { width: '120px', height: '120px', borderRadius: '50%', objectFit: 'cover', border: '4px solid #4caf50', boxShadow: '0 4px 16px rgba(76, 175, 80, 0.3)', transition: 'all 0.3s ease' },
-    defaultAvatar: { width: '120px', height: '120px', borderRadius: '50%', backgroundColor: '#81c784', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '4px solid #4caf50', boxShadow: '0 4px 16px rgba(76, 175, 80, 0.3)' },
-    cameraButton: { position: 'absolute', bottom: '0', right: '0', background: '#4caf50', color: 'white', border: 'none', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 8px rgba(76, 175, 80, 0.4)', transition: 'all 0.3s ease' },
+    profileImage: { width: '120px', height: '120px', borderRadius: '50%', objectFit: 'cover', border: '4px solid #10b981', boxShadow: '0 4px 16px rgba(16, 185, 129, 0.2)', transition: 'all 0.3s ease' },
+    defaultAvatar: { width: '120px', height: '120px', borderRadius: '50%', backgroundColor: '#6ee7b7', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '4px solid #10b981', boxShadow: '0 4px 16px rgba(16, 185, 129, 0.2)' },
+    cameraButton: { position: 'absolute', bottom: '0', right: '0', background: '#10b981', color: 'white', border: 'none', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 8px rgba(16, 185, 129, 0.4)', transition: 'all 0.3s ease' },
     hiddenInput: { display: 'none' },
     formGrid: { display: 'grid', gap: '1.5rem' },
     fieldGroup: { display: 'flex', flexDirection: 'column' },
-    label: { fontSize: '0.9rem', fontWeight: '600', color: '#2e7d32', marginBottom: '0.5rem' },
-    input: { padding: '0.75rem 1rem', border: '2px solid #c8e6c9', borderRadius: '10px', fontSize: '1rem', transition: 'all 0.3s ease', backgroundColor: 'white', outline: 'none' },
-    inputFocus: { borderColor: '#4caf50', boxShadow: '0 0 0 3px rgba(76, 175, 80, 0.1)' },
-    select: { padding: '0.75rem 1rem', border: '2px solid #c8e6c9', borderRadius: '10px', fontSize: '1rem', backgroundColor: 'white', cursor: 'pointer', outline: 'none', transition: 'all 0.3s ease' },
-    displayValue: { padding: '0.75rem 1rem', backgroundColor: '#f1f8e9', border: '2px solid transparent', borderRadius: '10px', fontSize: '1rem', color: '#2e7d32', minHeight: '1.25rem' },
+    label: { fontSize: '0.9rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' },
+    input: { padding: '0.75rem 1rem', border: '1px solid #d1d5db', borderRadius: '8px', fontSize: '1rem', transition: 'all 0.2s ease', backgroundColor: 'white', outline: 'none' },
+    inputFocus: { borderColor: '#10b981', boxShadow: '0 0 0 3px rgba(16, 185, 129, 0.1)' },
+    select: { padding: '0.75rem 1rem', border: '1px solid #d1d5db', borderRadius: '8px', fontSize: '1rem', backgroundColor: 'white', cursor: 'pointer', outline: 'none', transition: 'all 0.2s ease' },
+    displayValue: { padding: '0.75rem 1rem', backgroundColor: '#f9fafb', border: '1px solid transparent', borderRadius: '8px', fontSize: '1rem', color: '#1f2937', minHeight: '1.25rem' },
     buttonGroup: { display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2rem' },
-    button: { display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1.5rem', border: 'none', borderRadius: '25px', fontSize: '1rem', fontWeight: '600', cursor: 'pointer', transition: 'all 0.3s ease', textTransform: 'none' },
-    editButton: { background: 'linear-gradient(135deg, #4caf50, #66bb6a)', color: 'white', boxShadow: '0 4px 16px rgba(76, 175, 80, 0.3)' },
-    saveButton: { background: 'linear-gradient(135deg, #2e7d32, #4caf50)', color: 'white', boxShadow: '0 4px 16px rgba(76, 175, 80, 0.3)' },
-    cancelButton: { background: 'linear-gradient(135deg, #757575, #9e9e9e)', color: 'white', boxShadow: '0 4px 16px rgba(117, 117, 117, 0.3)' },
+    button: { display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1.5rem', border: 'none', borderRadius: '8px', fontSize: '1rem', fontWeight: '600', cursor: 'pointer', transition: 'all 0.2s ease', textTransform: 'none' },
+    editButton: { background: '#10b981', color: 'white', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' },
+    saveButton: { background: '#10b981', color: 'white', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' },
+    cancelButton: { background: '#f3f4f6', color: '#374151', boxShadow: '0 2px 4px rgba(0, 0, 0, 0.05)' },
     buttonHover: { transform: 'translateY(-2px)', boxShadow: '0 6px 20px rgba(76, 175, 80, 0.4)' },
     // NECESSARY CHANGE: Style for centering the spinner
     spinnerContainer: { display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }
@@ -59,6 +60,7 @@ const Profile = () => {
   
   const fileInputRef = useRef(null);
   const categories = ['School', 'College','UG','PG'];
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchProfileData = async () => {
@@ -143,6 +145,14 @@ const Profile = () => {
       {/* NECESSARY CHANGE: Inject the styles into the document head */}
       <style>{componentStyles}</style>
       <div style={styles.profileContainer} className="profileContainer">
+        
+        {/* Back Button */}
+        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '1.5rem' }}>
+          <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#6b7280', fontSize: '1rem', padding: 0, fontWeight: '500' }}>
+            <ArrowLeft size={20} /> Back to Dashboard
+          </button>
+        </div>
+
         <div style={styles.profileCard}>
           <div style={styles.header}>
             <h1 style={styles.title}>Student Profile</h1>

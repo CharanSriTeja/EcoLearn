@@ -41,6 +41,7 @@ import EcoSustainableLiving from './components/EcoSustainableLiving/EcoSustainab
 import Leaderboard from './components/LeaderBoard/LeaderBoard.jsx';
 import Chatbot from './components/ChatBot/ChatBot.jsx';
 import TeacherSignUp from './components/TeacherSignUp/TeacherSignUp.jsx';
+import NotificationsPage from './components/NotificationsPage/NotificationsPage.jsx';
 
 function App() {
   return (
@@ -58,6 +59,8 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route path="/student-dashboard" element={<StudentDashboard />} />
         <Route path="/teacher-dashboard" element={<TeacherDashboard />} />
+        <Route path="/school-dashboard" element={<SchoolModule />} />
+        <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/student/leaderboard" element={<Leaderboard />}/>
         <Route path="/student/quiz" element={<QuizPage />} />

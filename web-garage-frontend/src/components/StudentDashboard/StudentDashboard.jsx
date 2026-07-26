@@ -3,21 +3,22 @@ import {
   Trophy, Zap, BookOpen, Users, Award, Leaf, Recycle, Calendar, 
   ExternalLink, CheckCircle, Lock, Target, TrendingDown, Home, 
   User, Settings, LogOut, Bell, Menu, X, Puzzle, Brain, 
-  HelpCircle, Search, Trash2, Sun,MessageCircle, Send, Minimize2 
+  HelpCircle, Search, Trash2, Sun,MessageCircle, Send, Minimize2, AlertTriangle
 } from 'lucide-react';
 import styles from './StudentDashboard.module.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import ChatBot from '../../components/ChatBot/ChatBot.jsx';
 // 1. Import the context
 import UserContext from '../../context/UserContext.jsx'; 
 
 // --- Define constants OUTSIDE the component ---
 const allGames = [
-  { name: 'Eco Puzzle', link: '/student/puzzle', icon: <Puzzle size={20} />, level: 'School', color: 'blue' },
-  { name: 'Memory Game', link: '/student/memory', icon: <Brain size={20} />, level: 'School', color: 'green' },
+  { name: 'Eco Puzzle', link: '/student/puzzle', icon: <Puzzle size={20} />, level: 'College', color: 'blue' },
+  { name: 'Memory Game', link: '/student/memory', icon: <Brain size={20} />, level: 'College', color: 'green' },
   { name: 'Word Search', link: '/student/wordsearch', icon: <Search size={20} />, level: 'School', color: 'blue' },
   { name: 'Matching Game', link: '/student/matching', icon: <Puzzle size={20} />, level: 'School', color: 'yellow' },
-  { name: 'Sorting Game', link: '/student/sorting', icon: <Trash2 size={20} />, level: 'School', color: 'red' },
+  { name: 'Sorting Game', link: '/student/sorting', icon: <Trash2 size={20} />, level: 'College', color: 'red' },
   { name: 'Eco Bingo', link: '/student/bingo', icon: <Trophy size={20} />, level: 'School', color: 'emerald' },
   { name: 'Wildlife Match', link: '/student/wildlife', icon: <Award size={20} />, level: 'School', color: 'violet' },
   { name: 'Garden Planner', link: '/student/garden', icon: <Home size={20} />, level: 'School', color: 'rose' },
@@ -54,22 +55,30 @@ const StudentDashboard = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [studyTaskCompleted, setStudyTaskCompleted] = useState(false);
   
+  const navigate = useNavigate();
   const [assignedTasks, setAssignedTasks] = useState([]);
   const [tasksLoading, setTasksLoading] = useState(true);
+  const [studentRank, setStudentRank] = useState(0);
+  
+  // Submission State
+  const [submittingTask, setSubmittingTask] = useState(null);
+  const [submissionContent, setSubmissionContent] = useState('');
+
   useEffect(() => {
     if (studentData?._id) { // Only fetch if we have the student's ID
       const fetchTasks = async () => {
         setTasksLoading(true);
         try {
-          const response = await fetch(`/api/tasks/student/${studentData._id}`);
-          if (!response.ok) {
-            throw new Error('Could not fetch tasks.');
-          }
-          const data = await response.json();
-          setAssignedTasks(data);
+          const token = localStorage.getItem('token') || localStorage.getItem('userToken');
+          const response = await axios.get(`http://localhost:5000/api/tasks/student/${studentData._id}`, {
+            headers: { 'x-auth-token': token }
+          });
+          setAssignedTasks(response.data);
         } catch (error) {
           console.error("Error fetching tasks:", error);
-          // Optionally set an error state to show in the UI
+          if (error.response && error.response.status === 404) {
+             setAssignedTasks([]); // No tasks is fine, empty array
+          }
         } finally {
           setTasksLoading(false);
         }
@@ -78,6 +87,74 @@ const StudentDashboard = () => {
       fetchTasks();
     }
   }, [studentData]);
+
+  // Fetch Leaderboard for Rank
+  useEffect(() => {
+    if (studentData?.school && studentData?._id) {
+      const fetchRank = async () => {
+        try {
+          const response = await axios.get(`http://localhost:5000/api/leaderboard?school=${studentData.school}`);
+          const leaderboard = response.data;
+          const index = leaderboard.findIndex(s => s.id === studentData._id);
+          if (index !== -1) {
+            setStudentRank(index + 1);
+          }
+        } catch (err) {
+          console.error("Failed to fetch leaderboard for rank", err);
+        }
+      };
+      fetchRank();
+    }
+  }, [studentData]);
+
+  // Compute Notifications
+  const dueTodayTasks = useMemo(() => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return assignedTasks.filter(task => {
+      const d = new Date(task.dueDate);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime() === today.getTime();
+    });
+  }, [assignedTasks]);
+
+  const handleTaskSubmit = async () => {
+    if (!submissionContent.trim()) {
+      alert("Please enter some text for your submission.");
+      return;
+    }
+    const token = localStorage.getItem('token') || localStorage.getItem('userToken');
+    try {
+      await axios.post('http://localhost:5000/api/submissions', {
+        taskId: submittingTask._id,
+        content: submissionContent
+      }, {
+        headers: { 'x-auth-token': token }
+      });
+      alert('Task submitted successfully!');
+      setSubmittingTask(null);
+      setSubmissionContent('');
+      // Optionally remove task from assignedTasks or mark as submitted
+    } catch (err) {
+      console.error(err);
+      alert('Failed to submit task. Try again.');
+    }
+  };
+
+  // Compute Environmental Impact
+  const impactStats = useMemo(() => {
+    const points = studentData?.ecoPoints || 0;
+    const co2 = (points * 0.15).toFixed(1);
+    const plastic = (points * 0.05).toFixed(1);
+    return {
+      co2Saved: co2,
+      treesPlanted: Math.floor(co2 / 20) || 1, // at least 1 for motivation, or keep it real
+      plasticReduced: plastic,
+      bottlesDiverted: Math.floor(plastic / 0.02) || 5,
+      weeklyGoal: Math.min(100, Math.floor((points % 100) / 100 * 100)) || 0 // simple placeholder progress
+    };
+  }, [studentData?.ecoPoints]);
+
   // 3. Use `useMemo` to efficiently filter games only when studentData changes
   const availableGames = useMemo(() => {
     if (!studentData?.educationType) return [];
@@ -137,15 +214,17 @@ const StudentDashboard = () => {
               <Trophy size={18} />
               <span>Challenges</span>
             </button>
-            <button className={styles['nav-link']}>
+            <button onClick={() => navigate('/notifications')} className={styles['nav-link']}>
               <Bell size={18} />
               <span>Notifications</span>
+              {dueTodayTasks.length > 0 && <span className={styles['notification-badge']}>{dueTodayTasks.length}</span>}
             </button>
           </div>
 
           <div className={styles['nav-actions']}>
-            <button className={styles['nav-icon-btn']}>
+            <button onClick={() => navigate('/notifications')} className={styles['nav-icon-btn']}>
               <Bell size={20} />
+              {dueTodayTasks.length > 0 && <span className={styles['notification-dot']}></span>}
             </button>
             <Link to="/profile" className={styles['nav-icon-btn']}>
               <User size={20} />
@@ -213,7 +292,15 @@ const StudentDashboard = () => {
                   Welcome back, <span className={styles['welcome-name']}>{studentData.name}</span>! 
                   <span className={styles['wave-emoji']}>🌱</span>
                 </h1>
-                <p className={styles['welcome-subtitle']}>Ready to make a difference today?</p>
+                <p className={styles['welcome-subtitle']}>
+                  Ready to make a difference today? You are currently ranked #{studentRank > 0 ? studentRank : '-'} in your school!
+                </p>
+                {studentData?.streak > 0 && (
+                  <div className={styles['streak-badge']} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255, 255, 255, 0.2)', padding: '6px 12px', borderRadius: '100px', backdropFilter: 'blur(10px)', marginTop: '0.5rem', width: 'fit-content' }}>
+                    <span style={{ fontSize: '1.2rem' }}>🔥</span>
+                    <span style={{ fontWeight: 'bold', fontSize: '1rem' }}>{studentData.streak} Day Streak!</span>
+                  </div>
+                )}
               </div>
               <div className={styles['level-progress']}>
                 <div className={styles['level-info']}>
@@ -266,7 +353,7 @@ const StudentDashboard = () => {
               <Trophy className={styles['stat-icon']} />
             </div>
             <div className={styles['stat-content']}>
-              <div className={styles['stat-number']}>#{Math.floor(Math.random() * 50) + 1}</div>
+              <div className={styles['stat-number']}>#{studentRank || '-'}</div>
               <div className={styles['stat-label']}>Rank</div>
             </div>
           </div>
@@ -352,34 +439,36 @@ const StudentDashboard = () => {
         <div id="challenges-section" className={styles['section-card']}>
           <h3 className={styles['section-title']}>
             <Calendar size={24} color="#059669" /> Teacher-Assigned Tasks
-            {!studyTaskCompleted && <Lock size={16} color="#9ca3af" />}
           </h3>
-          {!studyTaskCompleted ? (
-            <div className={styles['locked-section']}>
-              <Lock className={styles['lock-icon']} />
-              <p className={styles['locked-text']}>Complete your study task to unlock challenges!</p>
-            </div>
-          ) : tasksLoading ? (
-            <p>Loading your tasks...</p> // Loading indicator
-          ) : assignedTasks.length === 0 ? (
-            <p>No tasks have been assigned by your teacher yet.</p> // Empty state
-          ) : (
-            <div className={styles['tasks-grid']}>
-              {assignedTasks.map((task) => (
-                <div key={task._id} className={styles['task-card']}>
-                  <h4 className={styles['task-title']}>{task.title}</h4>
-                  <p className={styles['task-description']}>{task.description}</p>
-                  <div className={styles['task-footer']}>
-                    <span className={styles['task-deadline']}>
-                      Due: {new Date(task.dueDate).toLocaleDateString()}
-                    </span>
-                    <span className={styles['task-points']}>+{task.points} pts</span>
+          <div className={styles['tasks-grid']}>
+              {tasksLoading ? (
+                <p>Loading tasks...</p>
+              ) : assignedTasks.length > 0 ? (
+                assignedTasks.map((task) => (
+                  <div key={task._id} className={styles['task-card']}>
+                    <div className={styles['task-icon-wrapper']}>
+                      <Award size={20} className={styles['task-icon']} />
+                    </div>
+                    <div className={styles['task-content']}>
+                      <h4>{task.title}</h4>
+                      <p>{task.description}</p>
+                      <div className={styles['task-meta']}>
+                        <span className={styles['due-date']}><Calendar size={12} /> {new Date(task.dueDate).toLocaleDateString()}</span>
+                        <span className={styles['points']}><Zap size={12} /> {task.points} pts</span>
+                      </div>
+                    </div>
+                    <button 
+                      onClick={() => setSubmittingTask(task)} 
+                      className={styles['action-btn']}
+                    >
+                      Submit
+                    </button>
                   </div>
-                  {/* You can add a 'Submit Task' button here later */}
-                </div>
-              ))}
+                ))
+              ) : (
+                <p>No tasks have been assigned by your teacher yet.</p>
+              )}
             </div>
-          )}
         </div>
 
         <div className={styles['bottom-grid']}>
@@ -399,8 +488,8 @@ const StudentDashboard = () => {
                   </div>
                   <span className={styles['impact-label']}>CO₂ Saved</span>
                 </div>
-                <span className={styles['impact-value']}>{studentData.co2Saved} 0kg</span>
-                <p className={styles['impact-description']}>Equivalent to planting 3 trees this month!</p>
+                <span className={styles['impact-value']}>{impactStats.co2Saved} kg</span>
+                <p className={styles['impact-description']}>Equivalent to planting {impactStats.treesPlanted} trees this month!</p>
               </div>
               
               <div className={styles['impact-card']}>
@@ -410,8 +499,8 @@ const StudentDashboard = () => {
                   </div>
                   <span className={styles['impact-label']}>Plastic Reduced</span>
                 </div>
-                <span className={styles['impact-value']}>{studentData.plasticReduced} 0kg</span>
-                <p className={styles['impact-description']}>160 plastic bottles diverted from landfills!</p>
+                <span className={styles['impact-value']}>{impactStats.plasticReduced} kg</span>
+                <p className={styles['impact-description']}>{impactStats.bottlesDiverted} plastic bottles diverted from landfills!</p>
               </div>
               
               <div className={styles['impact-card']}>
@@ -419,15 +508,48 @@ const StudentDashboard = () => {
                   <span className={styles['impact-label']}>Weekly Goal Progress</span>
                 </div>
                 <div className={styles['goal-progress']}>
-                  <div className={styles['goal-fill']} style={{ width: '0%' }}></div>
+                  <div className={styles['progress-bar']}>
+                    <div className={styles['progress-fill']} style={{ width: `${impactStats.weeklyGoal}%` }}></div>
+                  </div>
+                  <span className={styles['progress-text']}>{impactStats.weeklyGoal}%</span>
                 </div>
-                <span className={styles['impact-value']}>0%</span>
                 <p className={styles['impact-description']}>Keep going! You're doing great this week.</p>
               </div>
             </div>
           </div>
         </div>
       </main>
+
+      {/* Submission Modal */}
+      {submittingTask && (
+        <div className={styles['modal-overlay']} onClick={() => setSubmittingTask(null)}>
+          <div className={styles['modal-content']} onClick={e => e.stopPropagation()}>
+            <h3 style={{ marginTop: 0, color: '#1f2937' }}>Submit Task: {submittingTask.title}</h3>
+            <p style={{ color: '#4b5563', fontSize: '0.9rem', marginBottom: '1rem' }}>{submittingTask.description}</p>
+            <textarea
+              value={submissionContent}
+              onChange={(e) => setSubmissionContent(e.target.value)}
+              placeholder="Describe what you did or paste a link to your work..."
+              style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #d1d5db', minHeight: '100px', marginBottom: '1rem' }}
+            />
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+              <button 
+                onClick={() => setSubmittingTask(null)} 
+                style={{ padding: '0.5rem 1rem', background: '#f3f4f6', color: '#4b5563', border: 'none', borderRadius: '6px', cursor: 'pointer' }}
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={handleTaskSubmit}
+                style={{ padding: '0.5rem 1rem', background: '#10b981', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold' }}
+              >
+                Submit Task
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <ChatBot />
     </div>
   );

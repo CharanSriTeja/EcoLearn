@@ -19,15 +19,42 @@ const leaderboardRoutes = require('./routes/leaderboardRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// --- MIDDLEWARE SETUP ---
-app.use(cors());
-app.use(express.json());
+const corsOptions = {
+  origin: (origin, callback) => {
+    // This will print the origin of the request (e.g., 'http://localhost:3000')
+    console.log('CORS Check: Request from origin ->', origin);
 
-// --- DATABASE CONNECTION ---
+    const allowedOrigins = [
+      'http://localhost:5173',
+      'http://127.0.0.1:5000',
+      'http://127.0.0.1:3000',
+      // Add any other domains you need here
+    ];
+
+    if (allowedOrigins.indexOf(origin) !== -1 || !origin) {
+      console.log('CORS Check: Origin APPROVED');
+      callback(null, true);
+    } else {
+      console.error('CORS Check: Origin REJECTED');
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  optionsSuccessStatus: 200
+};
+
+
+// --- MIDDLEWARE SETUP ---
+// --- THIS IS THE FIX ---
+// Init Middleware
+// This line allows your app to accept and parse JSON data from request bodies.
+// It MUST come before your routes are defined.
+//...
+app.use(express.json());   // 1st
+app.use(cors(corsOptions)); // 2nd
+//...// --- DATABASE CONNECTION ---
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('Successfully connected to MongoDB Atlas!'))
   .catch((error) => console.error('Error connecting to MongoDB Atlas:', error));
-
 // --- API ROUTES ---
 app.use('/api/auth', authRoutes); 
 app.use('/api/schools', schoolRoutes);

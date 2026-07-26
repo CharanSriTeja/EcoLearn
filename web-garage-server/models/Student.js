@@ -11,6 +11,8 @@ const StudentSchema = new Schema({
   educationType: { type: String },
   school: { type: String, required: true },
   ecoPoints: { type: Number, default: 0 },
+  streak: { type: Number, default: 0 },
+  lastActive: { type: Date },
   
   mentor: { 
     type: Schema.Types.ObjectId, 

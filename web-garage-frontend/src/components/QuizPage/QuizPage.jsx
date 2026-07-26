@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useContext } from 'react'; 
+import React, { useState, useEffect, useContext, useCallback } from 'react'; 
 import { Clock, Leaf, Award, ChevronRight, RotateCcw } from 'lucide-react';
 import axios from 'axios';
-import UserContext from '../../context/UserContext'; // Adjust path if needed
-import { awardPoints } from '../../utils/api';  
+import UserContext from '../../context/UserContext';
+import { awardPoints } from '../../utils/api';
+import GameWrapper from '../GameWrapper/GameWrapper';
 
 
 const EcoQuiz = () => {
@@ -22,23 +23,29 @@ const EcoQuiz = () => {
 
 
 
-  useEffect(() => {
-    const saveFinalScore = async () => {
-      // Only run if the quiz is complete and the user scored points
-      if (isQuizComplete && ecoPoints > 0) {
-        console.log(`Quiz complete! Awarding ${ecoPoints} eco points.`);
-        // 1. Send the final score to the backend
-        await awardPoints(ecoPoints);
+  // Add this state to track if points were already awarded
+const [pointsAwarded, setPointsAwarded] = useState(false);
 
-        // 2. Refresh the global student data to update the dashboard
-        console.log("Refreshing student data to show new total points...");
-        refreshStudentData();
-      }
-    };
+// Memoize the save function to prevent unnecessary re-renders
+const saveFinalScore = useCallback(async () => {
+  if (isQuizComplete && ecoPoints > 0 && !pointsAwarded) {
+    console.log(`Quiz complete! Awarding ${ecoPoints} eco points.`);
+    try {
+      await awardPoints(ecoPoints);
+      console.log("Refreshing student data to show new total points...");
+      refreshStudentData();
+      setPointsAwarded(true); // Prevent duplicate calls
+    } catch (error) {
+      console.error("Failed to award points:", error);
+    }
+  }
+}, [isQuizComplete, ecoPoints, pointsAwarded, refreshStudentData]);
 
-    saveFinalScore();
-    // This effect depends on isQuizComplete, ecoPoints, and the refresh function
-  }, [isQuizComplete, ecoPoints, refreshStudentData]);
+// Run only once when quiz completes
+useEffect(() => {
+  saveFinalScore();
+}, [saveFinalScore]); // Stable dependency
+
 
   
   // Styles object
@@ -502,16 +509,18 @@ const fetchQuizQuestions = async () => {
   };
 
   const restartQuiz = () => {
-    setCurrentQuestionIndex(0);
-    setSelectedAnswer(null);
-    setShowFeedback(false);
-    setScore(0);
-    setEcoPoints(0);
-    setTimeLeft(20);
-    setIsQuizComplete(false);
-    setHasLeveledUp(false);
-    fetchQuizQuestions();
-  };
+  setCurrentQuestionIndex(0);
+  setSelectedAnswer(null);
+  setShowFeedback(false);
+  setScore(0);
+  setEcoPoints(0);
+  setTimeLeft(20);
+  setIsQuizComplete(false);
+  setHasLeveledUp(false);
+  setPointsAwarded(false); // ← Reset this flag
+  fetchQuizQuestions();
+};
+
 
   // Get button style based on state
   const getOptionButtonStyle = (index) => {
@@ -624,7 +633,8 @@ const fetchQuizQuestions = async () => {
   const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
 
   return (
-    <div style={styles.container}>
+    <GameWrapper title="Eco Quiz" isComplete={isQuizComplete} pointsEarned={ecoPoints}>
+      <div style={{...styles.container, background: 'transparent', minHeight: 'auto'}}>
       <div style={styles.maxWidth}>
         {/* Header with progress */}
         <div style={styles.header}>
@@ -724,7 +734,8 @@ const fetchQuizQuestions = async () => {
           </div>
         )}
       </div>
-    </div>
+      </div>
+    </GameWrapper>
   );
 };
 

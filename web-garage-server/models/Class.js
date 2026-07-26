@@ -5,7 +5,10 @@ const ClassSchema = new Schema({
   name: { type: String, required: true },
   schoolName: { type: String, required: true },
   teacher: { type: Schema.Types.ObjectId, ref: 'Teacher' },
-  students: [{ type: Schema.Types.ObjectId, ref: 'Student' }],
+  students: [{
+  type: Schema.Types.ObjectId,
+  ref: 'Student' // This must match the model name
+  }],
   ecoPoints: { type: Number, default: 0 },
   badges: [{ type: String }],
   

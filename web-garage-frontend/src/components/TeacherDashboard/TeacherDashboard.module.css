@@ -81,6 +81,38 @@
   background-color: #b91c1c;
 }
 
+.profileTextBtn {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.profileTextBtn:hover {
+  background-color: #059669;
+}
+
+.logoutTextBtn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.logoutTextBtn:hover {
+  background-color: #b91c1c;
+}
+
 /* Main Content */
 .main {
   max-width: 1200px;

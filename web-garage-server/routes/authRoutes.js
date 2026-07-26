@@ -7,7 +7,7 @@ const jwt = require('jsonwebtoken');
 const Student = require('../models/Student');
 const Teacher = require('../models/Teacher');
 const School = require('../models/School'); // For school-level admin registration
-
+const Class = require('../models/Class');
 // ===============================================
 //         SCHOOL ADMIN AUTHENTICATION
 // ===============================================
@@ -176,9 +176,12 @@ router.post('/login/teacher', async (req, res) => {
 // @route   POST /api/auth/register/student
 // @desc    Register a new student
 // @access  Public
+// @route   POST /api/auth/register/student
+// @desc    Register a new student and link them to their class
+// @access  Public
 router.post('/register/student', async (req, res) => {
   // --- THIS IS THE FIX ---
-  // Ensure 'classId' is being destructured from the request body.
+  // Ensure ALL fields are destructured from req.body
   const { name, email, password, age, address, educationType, school, mentor, classId } = req.body;
 
   try {
@@ -186,34 +189,38 @@ router.post('/register/student', async (req, res) => {
     if (student) {
       return res.status(400).json({ message: 'A student with this email already exists.' });
     }
-    
-    // Log what the backend is receiving, just to be 100% sure
-    console.log("Backend received student registration data:", req.body);
 
-    // Create a new student instance with all the data, including classId
+    // Pass the destructured variables into the constructor
     student = new Student({
-      name,
-      email,
-      password, // The model's pre-save hook will hash this
-      age,
-      address,
-      educationType,
-      school,
-      mentor,
-      classId, // This field is now correctly included
+      name, email, password, age, address, educationType, school, mentor, classId
     });
 
-    await student.save(); // The validation will now pass
+    // 1. Save the new student document
+    const savedStudent = await student.save();
+
+    // 2. Add the new student's ID to the corresponding class's students array
+    await Class.findByIdAndUpdate(
+      classId,
+      { $push: { students: savedStudent._id } }
+    );
     
-    res.status(201).json({ message: 'Student account created successfully! Please log in.' });
+    // 3. Create and send a token for immediate login or confirmation
+    const payload = { user: { id: savedStudent.id, role: 'student' } };
+    jwt.sign(
+        payload,
+        process.env.JWT_SECRET,
+        { expiresIn: '5h' },
+        (err, token) => {
+            if (err) throw err;
+            res.status(201).json({ token, message: 'Student account created successfully!' });
+        }
+    );
 
   } catch (error) {
-    // This is the error you were seeing. It will now be fixed.
     console.error('Student registration error:', error.message);
     res.status(500).json({ message: `Server error: ${error.message}` });
   }
 });
-
 
 // @route   POST /api/auth/login/student
 // @desc    Authenticate a student and return a token
@@ -234,6 +241,37 @@ router.post('/login/student', async (req, res) => {
     if (!isMatch) {
       return res.status(400).json({ message: 'Invalid Credentials' });
     }
+
+    // --- STREAK LOGIC ---
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    
+    let updatedStreak = student.streak || 0;
+    
+    if (student.lastActive) {
+      const lastActiveDate = new Date(student.lastActive);
+      const lastActiveDay = new Date(lastActiveDate.getFullYear(), lastActiveDate.getMonth(), lastActiveDate.getDate());
+      
+      const diffTime = today - lastActiveDay;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      if (diffDays === 1) {
+        // Logged in the exact next day
+        updatedStreak += 1;
+      } else if (diffDays > 1) {
+        // Missed a day
+        updatedStreak = 1;
+      }
+      // If diffDays === 0, they logged in again today, keep current streak.
+    } else {
+      // First time logging in ever
+      updatedStreak = 1;
+    }
+
+    // Update lastActive and streak in database
+    student.streak = updatedStreak;
+    student.lastActive = now;
+    await student.save();
 
     // 3. If credentials match, create the JWT payload
     const payload = {

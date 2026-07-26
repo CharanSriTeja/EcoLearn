@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import styles from './TaskForm.module.css';
 
-const TaskForm = ({ onSubmit, onClose, students = [] }) => {
+const TaskForm = ({ onSubmit, onClose, students = [], initialData = null }) => {
   const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    dueDate: '',
-    points: 100
+    title: initialData ? initialData.title : '',
+    description: initialData ? initialData.description : '',
+    dueDate: initialData ? new Date(initialData.dueDate).toISOString().split('T')[0] : '',
+    points: initialData ? initialData.points : 100
   });
-  const [assignedStudents, setAssignedStudents] = useState([]);
+  const [assignedStudents, setAssignedStudents] = useState(initialData ? initialData.assignedTo : []);
   const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
@@ -38,7 +38,7 @@ const TaskForm = ({ onSubmit, onClose, students = [] }) => {
     if (assignedStudents.length === students.length) {
       setAssignedStudents([]); // Deselect all
     } else {
-      setAssignedStudents(students.map(s => s.id)); // Select all
+      setAssignedStudents(students.map(s => s._id)); // Select all
     }
   };
 
@@ -67,7 +67,7 @@ const TaskForm = ({ onSubmit, onClose, students = [] }) => {
         ...formData,
         points: parseInt(formData.points),
         assignedTo: assignedStudents
-      });
+      }, initialData ? initialData._id : null);
     }
   };
 
@@ -81,7 +81,7 @@ const TaskForm = ({ onSubmit, onClose, students = [] }) => {
     <div className={styles.modalOverlay} onClick={onClose}>
       <div className={styles.modal} onClick={e => e.stopPropagation()}>
         <div className={styles.modalHeader}>
-          <h2>Create New Task</h2>
+          <h2>{initialData ? 'Edit Task' : 'Create New Task'}</h2>
           <button className={styles.closeBtn} onClick={onClose}>×</button>
         </div>
 
@@ -123,11 +123,11 @@ const TaskForm = ({ onSubmit, onClose, students = [] }) => {
             </div>
             <div className={styles.studentList}>
               {students.length > 0 ? students.map(student => (
-                <label key={student.id} className={styles.studentCheckbox}>
+                <label key={student._id} className={styles.studentCheckbox}>
                   <input
                     type="checkbox"
-                    checked={assignedStudents.includes(student.id)}
-                    onChange={() => handleStudentSelect(student.id)}
+                    checked={assignedStudents.includes(student._id)}
+                    onChange={() => handleStudentSelect(student._id)}
                   />
                   {student.name}
                 </label>
@@ -138,7 +138,7 @@ const TaskForm = ({ onSubmit, onClose, students = [] }) => {
 
           <div className={styles.formActions}>
             <button type="button" className={styles.cancelBtn} onClick={onClose}>Cancel</button>
-            <button type="submit" className={styles.submitBtn}>Create Task</button>
+            <button type="submit" className={styles.submitBtn}>{initialData ? 'Update Task' : 'Create Task'}</button>
           </div>
         </form>
       </div>

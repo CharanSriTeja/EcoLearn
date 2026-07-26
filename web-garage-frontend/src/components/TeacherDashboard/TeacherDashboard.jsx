@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { Edit2, Trash2 } from 'lucide-react';
 
 // Import all your components
 import styles from './TeacherDashboard.module.css';
@@ -22,6 +23,7 @@ const TeacherDashboard = () => {
   // UI State
   const [activeTab, setActiveTab] = useState('tasks');
   const [showTaskForm, setShowTaskForm] = useState(false);
+  const [editingTask, setEditingTask] = useState(null);
   const [modalSubmission, setModalSubmission] = useState(null);
   const [showProfile, setShowProfile] = useState(false);
 
@@ -77,31 +79,73 @@ const TeacherDashboard = () => {
     setSelectedClass(newClass);
   };
 
-  const handleCreateTask = async (taskData) => {
+  const handleCreateTask = async (taskData, taskId) => {
     if (!selectedClass) {
       alert("Please select a class first.");
       return;
     }
     const token = localStorage.getItem('token');
     try {
-      const payload = { ...taskData, classId: selectedClass._id };
-      const res = await axios.post('http://localhost:5000/api/tasks', payload, {
+      if (taskId) {
+        // Edit existing task
+        const payload = { ...taskData };
+        const res = await axios.put(`http://localhost:5000/api/tasks/${taskId}`, payload, {
+          headers: { 'x-auth-token': token }
+        });
+        const updatedTask = res.data;
+
+        const updatedClasses = classes.map(c => {
+          if (c._id === selectedClass._id) {
+            return { ...c, tasks: (c.tasks || []).map(t => t._id === taskId ? updatedTask : t) };
+          }
+          return c;
+        });
+        setClasses(updatedClasses);
+        setSelectedClass(updatedClasses.find(c => c._id === selectedClass._id));
+        setEditingTask(null);
+        alert('Task updated successfully!');
+      } else {
+        // Create new task
+        const payload = { ...taskData, classId: selectedClass._id };
+        const res = await axios.post('http://localhost:5000/api/tasks', payload, {
+          headers: { 'x-auth-token': token }
+        });
+        const savedTask = res.data;
+
+        const updatedClasses = classes.map(c => {
+          if (c._id === selectedClass._id) {
+            return { ...c, tasks: [...(c.tasks || []), savedTask] };
+          }
+          return c;
+        });
+        setClasses(updatedClasses);
+        setSelectedClass(updatedClasses.find(c => c._id === selectedClass._id));
+        setShowTaskForm(false);
+        alert('Task created successfully!');
+      }
+    } catch (error) {
+      alert('Failed to save task. Please try again.');
+    }
+  };
+
+  const handleDeleteTask = async (taskId) => {
+    if (!window.confirm("Are you sure you want to delete this task?")) return;
+    const token = localStorage.getItem('token');
+    try {
+      await axios.delete(`http://localhost:5000/api/tasks/${taskId}`, {
         headers: { 'x-auth-token': token }
       });
-      const savedTask = res.data;
-
       const updatedClasses = classes.map(c => {
         if (c._id === selectedClass._id) {
-          return { ...c, tasks: [...c.tasks, savedTask] };
+          return { ...c, tasks: (c.tasks || []).filter(t => t._id !== taskId) };
         }
         return c;
       });
       setClasses(updatedClasses);
       setSelectedClass(updatedClasses.find(c => c._id === selectedClass._id));
-      setShowTaskForm(false);
-      alert('Task created successfully!');
+      alert('Task deleted successfully!');
     } catch (error) {
-      alert('Failed to create task. Please try again.');
+       alert('Failed to delete task. Please try again.');
     }
   };
 
@@ -124,7 +168,28 @@ const TeacherDashboard = () => {
     }
   };
   
-  const handleUpdateSubmission = (submissionId, status, score = null, feedback = '') => { /* ... */ };
+  const handleUpdateSubmission = async (submissionId, status, score = null, feedback = '') => {
+    const token = localStorage.getItem('token');
+    try {
+      const res = await axios.put(`http://localhost:5000/api/submissions/${submissionId}`, { status, score, feedback }, {
+        headers: { 'x-auth-token': token }
+      });
+      const updatedSub = res.data;
+      
+      const updatedClasses = classes.map(c => {
+        if (c._id === selectedClass._id) {
+          return { ...c, submissions: (c.submissions || []).map(s => s._id === submissionId ? { ...s, status, score, feedback } : s) };
+        }
+        return c;
+      });
+      setClasses(updatedClasses);
+      setSelectedClass(updatedClasses.find(c => c._id === selectedClass._id));
+      setModalSubmission(null);
+      alert('Submission updated!');
+    } catch (err) {
+      alert('Failed to update submission.');
+    }
+  };
   const handleUpdateTeacher = (updatedTeacher) => { /* ... */ };
   const openLeaderboard = () => { /* ... */ };
 
@@ -152,11 +217,11 @@ const TeacherDashboard = () => {
         <div className={styles.headerContent}>
           <h1>Teacher Dashboard</h1>
           <div className={styles.headerActions}>
-            <button className={styles.profileBtn} onClick={() => setShowProfile(true)} title="Profile & Settings">
-              <span className={styles.profileIcon}>{teacher.name.charAt(0)}</span>
+            <button className={styles.profileTextBtn} onClick={() => setShowProfile(true)}>
+              Profile & Settings
             </button>
-            <button className={styles.logoutBtn} onClick={handleLogout} title="Logout">
-              <svg className={styles.logoutIcon} viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <button className={styles.logoutTextBtn} onClick={handleLogout}>
+              Sign Out
             </button>
           </div>
         </div>
@@ -193,10 +258,16 @@ const TeacherDashboard = () => {
                   <div className={styles.tasksList}>
                     {tasks.length === 0 ? <p>No tasks assigned yet.</p> : tasks.map(task => (
                       <div key={task._id} className={styles.taskItem}>
-                        <h4>{task.title}</h4>
-                        <p>{task.description}</p>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                          <h4 style={{ margin: 0 }}>{task.title}</h4>
+                          <div style={{ display: 'flex', gap: '0.5rem' }}>
+                            <button onClick={() => setEditingTask(task)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#4b5563' }} title="Edit Task"><Edit2 size={16} /></button>
+                            <button onClick={() => handleDeleteTask(task._id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444' }} title="Delete Task"><Trash2 size={16} /></button>
+                          </div>
+                        </div>
+                        <p style={{ marginTop: 0 }}>{task.description}</p>
                         <span>Due: {new Date(task.dueDate).toLocaleDateString()}</span>
-                        <span>Points: {task.points}</span>
+                        <span style={{ marginLeft: '1rem' }}>Points: {task.points}</span>
                       </div>
                     ))}
                   </div>
@@ -206,7 +277,36 @@ const TeacherDashboard = () => {
 
             {activeTab === 'submissions' && (
               <div className={styles.tabContent}>
-                {/* ... Your JSX for pending and reviewed submissions ... */}
+                <div className={styles.card}>
+                  <div className={styles.cardHeader}>
+                    <h3>Pending Submissions ({pendingSubmissions.length})</h3>
+                  </div>
+                  <div className={styles.tasksList}>
+                    {pendingSubmissions.length === 0 ? <p>No pending submissions.</p> : pendingSubmissions.map(sub => (
+                      <div key={sub._id} className={styles.taskItem}>
+                        <h4>From: {sub.student?.name || 'Unknown Student'}</h4>
+                        <p><strong>Content:</strong> {sub.content}</p>
+                        <span>Submitted: {new Date(sub.submittedDate || sub.createdAt).toLocaleDateString()}</span>
+                        <button onClick={() => setModalSubmission(sub)} className={styles.primaryBtn} style={{marginTop: '0.5rem'}}>Review</button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={styles.card} style={{marginTop: '2rem'}}>
+                  <div className={styles.cardHeader}>
+                    <h3>Reviewed Submissions ({reviewedSubmissions.length})</h3>
+                  </div>
+                  <div className={styles.tasksList}>
+                    {reviewedSubmissions.length === 0 ? <p>No reviewed submissions.</p> : reviewedSubmissions.map(sub => (
+                      <div key={sub._id} className={styles.taskItem}>
+                        <h4>From: {sub.student?.name || 'Unknown Student'}</h4>
+                        <p><strong>Content:</strong> {sub.content}</p>
+                        <span>Status: {sub.status} | Score: {sub.score}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
 
@@ -227,6 +327,9 @@ const TeacherDashboard = () => {
       {/* Modals */}
       {showTaskForm && (
         <TaskForm onSubmit={handleCreateTask} onClose={() => setShowTaskForm(false)} students={selectedClass?.students || []} />
+      )}
+      {editingTask && (
+        <TaskForm onSubmit={handleCreateTask} onClose={() => setEditingTask(null)} students={selectedClass?.students || []} initialData={editingTask} />
       )}
       {modalSubmission && (
         <SubmissionModal submission={modalSubmission} onClose={() => setModalSubmission(null)} onUpdate={handleUpdateSubmission} />
