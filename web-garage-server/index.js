@@ -56,6 +56,9 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('Successfully connected to MongoDB Atlas!'))
   .catch((error) => console.error('Error connecting to MongoDB Atlas:', error));
 // --- API ROUTES ---
+app.get("/api/test",(req,res)=>{
+  res.json({message:"Server is running"})
+})
 app.use('/api/auth', authRoutes); 
 app.use('/api/schools', schoolRoutes);
 app.use('/api/profile', profileRoutes);
