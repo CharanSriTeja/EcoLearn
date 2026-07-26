@@ -4,7 +4,7 @@ import {
   Trophy, Medal, Award, Crown, Filter, Search, 
   Users, School, Target, Zap, ChevronDown 
 } from 'lucide-react';
-import styles from './Leaderboard.module.css';
+import styles from './LeaderBoard.module.css';
 
 const Leaderboard = () => {
   // State for data from the backend
