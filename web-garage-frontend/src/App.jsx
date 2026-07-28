@@ -42,6 +42,7 @@ import Leaderboard from './components/LeaderBoard/LeaderBoard.jsx';
 import Chatbot from './components/ChatBot/ChatBot.jsx';
 import TeacherSignUp from './components/TeacherSignUp/TeacherSignUp.jsx';
 import NotificationsPage from './components/NotificationsPage/NotificationsPage.jsx';
+import RoleSelection from './components/RoleSelection/RoleSelection.jsx';
 
 function App() {
   return (
@@ -51,6 +52,7 @@ function App() {
       {/* --- Public Routes ---*/}
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginForm />} />
+      <Route path="/signup" element={<RoleSelection />} />
       <Route path="/signup/student" element={<StudentSignUp />} />
       <Route path="/signup/teacher" element={<TeacherSignUp />} />
       <Route path="/signup/school" element={<SchoolModule />} />

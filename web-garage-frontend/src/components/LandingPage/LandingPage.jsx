@@ -40,7 +40,7 @@ const LandingPage = () => {
           </div>
           <div className={styles.navLinks}>
             <Link to="/login" className={styles.navLink}>Login</Link>
-            <Link to="/signup/student" className={styles.navBtn}>Get Started</Link>
+            <Link to="/signup" className={styles.navBtn}>Get Started</Link>
           </div>
         </div>
       </nav>
@@ -67,7 +67,7 @@ const LandingPage = () => {
               <Link to="/login" className={`${styles.btn} ${styles.btnPrimary}`}>
                 Sign In to Dashboard <ArrowRight size={18} />
               </Link>
-              <Link to="/signup/student" className={`${styles.btn} ${styles.btnSecondary}`}>
+              <Link to="/signup" className={`${styles.btn} ${styles.btnSecondary}`}>
                 Create an Account
               </Link>
             </div>
