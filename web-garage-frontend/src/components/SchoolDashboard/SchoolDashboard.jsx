@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { User, Users, Award, LogOut, Menu, X, Mail, Lock, School, MapPin, Eye, EyeOff, Settings, Edit2, Save, UserCircle } from 'lucide-react';
 import axios from 'axios';
 // Enhanced CSS Styles
@@ -1097,13 +1098,20 @@ const SchoolLogin = ({ onSuccess, onSignUp }) => {
 };
 
 // Enhanced School Dashboard Component
-const SchoolDashboard = ({ onLogout, schoolName }) => {
+const SchoolDashboard = () => {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('schoolName');
+    navigate('/login');
+  };
   const [currentPage, setCurrentPage] = useState('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [schoolData, setSchoolData] = useState({
-    schoolName: schoolName,
+    schoolName: localStorage.getItem('schoolName') || 'School Admin',
     address: '123 Education Street, Learning City, LC 12345',
     adminEmail: 'admin@greenvalleyhigh.edu',
     password: ''
@@ -1308,7 +1316,7 @@ useEffect(() => {
             setCurrentPage(page);
             if (isMobile) setSidebarOpen(false);
           }}
-          onLogout={onLogout}
+          onLogout={handleLogout}
           onClose={() => setSidebarOpen(false)}
           schoolName={schoolData.schoolName}
         />
@@ -1389,7 +1397,7 @@ useEffect(() => {
                     <div
                       onClick={(e) => {
                         e.stopPropagation();
-                        onLogout();
+                        handleLogout();
                       }}
                       style={styles.dropdownItem}
                       onMouseEnter={(e) => Object.assign(e.target.style, styles.dropdownItemHover)}
@@ -1433,42 +1441,4 @@ useEffect(() => {
   );
 };
 
-// Main App Component
-const SchoolModule = () => {
-  const [currentView, setCurrentView] = useState('login');
-  const [schoolName, setSchoolName] = useState('');
-  
-  const handleSuccess = (view, name = '') => {
-    setCurrentView(view);
-    if (name) {
-      setSchoolName(name);
-    }
-  };
-
-  const handleLogout = () => {
-    setSchoolName('');
-    setCurrentView('login');
-  };
-
-  const renderCurrentView = () => {
-    switch (currentView) {
-      case 'signup':
-        return <SchoolSignUp onSuccess={handleSuccess} />;
-      case 'login':
-        return (
-          <SchoolLogin
-            onSuccess={handleSuccess}
-            onSignUp={() => setCurrentView('signup')}
-          />
-        );
-      case 'dashboard':
-        return <SchoolDashboard onLogout={handleLogout} schoolName={schoolName} />;
-      default:
-        return <SchoolSignUp onSuccess={handleSuccess} />;
-    }
-  };
-
-  return renderCurrentView();
-};
-
-export default SchoolModule;
+export default SchoolDashboard;

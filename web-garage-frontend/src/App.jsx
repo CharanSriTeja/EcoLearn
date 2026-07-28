@@ -5,7 +5,8 @@ import { UserProvider } from './context/UserContext.jsx';
 // Import your components
 import ProfilePage from './components/Profile/Profile.jsx'; // 1. Import the new Profile component
 import LandingPage from './components/LandingPage/LandingPage.jsx';
-import SchoolModule from './components/SchoolModule/SchoolModule.jsx';
+import SchoolDashboard from './components/SchoolDashboard/SchoolDashboard.jsx';
+import SchoolSignUp from './components/SchoolSignUp/SchoolSignUp.jsx';
 import StudentSignUp from './components/StudentSignUp/StudentSignUp.jsx';
 import LoginForm from './components/LoginForm/LoginForm.jsx';
 import StudentDashboard from './components/StudentDashboard/StudentDashboard.jsx'; // Your new dashboard
@@ -55,13 +56,13 @@ function App() {
       <Route path="/signup" element={<RoleSelection />} />
       <Route path="/signup/student" element={<StudentSignUp />} />
       <Route path="/signup/teacher" element={<TeacherSignUp />} />
-      <Route path="/signup/school" element={<SchoolModule />} />
+      <Route path="/signup/school" element={<SchoolSignUp />} />
 
       {/* --- Protected Routes --- */}
       <Route element={<ProtectedRoute />}>
         <Route path="/student-dashboard" element={<StudentDashboard />} />
         <Route path="/teacher-dashboard" element={<TeacherDashboard />} />
-        <Route path="/school-dashboard" element={<SchoolModule />} />
+        <Route path="/school-dashboard" element={<SchoolDashboard />} />
         <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/student/leaderboard" element={<Leaderboard />}/>
