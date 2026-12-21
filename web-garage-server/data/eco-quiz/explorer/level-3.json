@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "explorer",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Mixed Topics (2 Lives)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Mixed topics across rounds with a strict 2-lives limit.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      1,
+      2
+    ],
+    "questionCount": 10,
+    "lives": 2,
+    "hintsAllowed": true,
+    "requireMixedTopics": true,
+    "scenarioMode": false
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-explorer-l3-q1",
+      "text": {
+        "en": "What helps recharge groundwater under a school playground during monsoon?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Open soil and rainwater percolation pits"
+        },
+        {
+          "en": "Covering all ground in concrete"
+        },
+        {
+          "en": "Washing plastic into drains"
+        },
+        {
+          "en": "Draining ponds"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Permeable soil and recharge pits let rainwater soak underground."
+      },
+      "topic": "water",
+      "bands": [
+        "explorer"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    }
+  ]
+}

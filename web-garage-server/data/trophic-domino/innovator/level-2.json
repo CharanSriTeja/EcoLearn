@@ -1,0 +1,21 @@
+{
+  "gameId": "trophic-domino",
+  "band": "innovator",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: 8-Node Food Web",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Trace secondary predator-prey links across 8 species.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "webId": "td-deccan-achiever",
+    "nodeLimit": 8,
+    "maxInterventions": 2
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "gameId": "headline-2050",
+  "band": "explorer",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Town Scale",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "15 town/local-scale cards with standard meter balance (35-75).",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "cardCount": 15,
+    "delayedBoost": 0,
+    "healthyMin": 35,
+    "healthyMax": 75
+  },
+  "cardIds": [
+    "exp-01",
+    "exp-02",
+    "exp-03",
+    "exp-04",
+    "exp-05",
+    "exp-06",
+    "exp-07",
+    "exp-08",
+    "exp-09",
+    "exp-10",
+    "exp-11",
+    "exp-12",
+    "exp-13",
+    "exp-14",
+    "exp-15",
+    "exp-16",
+    "exp-17",
+    "exp-18"
+  ]
+}

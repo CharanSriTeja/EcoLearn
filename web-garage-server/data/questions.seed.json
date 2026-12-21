@@ -1,0 +1,904 @@
+[
+  {
+    "source": "EcoTrivia.jsx",
+    "text": {
+      "en": "What is the main greenhouse gas responsible for climate change?"
+    },
+    "options": [
+      {
+        "en": "Oxygen"
+      },
+      {
+        "en": "Carbon Dioxide"
+      },
+      {
+        "en": "Nitrogen"
+      },
+      {
+        "en": "Hydrogen"
+      }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "en": "Carbon dioxide (CO2) is the primary greenhouse gas emitted through human activities like burning fossil fuels."
+    },
+    "topic": "climate",
+    "subtopic": "greenhouse-gases",
+    "bands": [
+      "explorer",
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoTrivia.jsx",
+    "text": {
+      "en": "Which of these is NOT a renewable energy source?"
+    },
+    "options": [
+      {
+        "en": "Solar"
+      },
+      {
+        "en": "Wind"
+      },
+      {
+        "en": "Coal"
+      },
+      {
+        "en": "Hydroelectric"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Coal is a fossil fuel and non-renewable, while solar, wind, and hydroelectric are renewable sources."
+    },
+    "topic": "energy",
+    "subtopic": "renewables",
+    "bands": [
+      "explorer",
+      "achiever"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoTrivia.jsx",
+    "text": {
+      "en": "What percentage of Earth's water is freshwater?"
+    },
+    "options": [
+      {
+        "en": "97%"
+      },
+      {
+        "en": "71%"
+      },
+      {
+        "en": "3%"
+      },
+      {
+        "en": "25%"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Only about 3% of Earth's water is freshwater, and most of that is frozen in ice caps and glaciers."
+    },
+    "topic": "water",
+    "subtopic": "freshwater-scarcity",
+    "bands": [
+      "explorer",
+      "achiever"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoTrivia.jsx",
+    "text": {
+      "en": "Which animal is considered a keystone species in many ecosystems?"
+    },
+    "options": [
+      {
+        "en": "Panda"
+      },
+      {
+        "en": "Wolf"
+      },
+      {
+        "en": "Elephant"
+      },
+      {
+        "en": "Lion"
+      }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "en": "Wolves are keystone species that help maintain balance in ecosystems by controlling prey populations."
+    },
+    "topic": "biodiversity",
+    "subtopic": "keystone-species",
+    "bands": [
+      "explorer",
+      "achiever"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoTrivia.jsx",
+    "text": {
+      "en": "What is the term for the variety of life on Earth?"
+    },
+    "options": [
+      {
+        "en": "Ecosystem"
+      },
+      {
+        "en": "Biodiversity"
+      },
+      {
+        "en": "Habitat"
+      },
+      {
+        "en": "Population"
+      }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "en": "Biodiversity refers to the variety of life forms on Earth, including genetic, species, and ecosystem diversity."
+    },
+    "topic": "biodiversity",
+    "subtopic": "concepts",
+    "bands": [
+      "explorer",
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoTrivia.jsx",
+    "text": {
+      "en": "Which ocean is the largest?"
+    },
+    "options": [
+      {
+        "en": "Atlantic"
+      },
+      {
+        "en": "Indian"
+      },
+      {
+        "en": "Arctic"
+      },
+      {
+        "en": "Pacific"
+      }
+    ],
+    "correctIndex": 3,
+    "explanation": {
+      "en": "The Pacific Ocean is the largest ocean on Earth, covering about one-third of the planet's surface."
+    },
+    "topic": "water",
+    "subtopic": "oceans",
+    "bands": [
+      "explorer"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoEnergyQuiz.jsx",
+    "text": {
+      "en": "What is the most energy-efficient way to heat water?"
+    },
+    "options": [
+      {
+        "en": "Electric kettle"
+      },
+      {
+        "en": "Gas stove"
+      },
+      {
+        "en": "Solar water heater"
+      },
+      {
+        "en": "Microwave"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Solar water heaters use renewable energy from the sun, making them the most energy-efficient option."
+    },
+    "topic": "energy",
+    "subtopic": "water-heating",
+    "bands": [
+      "explorer",
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoEnergyQuiz.jsx",
+    "text": {
+      "en": "Which appliance consumes the most electricity in a typical home?"
+    },
+    "options": [
+      {
+        "en": "Refrigerator"
+      },
+      {
+        "en": "Air conditioner"
+      },
+      {
+        "en": "Water heater"
+      },
+      {
+        "en": "Television"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Water heaters typically consume the most electricity, accounting for about 18% of home energy use."
+    },
+    "topic": "energy",
+    "subtopic": "home-appliances",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoEnergyQuiz.jsx",
+    "text": {
+      "en": "What does LED stand for in LED light bulbs?"
+    },
+    "options": [
+      {
+        "en": "Light Emitting Diode"
+      },
+      {
+        "en": "Low Energy Device"
+      },
+      {
+        "en": "Long Electric Duration"
+      },
+      {
+        "en": "Light Energy Distributor"
+      }
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "LED stands for Light Emitting Diode. LED bulbs use 75% less energy than traditional incandescent bulbs."
+    },
+    "topic": "energy",
+    "subtopic": "lighting",
+    "bands": [
+      "explorer",
+      "achiever"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoEnergyQuiz.jsx",
+    "text": {
+      "en": "Which renewable energy source is most commonly used for electricity generation?"
+    },
+    "options": [
+      {
+        "en": "Solar"
+      },
+      {
+        "en": "Wind"
+      },
+      {
+        "en": "Hydroelectric"
+      },
+      {
+        "en": "Geothermal"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Hydroelectric power is currently the most widely used renewable energy source for electricity generation worldwide."
+    },
+    "topic": "energy",
+    "subtopic": "renewables",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoEnergyQuiz.jsx",
+    "text": {
+      "en": "What is the best time to run energy-intensive appliances to save electricity?"
+    },
+    "options": [
+      {
+        "en": "Morning peak hours"
+      },
+      {
+        "en": "Afternoon peak hours"
+      },
+      {
+        "en": "Evening peak hours"
+      },
+      {
+        "en": "Off-peak hours (late night/early morning)"
+      }
+    ],
+    "correctIndex": 3,
+    "explanation": {
+      "en": "Running appliances during off-peak hours reduces strain on the power grid and can lower electricity costs."
+    },
+    "topic": "energy",
+    "subtopic": "grid-efficiency",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoSustainabilityTrivia.jsx",
+    "text": {
+      "en": "What percentage of the world's freshwater is used for agriculture?"
+    },
+    "options": [
+      {
+        "en": "30%"
+      },
+      {
+        "en": "50%"
+      },
+      {
+        "en": "70%"
+      },
+      {
+        "en": "90%"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "About 70% of the world's freshwater is used for agriculture, making efficient water use in farming crucial for sustainability."
+    },
+    "topic": "water",
+    "subtopic": "agriculture-water",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoSustainabilityTrivia.jsx",
+    "text": {
+      "en": "Which of these is NOT a greenhouse gas?"
+    },
+    "options": [
+      {
+        "en": "Carbon Dioxide"
+      },
+      {
+        "en": "Methane"
+      },
+      {
+        "en": "Oxygen"
+      },
+      {
+        "en": "Nitrous Oxide"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Oxygen is not a greenhouse gas. Greenhouse gases trap heat in the atmosphere and include CO₂, methane, and nitrous oxide."
+    },
+    "topic": "climate",
+    "subtopic": "greenhouse-gases",
+    "bands": [
+      "explorer",
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoSustainabilityTrivia.jsx",
+    "text": {
+      "en": "Which renewable energy source provides the most electricity globally?"
+    },
+    "options": [
+      {
+        "en": "Solar"
+      },
+      {
+        "en": "Wind"
+      },
+      {
+        "en": "Hydroelectric"
+      },
+      {
+        "en": "Geothermal"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Hydroelectric power currently provides the most renewable electricity worldwide, followed by wind and solar."
+    },
+    "topic": "energy",
+    "subtopic": "renewables",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoSustainabilityTrivia.jsx",
+    "text": {
+      "en": "What is 'carbon footprint'?"
+    },
+    "options": [
+      {
+        "en": "Size of a person's feet"
+      },
+      {
+        "en": "Amount of carbon dioxide emissions caused by an individual"
+      },
+      {
+        "en": "Carbon stored in soil"
+      },
+      {
+        "en": "Carbon content in food"
+      }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "en": "A carbon footprint measures the total greenhouse gas emissions caused by an individual, organization, or product."
+    },
+    "topic": "climate",
+    "subtopic": "carbon-footprint",
+    "bands": [
+      "explorer",
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoSustainabilityTrivia.jsx",
+    "text": {
+      "en": "Which ocean is the largest plastic pollution sink?"
+    },
+    "options": [
+      {
+        "en": "Atlantic Ocean"
+      },
+      {
+        "en": "Indian Ocean"
+      },
+      {
+        "en": "Pacific Ocean"
+      },
+      {
+        "en": "Arctic Ocean"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "The Pacific Ocean contains the Great Pacific Garbage Patch, the largest accumulation of ocean plastic."
+    },
+    "topic": "pollution",
+    "subtopic": "marine-plastic",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoSustainabilityTrivia.jsx",
+    "text": {
+      "en": "What does 'sustainable development' aim to achieve?"
+    },
+    "options": [
+      {
+        "en": "Economic growth only"
+      },
+      {
+        "en": "Environmental protection only"
+      },
+      {
+        "en": "Meeting present needs without compromising future generations"
+      },
+      {
+        "en": "Technological advancement only"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Sustainable development meets current needs without compromising future generations' ability to meet theirs."
+    },
+    "topic": "sustainable-living",
+    "subtopic": "sustainable-development",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoSustainabilityTrivia.jsx",
+    "text": {
+      "en": "Which country produces the most solar energy?"
+    },
+    "options": [
+      {
+        "en": "United States"
+      },
+      {
+        "en": "Germany"
+      },
+      {
+        "en": "China"
+      },
+      {
+        "en": "Japan"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "China is the world's largest producer of solar energy, with extensive solar panel manufacturing and installation."
+    },
+    "topic": "energy",
+    "subtopic": "solar-energy",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoBiodiversityQuiz.jsx",
+    "text": {
+      "en": "What is biodiversity?"
+    },
+    "options": [
+      {
+        "en": "The variety of life in a particular habitat or ecosystem"
+      },
+      {
+        "en": "The process of plants making food"
+      },
+      {
+        "en": "The movement of animals from one place to another"
+      },
+      {
+        "en": "The study of rocks and minerals"
+      }
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "Biodiversity refers to the variety of life forms in a particular habitat or ecosystem, including plants, animals, and microorganisms."
+    },
+    "topic": "biodiversity",
+    "subtopic": "concepts",
+    "bands": [
+      "explorer",
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoBiodiversityQuiz.jsx",
+    "text": {
+      "en": "Which of these is NOT a major cause of biodiversity loss?"
+    },
+    "options": [
+      {
+        "en": "Habitat destruction"
+      },
+      {
+        "en": "Climate change"
+      },
+      {
+        "en": "Overexploitation"
+      },
+      {
+        "en": "Photosynthesis"
+      }
+    ],
+    "correctIndex": 3,
+    "explanation": {
+      "en": "Photosynthesis is the process by which plants make food, not a cause of biodiversity loss. The main causes are habitat destruction, climate change, overexploitation, pollution, and invasive species."
+    },
+    "topic": "biodiversity",
+    "subtopic": "biodiversity-loss",
+    "bands": [
+      "explorer",
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoBiodiversityQuiz.jsx",
+    "text": {
+      "en": "What percentage of Earth's species live in tropical rainforests?"
+    },
+    "options": [
+      {
+        "en": "About 25%"
+      },
+      {
+        "en": "About 50%"
+      },
+      {
+        "en": "About 75%"
+      },
+      {
+        "en": "About 90%"
+      }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "en": "Approximately 50% of Earth's species live in tropical rainforests, despite these forests covering only about 7% of Earth's land surface."
+    },
+    "topic": "biodiversity",
+    "subtopic": "rainforests",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoBiodiversityQuiz.jsx",
+    "text": {
+      "en": "What is the main threat to coral reefs worldwide?"
+    },
+    "options": [
+      {
+        "en": "Overfishing"
+      },
+      {
+        "en": "Climate change and ocean warming"
+      },
+      {
+        "en": "Pollution"
+      },
+      {
+        "en": "All of the above"
+      }
+    ],
+    "correctIndex": 3,
+    "explanation": {
+      "en": "Coral reefs face multiple threats including overfishing, climate change causing bleaching, pollution, and habitat destruction."
+    },
+    "topic": "biodiversity",
+    "subtopic": "coral-reefs",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoBiodiversityQuiz.jsx",
+    "text": {
+      "en": "Which of these is an example of an invasive species?"
+    },
+    "options": [
+      {
+        "en": "European starling in North America"
+      },
+      {
+        "en": "Kangaroo in Australia"
+      },
+      {
+        "en": "Panda in China"
+      },
+      {
+        "en": "Polar bear in the Arctic"
+      }
+    ],
+    "correctIndex": 0,
+    "explanation": {
+      "en": "The European starling was introduced to North America and has become invasive, competing with native birds for resources."
+    },
+    "topic": "biodiversity",
+    "subtopic": "invasive-species",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 2,
+    "reviewed": true
+  },
+  {
+    "source": "EcoBiodiversityQuiz.jsx",
+    "text": {
+      "en": "What is reforestation?"
+    },
+    "options": [
+      {
+        "en": "Cutting down trees"
+      },
+      {
+        "en": "Planting new trees in deforested areas"
+      },
+      {
+        "en": "Moving trees from one place to another"
+      },
+      {
+        "en": "Studying tree rings"
+      }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "en": "Reforestation is the process of planting trees in areas where forests have been cut down or destroyed."
+    },
+    "topic": "biodiversity",
+    "subtopic": "reforestation",
+    "bands": [
+      "explorer",
+      "achiever"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoBiodiversityQuiz.jsx",
+    "text": {
+      "en": "Which ecosystem has the highest biodiversity?"
+    },
+    "options": [
+      {
+        "en": "Desert"
+      },
+      {
+        "en": "Tundra"
+      },
+      {
+        "en": "Tropical rainforest"
+      },
+      {
+        "en": "Grassland"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Tropical rainforests have the highest biodiversity on Earth, hosting millions of species in complex ecosystems."
+    },
+    "topic": "biodiversity",
+    "subtopic": "ecosystems",
+    "bands": [
+      "explorer",
+      "achiever"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  },
+  {
+    "source": "EcoBiodiversityQuiz.jsx",
+    "text": {
+      "en": "What does 'endemic' mean in biodiversity terms?"
+    },
+    "options": [
+      {
+        "en": "Found everywhere"
+      },
+      {
+        "en": "Found only in a specific area"
+      },
+      {
+        "en": "Very common"
+      },
+      {
+        "en": "Very rare"
+      }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "en": "Endemic species are found only in a specific geographic area and nowhere else in the world."
+    },
+    "topic": "biodiversity",
+    "subtopic": "endemism",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 3,
+    "reviewed": true
+  },
+  {
+    "source": "EcoBiodiversityQuiz.jsx",
+    "text": {
+      "en": "Which human activity has the largest impact on biodiversity loss?"
+    },
+    "options": [
+      {
+        "en": "Recycling"
+      },
+      {
+        "en": "Agriculture and land use change"
+      },
+      {
+        "en": "Using renewable energy"
+      },
+      {
+        "en": "Planting gardens"
+      }
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "en": "Agriculture and land use change, including deforestation for farming, is the largest driver of biodiversity loss worldwide."
+    },
+    "topic": "biodiversity",
+    "subtopic": "land-use",
+    "bands": [
+      "achiever",
+      "innovator"
+    ],
+    "difficulty": 3,
+    "reviewed": true
+  },
+  {
+    "source": "QuizPage.jsx",
+    "text": {
+      "en": "What percentage of the Earth's water is freshwater?"
+    },
+    "options": [
+      {
+        "en": "97%"
+      },
+      {
+        "en": "71%"
+      },
+      {
+        "en": "3%"
+      },
+      {
+        "en": "25%"
+      }
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "en": "Only about 3% of Earth's water is freshwater, and most of that is frozen in ice caps and glaciers!"
+    },
+    "topic": "water",
+    "subtopic": "freshwater-scarcity",
+    "bands": [
+      "explorer",
+      "achiever"
+    ],
+    "difficulty": 1,
+    "reviewed": true
+  }
+]

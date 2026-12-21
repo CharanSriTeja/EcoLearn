@@ -1,0 +1,24 @@
+{
+  "gameId": "river-forensic",
+  "band": "explorer",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: One Clear Polluter",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Trace a single downstream BOD spike with a 5-test budget.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseIds": [
+      "rf-distillery-organic"
+    ],
+    "maxBudget": 5,
+    "forceDilution": false,
+    "suspectLimit": 2
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gameId": "eco-match",
+  "band": "explorer",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Habitats to Threats",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Link 8 ecosystems and species to their real environmental pressures.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "pairLimit": 8,
+    "allowPackSelect": false,
+    "distractors": 0
+  },
+  "pairIds": [
+    "ah-tiger",
+    "ah-ridley",
+    "ah-snow-leopard",
+    "ah-dolphin",
+    "ah-bustard",
+    "ah-elephant",
+    "ps-coal-smoke",
+    "ps-exhaust"
+  ],
+  "distractorPairIds": []
+}

@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "achiever",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: Applied Concepts",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "10 easy and medium questions across everyday topics.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      1,
+      2
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": true,
+    "requireMixedTopics": false,
+    "scenarioMode": false
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-achiever-l2-q1",
+      "text": {
+        "en": "Why are native mangrove roots valuable along cyclone-prone coasts?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "They slow storm surge waves and stabilize coastal silt"
+        },
+        {
+          "en": "They block freshwater rivers from reaching seas"
+        },
+        {
+          "en": "They replace coral skeletons"
+        },
+        {
+          "en": "They dry out marshes"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Dense mangrove prop roots dissipate wave energy and anchor shoreline sediments."
+      },
+      "topic": "biodiversity",
+      "bands": [
+        "achiever"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    }
+  ]
+}

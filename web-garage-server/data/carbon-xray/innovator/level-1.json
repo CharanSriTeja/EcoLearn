@@ -1,0 +1,21 @@
+{
+  "gameId": "carbon-xray",
+  "band": "innovator",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: One Product Audit",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Estimate total footprint, Scope 1-3 breakdown, and hotspot for 1 product.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "productIds": [
+      "cx-steel-bottle"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "gameId": "greenwash-buster",
+  "band": "achiever",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: True but Trivial",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Distinguish legally true yet irrelevant boasts from deceptive framing.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseCount": 5,
+    "maxEvidencePerCase": 3
+  },
+  "caseIds": [
+    "gw-08",
+    "gw-16",
+    "gw-14",
+    "gw-18",
+    "gw-21"
+  ]
+}

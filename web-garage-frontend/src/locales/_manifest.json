@@ -1,0 +1,5914 @@
+{
+  "version": 1,
+  "entries": {
+    "common.appName": {
+      "sourceHash": "7afe9ce1a4f5",
+      "te": {
+        "status": "reviewed",
+        "note": ""
+      },
+      "hi": {
+        "status": "reviewed",
+        "note": ""
+      }
+    },
+    "common.start": {
+      "sourceHash": "e4bb9f1ece9a",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.playAgain": {
+      "sourceHash": "5ef30d27f8bc",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.back": {
+      "sourceHash": "76900f1bfd16",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.backToGames": {
+      "sourceHash": "c8beaf9602df",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.exit": {
+      "sourceHash": "d17d84a60499",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.retry": {
+      "sourceHash": "942087cc2d41",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.points": {
+      "sourceHash": "77deabe238de",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.ecoPoints": {
+      "sourceHash": "8b1ec9eec41f",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.pointsAwarded": {
+      "sourceHash": "1723ba5fe2cb",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.newTotal": {
+      "sourceHash": "de975601b660",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.correct": {
+      "sourceHash": "aca01a1a3a27",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.incorrect": {
+      "sourceHash": "a8a57dbc0767",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.score": {
+      "sourceHash": "38e5a46cbc5a",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.whatYouWillLearn": {
+      "sourceHash": "a4899f3e9b74",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.loadingGame": {
+      "sourceHash": "f500b601c301",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.submittingResult": {
+      "sourceHash": "a13f91f407e1",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.submitError": {
+      "sourceHash": "f273c1706eef",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.cooldownWait": {
+      "sourceHash": "a2600aa655aa",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.alreadyClaimed": {
+      "sourceHash": "79d6f17df9f8",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.gameNotFound": {
+      "sourceHash": "b672a452ba4d",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.bandNotAllowed": {
+      "sourceHash": "d9616eba2ecf",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.debriefTitle": {
+      "sourceHash": "fcb378525adc",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.ecoGames": {
+      "sourceHash": "90a96b91e50f",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.bandLabel": {
+      "sourceHash": "0bd9cec57e50",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.language": {
+      "sourceHash": "a4fe65264ef7",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.finishSample": {
+      "sourceHash": "a6c7a84baa67",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.stubSubtitle": {
+      "sourceHash": "5732f0f7fbaa",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.predictionSubmit": {
+      "sourceHash": "52970c4f4ce5",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.chooseQuizMode": {
+      "sourceHash": "8c44f6c56921",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.quizModePractice": {
+      "sourceHash": "d3857b12b4ce",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.quizModePracticeDesc": {
+      "sourceHash": "c66913de883f",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.quizModeDaily": {
+      "sourceHash": "9203dd2feae7",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.quizModeDailyDesc": {
+      "sourceHash": "38898ad81f78",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.quizModeLives": {
+      "sourceHash": "3624a5a2d768",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.quizModeLivesDesc": {
+      "sourceHash": "1c9f43c8aa88",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.chooseTopic": {
+      "sourceHash": "f2f17bc458a5",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.allTopics": {
+      "sourceHash": "884af1b3622e",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.visualTimerToggle": {
+      "sourceHash": "0d2b1a45dd6b",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.startQuiz": {
+      "sourceHash": "56628cf84569",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.nextQuestion": {
+      "sourceHash": "bfad14e4dfe4",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.takeYourTime": {
+      "sourceHash": "e0adcfcf556e",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.dailyAlreadyClaimedNote": {
+      "sourceHash": "d5294622d50a",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.topicsToRevisit": {
+      "sourceHash": "881c9a1e15fe",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.missedQuestionsCount": {
+      "sourceHash": "d76f4b22f4a6",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.correctAnswerWas": {
+      "sourceHash": "fb019d338b43",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.perfectScoreTitle": {
+      "sourceHash": "f34ee532fd5a",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.perfectScoreText": {
+      "sourceHash": "ce6afa5e476c",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.reduceAnimation": {
+      "sourceHash": "16158a985ab4",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.itemCondition": {
+      "sourceHash": "a609f282674c",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.conditionClean": {
+      "sourceHash": "a3f944a9bdf0",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.conditionDirty": {
+      "sourceHash": "b4008ba0f98e",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.nextItem": {
+      "sourceHash": "5c6100e8f68d",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.wastePerfectText": {
+      "sourceHash": "77ef9f5a9418",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.confusedCategory": {
+      "sourceHash": "430944a2443a",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.binRecycle": {
+      "sourceHash": "7f7a5269d4a5",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.binCompost": {
+      "sourceHash": "81f82062dc03",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.binTrash": {
+      "sourceHash": "c560122ac470",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.binPaper": {
+      "sourceHash": "35045eff549e",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.binPlastic": {
+      "sourceHash": "b83700147fd7",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.binGlass": {
+      "sourceHash": "82c268188cd6",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.binMetal": {
+      "sourceHash": "ecf783a585cb",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.binEwaste": {
+      "sourceHash": "d0d9954742f9",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.binHazardous": {
+      "sourceHash": "b97ac05e0d40",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.yearLabel": {
+      "sourceHash": "89f6832560de",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.enableAnimations": {
+      "sourceHash": "70bf4d48ba54",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.lastDecisionInsight": {
+      "sourceHash": "1d7ecddb3e1f",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.delayedConsequenceTriggered": {
+      "sourceHash": "f4eacc6f4e0e",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.collapseHeading": {
+      "sourceHash": "a438f703282c",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.decidingMeterHeading": {
+      "sourceHash": "9a2e3b99d750",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.reflectionCorrectMsg": {
+      "sourceHash": "050c7cbf6486",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.reflectionWrongMsg": {
+      "sourceHash": "857b0e78dce6",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.delayedSurprisesTitle": {
+      "sourceHash": "3316a5deecef",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.meter_carbon": {
+      "sourceHash": "694c87c2e0b0",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.meter_livelihoods": {
+      "sourceHash": "2d486e42694c",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.meter_water": {
+      "sourceHash": "7ca7dea90680",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.meter_trust": {
+      "sourceHash": "d386e152ee18",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.caseLabel": {
+      "sourceHash": "15f86e24ed25",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.evidenceOpened": {
+      "sourceHash": "03867aea70ac",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.inspectEvidencePrompt": {
+      "sourceHash": "021df52e2da2",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.verdictLabel": {
+      "sourceHash": "4a36f89dafb0",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.verdict_accurate": {
+      "sourceHash": "e6f9742f068a",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.verdict_misleading": {
+      "sourceHash": "3165316abcf8",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.verdict_false": {
+      "sourceHash": "60a33e6cf515",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.reasonLabel": {
+      "sourceHash": "95b25a1b057e",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.selectReason": {
+      "sourceHash": "38435efb7422",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.submitRuling": {
+      "sourceHash": "515bf763cb3f",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.verdictCorrect": {
+      "sourceHash": "51b969794ae9",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.verdictWrong": {
+      "sourceHash": "3a8491da4036",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.reasonCorrect": {
+      "sourceHash": "b078b7afd8d8",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.reasonWrong": {
+      "sourceHash": "db67fcbdde47",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.nextCase": {
+      "sourceHash": "380471a65b83",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.previewMode": {
+      "sourceHash": "8e5ab5ca0b28",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.matchChoosePack": {
+      "sourceHash": "59db0aab3fc9",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.matchMemoryToggle": {
+      "sourceHash": "f3b2780f052d",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.matchAttempts": {
+      "sourceHash": "06e70139fcf5",
+      "te": {
+        "status": "machine",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "note": ""
+      }
+    },
+    "common.selectLevel": {
+      "sourceHash": "d70b99810b1f",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.levelLabel": {
+      "sourceHash": "71f5b14c4ac4",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.levelShort": {
+      "sourceHash": "35b07c8e1b68",
+      "te": {
+        "status": "reviewed",
+        "note": ""
+      },
+      "hi": {
+        "status": "reviewed",
+        "note": ""
+      }
+    },
+    "common.highestUnlockedLabel": {
+      "sourceHash": "7f94c7710188",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.starsEarnedLabel": {
+      "sourceHash": "f512ca8f7197",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.levelUnlockedBanner": {
+      "sourceHash": "3f080c4cf5be",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.firstClearBonus": {
+      "sourceHash": "c0338ea67047",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.retryLevel": {
+      "sourceHash": "d8035bf21db2",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.nextLevel": {
+      "sourceHash": "e6493bb8f0d6",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.backToLevels": {
+      "sourceHash": "9ccd0c74f668",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.levelLockedNote": {
+      "sourceHash": "d32d99c4f99d",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.levelClearedStatus": {
+      "sourceHash": "2e90a75f6b79",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.levelTryAgainStatus": {
+      "sourceHash": "546247368f1b",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.loadingProgress": {
+      "sourceHash": "a46d24295d89",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.currentLevelTag": {
+      "sourceHash": "e0d1b68224bf",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationTier_retry": {
+      "sourceHash": "dd313140ff97",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationTier_pass": {
+      "sourceHash": "2525f2a58e51",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationTier_two": {
+      "sourceHash": "cd56d2fa0d5b",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationTier_three": {
+      "sourceHash": "eb6f03efb9ef",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationStatusCleared": {
+      "sourceHash": "ab31923083b6",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationStatusRetry": {
+      "sourceHash": "b3395efb3c96",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationPracticeHeading": {
+      "sourceHash": "7c777dbdbd37",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationPracticeFallback": {
+      "sourceHash": "1ad00c1e6371",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationMuteSounds": {
+      "sourceHash": "c2680b660a27",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.celebrationUnmuteSounds": {
+      "sourceHash": "d01ddd50ef67",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.newBadgeEarned": {
+      "sourceHash": "0e88865a138c",
+      "te": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Telugu translation in Phase 3."
+      },
+      "hi": {
+        "status": "pending",
+        "note": "Existing game-shell key pending Hindi translation in Phase 3."
+      }
+    },
+    "common.studyTitle": {
+      "sourceHash": "e539dcab9b37",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studySubtitle": {
+      "sourceHash": "bb083d626876",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyContinueHeading": {
+      "sourceHash": "7e412fd41461",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyContinueBtn": {
+      "sourceHash": "9bf475f1903c",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStartChapter": {
+      "sourceHash": "3327bbcdb232",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyContinueChapter": {
+      "sourceHash": "800e12ef8c47",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyReviewChapter": {
+      "sourceHash": "49e2002c3293",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyEmptyTitle": {
+      "sourceHash": "766513df955d",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyEmptyDesc": {
+      "sourceHash": "2cb6c889fb67",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyLoadError": {
+      "sourceHash": "ce915f78e912",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyRetry": {
+      "sourceHash": "942087cc2d41",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStudentOnlyError": {
+      "sourceHash": "a8678ed205a6",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyBackToStudy": {
+      "sourceHash": "a8d47a4e3e23",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyBackToChapter": {
+      "sourceHash": "4feca7b928d3",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyBackToDashboard": {
+      "sourceHash": "97ba1d394fab",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studySubjectGeneral": {
+      "sourceHash": "d1325478e8d9",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyCardCount": {
+      "sourceHash": "1f0f90bcaf15",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyMinutes": {
+      "sourceHash": "af4e91cacb8f",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStatusNotStarted": {
+      "sourceHash": "ba35f0c47d86",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStatusInProgress": {
+      "sourceHash": "c1f88e9d6c41",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStatusDone": {
+      "sourceHash": "22a970d2e5b1",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyDraftBadge": {
+      "sourceHash": "91b829ae8423",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyReviewedBadge": {
+      "sourceHash": "fad6057bb540",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyClassTag": {
+      "sourceHash": "52e40ad748cd",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyYourClassTag": {
+      "sourceHash": "02a45696bfbf",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyCardsSectionTitle": {
+      "sourceHash": "cc7f771276df",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studySuggestedGames": {
+      "sourceHash": "0431f18f41b7",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyPlayGame": {
+      "sourceHash": "bc2e9f2d0190",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyPlayRelatedGame": {
+      "sourceHash": "e8208704672b",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyPlayEcoQuiz": {
+      "sourceHash": "9056a0f6bdfc",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyCardProgressLabel": {
+      "sourceHash": "57dbeb5fcf89",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStepHook": {
+      "sourceHash": "997575f92ade",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStepKeyIdea": {
+      "sourceHash": "79d03cb31e0b",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStepLocalExample": {
+      "sourceHash": "39b7607edfa5",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStepCheck": {
+      "sourceHash": "7ff51d376e57",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyStepComplete": {
+      "sourceHash": "8681a7543aa3",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyNextToKeyIdea": {
+      "sourceHash": "778f1a4dcb9d",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyNextToExample": {
+      "sourceHash": "db684de9d4e0",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyNextToCheck": {
+      "sourceHash": "79c39ab2fd15",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyNextQuestion": {
+      "sourceHash": "bfad14e4dfe4",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyFinishCard": {
+      "sourceHash": "a0f9640622d1",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studySubmitAnswer": {
+      "sourceHash": "598cfab13ad1",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyAnswerCorrect": {
+      "sourceHash": "e2581a9d7d0c",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyAnswerIncorrect": {
+      "sourceHash": "318a6bb0a0e6",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyAlreadyGradedNote": {
+      "sourceHash": "5342845b8006",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studySourceHeading": {
+      "sourceHash": "2c42e0d3e63d",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studySourceExplain": {
+      "sourceHash": "991a0619b78d",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studySourcePagesSingle": {
+      "sourceHash": "aaf89a2e8dd2",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studySourcePagesRange": {
+      "sourceHash": "245cfa53e236",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyAccuracy": {
+      "sourceHash": "ac991dd3c2d9",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyAlreadyCompletedMsg": {
+      "sourceHash": "544165b3027d",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyFirstCompleteMsg": {
+      "sourceHash": "c672a3535c4f",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyChapterBonusText": {
+      "sourceHash": "b459574ffc13",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyNextCard": {
+      "sourceHash": "3a7461e2fdc1",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyViewChapterSummary": {
+      "sourceHash": "aaff38bd0e38",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyChapterCompleteTitle": {
+      "sourceHash": "31ccce9f25ee",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyChapterCompleteStatus": {
+      "sourceHash": "1e8a15e7fd65",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyCardsCompletedStat": {
+      "sourceHash": "1fa67da5906a",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyWeakTopicsHeading": {
+      "sourceHash": "881c9a1e15fe",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyAllMastered": {
+      "sourceHash": "0fa91911b0bb",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyInvalidCardTitle": {
+      "sourceHash": "4f4fd9c12857",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyInvalidCardDesc": {
+      "sourceHash": "a724415fb06d",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyOfflineQueuedMsg": {
+      "sourceHash": "8982c2ff14a8",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyRetrySubmit": {
+      "sourceHash": "8fc2e587a1e2",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyMarkReviewed": {
+      "sourceHash": "de8e7dc6fe3d",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyMarkDraft": {
+      "sourceHash": "b2264d554d33",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyReviewToggleHint": {
+      "sourceHash": "659cfe596ca8",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyQuickActionTitle": {
+      "sourceHash": "e539dcab9b37",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.studyQuickActionStart": {
+      "sourceHash": "7523f6c0576f",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.taskTypePhoto": {
+      "sourceHash": "478d489bfcf6",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.taskTypeText": {
+      "sourceHash": "bbb1b4607c3d",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.taskTypeNumber": {
+      "sourceHash": "b1f3a5b85f6a",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.taskTypeChoice": {
+      "sourceHash": "987caef59af7",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.taskTypeStudy": {
+      "sourceHash": "789ea71dc8dc",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.taskStatusDraft": {
+      "sourceHash": "ebf12ef47cf5",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.taskStatusPublished": {
+      "sourceHash": "92340695899b",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.taskStatusClosed": {
+      "sourceHash": "c21ead0614e7",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.subStatusSubmitted": {
+      "sourceHash": "64900440a8c9",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.subStatusReturned": {
+      "sourceHash": "3610231fdcab",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.subStatusApproved": {
+      "sourceHash": "87b42e40c2a2",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.subStatusNotSubmitted": {
+      "sourceHash": "d3289e625281",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.navTasks": {
+      "sourceHash": "b3a60e61a523",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksTitle": {
+      "sourceHash": "faf873550350",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksSubtitle": {
+      "sourceHash": "c75f74aca5a1",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksTabTodo": {
+      "sourceHash": "100ec1bc78a4",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksTabSubmitted": {
+      "sourceHash": "64900440a8c9",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksTabDone": {
+      "sourceHash": "11a6767d5674",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksEmptyTodo": {
+      "sourceHash": "4ede0aa7e0c8",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksEmptySubmitted": {
+      "sourceHash": "6c3cf774a251",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksEmptyDone": {
+      "sourceHash": "7000641be041",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksDueOverdue": {
+      "sourceHash": "d660945bc299",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksDueSoon": {
+      "sourceHash": "9a9143036dec",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksDueUpcoming": {
+      "sourceHash": "5f1a2542e4e4",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksDueCountLabel": {
+      "sourceHash": "2bbdfaeb1e19",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksPhotoNoFacesNotice": {
+      "sourceHash": "818dbf33a385",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksConfirmSubmitTitle": {
+      "sourceHash": "1e2cfe3c0793",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "common.tasksConfirmSubmitBody": {
+      "sourceHash": "b6b9f6d79c9b",
+      "te": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      },
+      "hi": {
+        "status": "deferred",
+        "note": "Out of scope (Study/Tasks stay in English)."
+      }
+    },
+    "nav.pageTitle": {
+      "sourceHash": "0cffeadf51be",
+      "context": "Document title template (AppShell)",
+      "te": {
+        "status": "reviewed",
+        "backTranslation": "{{title}} | EcoLearn",
+        "note": "DNT token/brand"
+      },
+      "hi": {
+        "status": "reviewed",
+        "backTranslation": "{{title}} | EcoLearn",
+        "note": "DNT token/brand"
+      }
+    },
+    "nav.public.login": {
+      "sourceHash": "9d6322c1f4d9",
+      "context": "Header public link (AppShell)",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Login",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Login",
+        "note": ""
+      }
+    },
+    "nav.public.logIn": {
+      "sourceHash": "2ded4a3ee653",
+      "context": "Secondary link button (NotFoundPage / Signup)",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Login",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Please log in",
+        "note": ""
+      }
+    },
+    "nav.public.getStarted": {
+      "sourceHash": "983f31101864",
+      "context": "Primary CTA nav link (AppShell)",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Get started",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Get started",
+        "note": ""
+      }
+    },
+    "nav.public.backToDashboard": {
+      "sourceHash": "97ba1d394fab",
+      "context": "Back button (Profile, Leaderboard, Notifications)",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Go back to Dashboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Go back to Dashboard",
+        "note": ""
+      }
+    },
+    "nav.student.dashboard": {
+      "sourceHash": "67b696468610",
+      "context": "Student nav item",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Dashboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Dashboard",
+        "note": ""
+      }
+    },
+    "nav.student.tasks": {
+      "sourceHash": "b3a60e61a523",
+      "context": "Student nav item",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Tasks",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Tasks",
+        "note": ""
+      }
+    },
+    "nav.student.study": {
+      "sourceHash": "3ff5620b0294",
+      "context": "Student nav item",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Study",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Study",
+        "note": ""
+      }
+    },
+    "nav.student.challenges": {
+      "sourceHash": "40b9c8f44487",
+      "context": "Student nav item (scrolls to tasks/challenges)",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Challenges",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Challenges",
+        "note": ""
+      }
+    },
+    "nav.student.leaderboard": {
+      "sourceHash": "31b471215872",
+      "context": "Student nav item",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Leaderboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Leaderboard",
+        "note": ""
+      }
+    },
+    "nav.student.ecoGuide": {
+      "sourceHash": "ad816784a811",
+      "context": "Student nav item (product name DNT)",
+      "te": {
+        "status": "reviewed",
+        "backTranslation": "EcoGuide",
+        "note": "DNT token/brand"
+      },
+      "hi": {
+        "status": "reviewed",
+        "backTranslation": "EcoGuide",
+        "note": "DNT token/brand"
+      }
+    },
+    "nav.student.notifications": {
+      "sourceHash": "788011833a5a",
+      "context": "Student nav item",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Notifications",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Notifications",
+        "note": ""
+      }
+    },
+    "nav.student.profile": {
+      "sourceHash": "d696a35bdd18",
+      "context": "Student nav item",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Profile",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Profile",
+        "note": ""
+      }
+    },
+    "nav.student.logout": {
+      "sourceHash": "d0527e4b3d65",
+      "context": "Student nav danger button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Log out",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Log out",
+        "note": ""
+      }
+    },
+    "nav.footer.aboutUs": {
+      "sourceHash": "5d8c71abc527",
+      "context": "Footer link",
+      "te": {
+        "status": "machine",
+        "backTranslation": "About Us",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "About Us",
+        "note": ""
+      }
+    },
+    "nav.footer.contact": {
+      "sourceHash": "2b5c3d26721a",
+      "context": "Footer link",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Contact",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Contact",
+        "note": ""
+      }
+    },
+    "nav.footer.privacyPolicy": {
+      "sourceHash": "506ff3946215",
+      "context": "Footer link",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Privacy Policy",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Privacy Policy",
+        "note": ""
+      }
+    },
+    "nav.footer.termsOfService": {
+      "sourceHash": "4afa55bf7aec",
+      "context": "Footer link",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Terms of Service",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Terms of Service",
+        "note": ""
+      }
+    },
+    "nav.footer.copyright": {
+      "sourceHash": "46823d71353a",
+      "context": "Footer copyright notice",
+      "te": {
+        "status": "machine",
+        "backTranslation": "© {{year}} EcoLearn Platform. All rights reserved.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "© {{year}} EcoLearn Platform. All rights reserved.",
+        "note": ""
+      }
+    },
+    "nav.language.label": {
+      "sourceHash": "a4fe65264ef7",
+      "context": "Language switcher select aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Language",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Language",
+        "note": ""
+      }
+    },
+    "nav.language.en": {
+      "sourceHash": "69374b09b168",
+      "context": "Language code option (DNT)",
+      "te": {
+        "status": "reviewed",
+        "backTranslation": "EN",
+        "note": "DNT token/brand"
+      },
+      "hi": {
+        "status": "reviewed",
+        "backTranslation": "EN",
+        "note": "DNT token/brand"
+      }
+    },
+    "nav.language.te": {
+      "sourceHash": "4aa7f53b126d",
+      "context": "Language code option (DNT)",
+      "te": {
+        "status": "reviewed",
+        "backTranslation": "TE",
+        "note": "DNT token/brand"
+      },
+      "hi": {
+        "status": "reviewed",
+        "backTranslation": "TE",
+        "note": "DNT token/brand"
+      }
+    },
+    "nav.language.hi": {
+      "sourceHash": "cd6f6854353f",
+      "context": "Language code option (DNT)",
+      "te": {
+        "status": "reviewed",
+        "backTranslation": "HI",
+        "note": "DNT token/brand"
+      },
+      "hi": {
+        "status": "reviewed",
+        "backTranslation": "HI",
+        "note": "DNT token/brand"
+      }
+    },
+    "nav.language.enName": {
+      "sourceHash": "ba118bf7fc9c",
+      "context": "Language display name",
+      "te": {
+        "status": "machine",
+        "backTranslation": "English",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "English",
+        "note": ""
+      }
+    },
+    "nav.language.teName": {
+      "sourceHash": "a4504b3d0ff7",
+      "context": "Language display name",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Telugu",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Telugu",
+        "note": ""
+      }
+    },
+    "nav.language.hiName": {
+      "sourceHash": "63c2dc51d089",
+      "context": "Language display name",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Hindi",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Hindi",
+        "note": ""
+      }
+    },
+    "errors.boundary.heading": {
+      "sourceHash": "ab827e3fe17d",
+      "context": "ErrorBoundary heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Something went wrong",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Something went wrong",
+        "note": ""
+      }
+    },
+    "errors.boundary.title": {
+      "sourceHash": "23ec964d348a",
+      "context": "ErrorBoundary Alert title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Unexpected display error",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Unexpected display error",
+        "note": ""
+      }
+    },
+    "errors.boundary.message": {
+      "sourceHash": "120ee5b8a1a9",
+      "context": "ErrorBoundary body message",
+      "te": {
+        "status": "machine",
+        "backTranslation": "An unexpected issue occurred while showing this page. Your saved progress is safe.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "An unexpected issue occurred while showing this page. Your saved progress is safe.",
+        "note": ""
+      }
+    },
+    "errors.boundary.reload": {
+      "sourceHash": "46c8780b832e",
+      "context": "ErrorBoundary primary button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Reload the page",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Reload page",
+        "note": ""
+      }
+    },
+    "errors.boundary.goHome": {
+      "sourceHash": "82bc39f68192",
+      "context": "ErrorBoundary secondary button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Go to Home",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Go to Home",
+        "note": ""
+      }
+    },
+    "errors.notFound.pageTitle": {
+      "sourceHash": "cb2f00d1e554",
+      "context": "404 page title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Page not found",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Page not found",
+        "note": ""
+      }
+    },
+    "errors.notFound.title": {
+      "sourceHash": "a469ab4ca4e5",
+      "context": "404 heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Page not found",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Page not found",
+        "note": ""
+      }
+    },
+    "errors.notFound.description": {
+      "sourceHash": "f6c8176707db",
+      "context": "404 description",
+      "te": {
+        "status": "machine",
+        "backTranslation": "The page you requested does not exist or may have moved.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "The page you requested does not exist or has moved.",
+        "note": ""
+      }
+    },
+    "errors.notFound.backHome": {
+      "sourceHash": "eec784267763",
+      "context": "404 primary CTA",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Go back to Home",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Go back to Home",
+        "note": ""
+      }
+    },
+    "errors.games.submissionFailed": {
+      "sourceHash": "13ddd866499a",
+      "context": "useGameResult fallback error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Submission failed",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not submit",
+        "note": ""
+      }
+    },
+    "a11y.skipToMain": {
+      "sourceHash": "c887f134c26e",
+      "context": "Skip link",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Go to main content",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Go to main content",
+        "note": ""
+      }
+    },
+    "a11y.accountLoading": {
+      "sourceHash": "59b2b2a32652",
+      "context": "ProtectedRoute spinner aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Your account is loading",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Your account is loading",
+        "note": ""
+      }
+    },
+    "a11y.nav.primary": {
+      "sourceHash": "efe10c80ec8a",
+      "context": "Primary nav landmark aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Main",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Main",
+        "note": ""
+      }
+    },
+    "a11y.nav.mobile": {
+      "sourceHash": "806f228ffbd4",
+      "context": "Mobile nav drawer aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Mobile navigation",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Mobile navigation",
+        "note": ""
+      }
+    },
+    "a11y.nav.footer": {
+      "sourceHash": "26c87bb51e69",
+      "context": "Footer nav landmark aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Footer",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Footer",
+        "note": ""
+      }
+    },
+    "a11y.nav.openMenu": {
+      "sourceHash": "ef373a9f3656",
+      "context": "Mobile toggle button aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Open navigation menu",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Open navigation menu",
+        "note": ""
+      }
+    },
+    "a11y.nav.closeMenu": {
+      "sourceHash": "208ff89db776",
+      "context": "Mobile toggle button aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Close navigation menu",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Close navigation menu",
+        "note": ""
+      }
+    },
+    "a11y.alert.dismiss": {
+      "sourceHash": "cfbecfd90a4c",
+      "context": "Alert dismiss button aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Dismiss notice",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Close alert",
+        "note": ""
+      }
+    },
+    "a11y.button.working": {
+      "sourceHash": "a92f0449a9f7",
+      "context": "Button loading spinner aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Working",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Work in progress",
+        "note": ""
+      }
+    },
+    "a11y.meter.progress": {
+      "sourceHash": "4664827f8e89",
+      "context": "Meter fallback aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Progress",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Progress",
+        "note": ""
+      }
+    },
+    "a11y.dialog.close": {
+      "sourceHash": "c8df66c5fe3f",
+      "context": "Modal close button aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Close dialog",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Close dialog",
+        "note": ""
+      }
+    },
+    "a11y.spinner.loading": {
+      "sourceHash": "dc380888c4e2",
+      "context": "Spinner fallback aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading",
+        "note": ""
+      }
+    },
+    "a11y.tabs.sections": {
+      "sourceHash": "9bae918add9a",
+      "context": "Tabs tablist aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Sections",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Sections",
+        "note": ""
+      }
+    },
+    "a11y.games.meters": {
+      "sourceHash": "efd2ff93442f",
+      "context": "MeterBar region aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Meters",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Meters",
+        "note": ""
+      }
+    },
+    "a11y.games.ecoMatchItems": {
+      "sourceHash": "fb8e7a1a3cb7",
+      "context": "EcoMatch left column aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Items",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Items",
+        "note": ""
+      }
+    },
+    "a11y.games.ecoMatchMatches": {
+      "sourceHash": "98abff28a940",
+      "context": "EcoMatch right column aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Matches",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Matches",
+        "note": ""
+      }
+    },
+    "a11y.games.gardenSeasons": {
+      "sourceHash": "7057717a5b98",
+      "context": "GardenPlanner season radiogroup aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Select season",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Select season",
+        "note": ""
+      }
+    },
+    "a11y.games.gardenCrops": {
+      "sourceHash": "015e7c03f24b",
+      "context": "GardenPlanner crop radiogroup aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Select crop to plant",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Select crop to plant",
+        "note": ""
+      }
+    },
+    "a11y.games.gardenBeds": {
+      "sourceHash": "23b3c8b1406e",
+      "context": "GardenPlanner grid aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "3 by 3 garden beds",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "3 by 3 garden beds",
+        "note": ""
+      }
+    },
+    "a11y.games.oceanSector": {
+      "sourceHash": "a1b05b4a2fa4",
+      "context": "OceanCleanup playfield aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Ocean cleanup sector",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Ocean cleanup area",
+        "note": ""
+      }
+    },
+    "a11y.games.riverNodes": {
+      "sourceHash": "7cc4fecbd8df",
+      "context": "RiverForensic nodes aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "River nodes",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "River nodes",
+        "note": ""
+      }
+    },
+    "a11y.games.smogToggleCurves": {
+      "sourceHash": "c068938ed51d",
+      "context": "PollutionChart toggle group aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Toggle pollutant curves",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Toggle pollution lines",
+        "note": ""
+      }
+    },
+    "a11y.games.smogChartLabel": {
+      "sourceHash": "e91d8741887f",
+      "context": "PollutionChart SVG aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Illustrative 24-hour pollutant concentrations",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Illustrative chart of 24-hour pollution levels",
+        "note": ""
+      }
+    },
+    "a11y.games.foodWebGraph": {
+      "sourceHash": "70709e9e382d",
+      "context": "FoodWebSvg SVG aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Ecosystem food web graph",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Ecosystem food web graph",
+        "note": ""
+      }
+    },
+    "auth.landing.pageTitle": {
+      "sourceHash": "e6d33d867896",
+      "context": "Landing page document title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Learn, play, act for the Earth",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Learn, play, act for the Earth",
+        "note": ""
+      }
+    },
+    "auth.landing.heroBadge": {
+      "sourceHash": "38bebd79d82d",
+      "context": "Hero badge",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Join 10,000+ students saving the Earth",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Join 10,000+ students saving the Earth",
+        "note": ""
+      }
+    },
+    "auth.landing.heroTitleLead": {
+      "sourceHash": "cf40ee8d7402",
+      "context": "Hero headline prefix",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Learn. Play. Practice.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Learn. Play. Act.",
+        "note": ""
+      }
+    },
+    "auth.landing.heroTitleHighlight": {
+      "sourceHash": "f1a5751e9826",
+      "context": "Hero headline highlight",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Save the Earth.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Save the Earth.",
+        "note": ""
+      }
+    },
+    "auth.landing.heroSubtitle": {
+      "sourceHash": "6b14e7693d8d",
+      "context": "Hero subtitle",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Turn environmental education into real-life action. Play quizzes, finish sustainability tasks, and compete with schools worldwide.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Turn environmental education into real-life action. Take interactive quizzes, complete sustainability challenges, and compete with schools worldwide.",
+        "note": ""
+      }
+    },
+    "auth.landing.signInCta": {
+      "sourceHash": "57ce58fa8f69",
+      "context": "Hero primary button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Sign in to Dashboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Sign in to Dashboard",
+        "note": ""
+      }
+    },
+    "auth.landing.createAccountCta": {
+      "sourceHash": "3bf6dd41dca5",
+      "context": "Hero secondary button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Create an account",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Create an account",
+        "note": ""
+      }
+    },
+    "auth.landing.stats.co2Saved": {
+      "sourceHash": "765831b5eae6",
+      "context": "Stat tile label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "CO2 reduced (kg)",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "CO2 saved (kg)",
+        "note": ""
+      }
+    },
+    "auth.landing.stats.tasksDone": {
+      "sourceHash": "395183bc7135",
+      "context": "Stat tile label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Completed tasks",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Tasks completed",
+        "note": ""
+      }
+    },
+    "auth.landing.stats.dailyQuest": {
+      "sourceHash": "52811739b14a",
+      "context": "Preview widget title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Daily Eco Quest",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Daily Eco Quest",
+        "note": ""
+      }
+    },
+    "auth.landing.stats.active": {
+      "sourceHash": "92340695899b",
+      "context": "Preview widget badge",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Active",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Active",
+        "note": ""
+      }
+    },
+    "auth.landing.features.heading": {
+      "sourceHash": "03d8c9e79e7f",
+      "context": "Features section heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "How you will bring change",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "How you will bring change",
+        "note": ""
+      }
+    },
+    "auth.landing.features.subheading": {
+      "sourceHash": "d1551a4282d7",
+      "context": "Features subheading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Our platform combines learning through games and practical tasks to show real environmental impact.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Our platform combines game-based learning and practical tasks to create real environmental impact.",
+        "note": ""
+      }
+    },
+    "auth.landing.features.items.learning.title": {
+      "sourceHash": "fcb0847e4cea",
+      "context": "Feature card title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Engaging learning",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Interesting learning",
+        "note": ""
+      }
+    },
+    "auth.landing.features.items.learning.description": {
+      "sourceHash": "ccfacd4c9257",
+      "context": "Feature card text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Test your environmental knowledge with fun mini-games on topics from biodiversity to renewable energy.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Test your environmental knowledge with fun mini-games on topics from biodiversity to renewable energy.",
+        "note": ""
+      }
+    },
+    "auth.landing.features.items.action.title": {
+      "sourceHash": "681e96cf3e1f",
+      "context": "Feature card title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Real-life actions",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Real action",
+        "note": ""
+      }
+    },
+    "auth.landing.features.items.action.description": {
+      "sourceHash": "a3d0fa33a130",
+      "context": "Feature card text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Take on impactful tasks like starting a recycling drive, planting a tree, or saving energy at home.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Complete impactful tasks like starting recycling, planting a tree, or saving energy at home.",
+        "note": ""
+      }
+    },
+    "auth.landing.features.items.leaderboard.title": {
+      "sourceHash": "897e900b6ca1",
+      "context": "Feature card title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Global leaderboards",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Global leaderboards",
+        "note": ""
+      }
+    },
+    "auth.landing.features.items.leaderboard.description": {
+      "sourceHash": "431b6e414713",
+      "context": "Feature card text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Compete with friends and other schools to see who earns the most Eco Points.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Compete with friends and other schools to see who gets the most Eco Points.",
+        "note": ""
+      }
+    },
+    "auth.landing.features.items.rewards.title": {
+      "sourceHash": "ff1a3f32b721",
+      "context": "Feature card title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Earn rewards",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Win rewards",
+        "note": ""
+      }
+    },
+    "auth.landing.features.items.rewards.description": {
+      "sourceHash": "3845c365c01b",
+      "context": "Feature card text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Track your daily streak, earn Eco Points, and measure your environmental impact.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Track your daily streak, earn Eco Points, and measure your environmental impact.",
+        "note": ""
+      }
+    },
+    "auth.roles.pageTitle": {
+      "sourceHash": "3bf6dd41dca5",
+      "context": "RoleSelection document title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Create account",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Create account",
+        "note": ""
+      }
+    },
+    "auth.roles.heading": {
+      "sourceHash": "3bf6dd41dca5",
+      "context": "RoleSelection heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Create account",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Create account",
+        "note": ""
+      }
+    },
+    "auth.roles.subheading": {
+      "sourceHash": "4df1ca7b7774",
+      "context": "RoleSelection subtitle",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Choose your role to get started with EcoLearn",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Choose your role to start with EcoLearn",
+        "note": ""
+      }
+    },
+    "auth.roles.alreadyHaveAccount": {
+      "sourceHash": "e77fea936d3e",
+      "context": "Prompt link prefix",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Already have an account?",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Do you already have an account?",
+        "note": ""
+      }
+    },
+    "auth.roles.items.student.title": {
+      "sourceHash": "2a164d541578",
+      "context": "Role card title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Student",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Student",
+        "note": ""
+      }
+    },
+    "auth.roles.items.student.description": {
+      "sourceHash": "9e726d13ffb7",
+      "context": "Role card text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Join classes, finish eco-tasks, and earn points.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Join classes, finish eco-tasks, and earn points.",
+        "note": ""
+      }
+    },
+    "auth.roles.items.teacher.title": {
+      "sourceHash": "5eeee52ec1e5",
+      "context": "Role card title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Teacher",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Teacher",
+        "note": ""
+      }
+    },
+    "auth.roles.items.teacher.description": {
+      "sourceHash": "711282e80a4d",
+      "context": "Role card text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Manage your classes and track student progress.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Manage your classes and view student progress.",
+        "note": ""
+      }
+    },
+    "auth.roles.items.school.title": {
+      "sourceHash": "5e8ab273d83e",
+      "context": "Role card title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "School Administrator",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "School Administrator",
+        "note": ""
+      }
+    },
+    "auth.roles.items.school.description": {
+      "sourceHash": "e5eaf3071f72",
+      "context": "Role card text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Register your institution and monitor school-wide impact.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Register your institution and monitor school-wide impact.",
+        "note": ""
+      }
+    },
+    "auth.login.pageTitle": {
+      "sourceHash": "2ded4a3ee653",
+      "context": "Login document title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Login",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Login",
+        "note": ""
+      }
+    },
+    "auth.login.heading": {
+      "sourceHash": "2ded4a3ee653",
+      "context": "Login heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Login",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Login",
+        "note": ""
+      }
+    },
+    "auth.login.subtitle": {
+      "sourceHash": "cb6907d2d7bb",
+      "context": "Login subtitle",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Sign in to go to your EcoLearn dashboard.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Sign in to go to your EcoLearn dashboard.",
+        "note": ""
+      }
+    },
+    "auth.login.submit": {
+      "sourceHash": "2ded4a3ee653",
+      "context": "Login button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Login",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Log in",
+        "note": ""
+      }
+    },
+    "auth.login.newPrompt": {
+      "sourceHash": "6c35b14c7da7",
+      "context": "Signup prompt prefix",
+      "te": {
+        "status": "machine",
+        "backTranslation": "New to EcoLearn?",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "New to EcoLearn?",
+        "note": ""
+      }
+    },
+    "auth.login.createAccount": {
+      "sourceHash": "3bf6dd41dca5",
+      "context": "Signup link",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Create account",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Create account",
+        "note": ""
+      }
+    },
+    "auth.login.showPassword": {
+      "sourceHash": "6aeaa6a53d09",
+      "context": "Password toggle aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Show password",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Show password",
+        "note": ""
+      }
+    },
+    "auth.login.hidePassword": {
+      "sourceHash": "a60a56c584b3",
+      "context": "Password toggle aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Hide password",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Hide password",
+        "note": ""
+      }
+    },
+    "auth.login.errorFallback": {
+      "sourceHash": "06d74735a6b9",
+      "context": "Login error fallback",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Please check your details.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Please check your information.",
+        "note": ""
+      }
+    },
+    "auth.fields.fullName": {
+      "sourceHash": "8e00cdf71fa7",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Full name",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Full name",
+        "note": ""
+      }
+    },
+    "auth.fields.email": {
+      "sourceHash": "09bf25ef3083",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Email address",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Email address",
+        "note": ""
+      }
+    },
+    "auth.fields.password": {
+      "sourceHash": "e7cf3ef4f17c",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Password",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Password",
+        "note": ""
+      }
+    },
+    "auth.fields.confirmPassword": {
+      "sourceHash": "c292210c4416",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Confirm password",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Confirm password",
+        "note": ""
+      }
+    },
+    "auth.fields.age": {
+      "sourceHash": "39b7370f30a3",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Age",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Age",
+        "note": ""
+      }
+    },
+    "auth.fields.educationLevel": {
+      "sourceHash": "282a8ce23496",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Education level",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Education level",
+        "note": ""
+      }
+    },
+    "auth.fields.address": {
+      "sourceHash": "56ef8f20955f",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Address",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Address",
+        "note": ""
+      }
+    },
+    "auth.fields.school": {
+      "sourceHash": "6cd2e331855d",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "School",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "School",
+        "note": ""
+      }
+    },
+    "auth.fields.institutionSelect": {
+      "sourceHash": "70d9e497b6f4",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Select institution",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Select institution",
+        "note": ""
+      }
+    },
+    "auth.fields.mentor": {
+      "sourceHash": "abed867eaac8",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Teacher / Mentor name",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Teacher / Mentor name",
+        "note": ""
+      }
+    },
+    "auth.fields.classSelect": {
+      "sourceHash": "272921b6e8bd",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Select class",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Select class",
+        "note": ""
+      }
+    },
+    "auth.fields.schoolName": {
+      "sourceHash": "f0aaefef215e",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "School name",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "School name",
+        "note": ""
+      }
+    },
+    "auth.fields.schoolAddress": {
+      "sourceHash": "aeafd60f210e",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "School address",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "School address",
+        "note": ""
+      }
+    },
+    "auth.fields.adminEmail": {
+      "sourceHash": "5db188403177",
+      "context": "Form field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Admin email",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Admin email",
+        "note": ""
+      }
+    },
+    "auth.educationLevels.school": {
+      "sourceHash": "6cd2e331855d",
+      "context": "Education band option",
+      "te": {
+        "status": "machine",
+        "backTranslation": "School",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "School",
+        "note": ""
+      }
+    },
+    "auth.educationLevels.intermediate": {
+      "sourceHash": "3b1cfa63d7d9",
+      "context": "Education band option",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Intermediate",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Intermediate",
+        "note": ""
+      }
+    },
+    "auth.educationLevels.ug": {
+      "sourceHash": "56d68aa6518c",
+      "context": "Education band option",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Undergraduate (UG)",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Graduate / Undergraduate (UG)",
+        "note": ""
+      }
+    },
+    "auth.educationLevels.pg": {
+      "sourceHash": "37442d2293d1",
+      "context": "Education band option",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Postgraduate (PG)",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Postgraduate (PG)",
+        "note": ""
+      }
+    },
+    "auth.signup.createAccount": {
+      "sourceHash": "0dffe234b447",
+      "context": "Submit button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Create account",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Create account",
+        "note": ""
+      }
+    },
+    "auth.signup.logIn": {
+      "sourceHash": "2ded4a3ee653",
+      "context": "Auth switch link",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Login",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Log in",
+        "note": ""
+      }
+    },
+    "auth.signup.alreadyHaveAccount": {
+      "sourceHash": "e77fea936d3e",
+      "context": "Link prompt prefix",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Already have an account?",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Do you already have an account?",
+        "note": ""
+      }
+    },
+    "auth.signup.alreadyRegistered": {
+      "sourceHash": "bd5714e2bec9",
+      "context": "Link prompt prefix",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Already registered?",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Already registered?",
+        "note": ""
+      }
+    },
+    "auth.signup.registrationFailed": {
+      "sourceHash": "774f4ecd8339",
+      "context": "Signup fallback error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Registration failed. Please try again.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Registration failed. Please try again.",
+        "note": ""
+      }
+    },
+    "auth.signup.student.pageTitle": {
+      "sourceHash": "23f013bd4d65",
+      "context": "Student signup document title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Student Sign Up",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Student Sign Up",
+        "note": ""
+      }
+    },
+    "auth.signup.student.heading": {
+      "sourceHash": "23f013bd4d65",
+      "context": "Student signup heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Student Sign Up",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Student Sign Up",
+        "note": ""
+      }
+    },
+    "auth.signup.student.subtitle": {
+      "sourceHash": "46351be7eacd",
+      "context": "Student signup subtitle",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Create your EcoQuest student account",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Create your EcoQuest student account",
+        "note": ""
+      }
+    },
+    "auth.signup.student.selectInstitutionPlaceholder": {
+      "sourceHash": "e5f8f9052b0b",
+      "context": "Dropdown placeholder",
+      "te": {
+        "status": "machine",
+        "backTranslation": "-- Select your institution --",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "-- Select your institution --",
+        "note": ""
+      }
+    },
+    "auth.signup.student.loadingMentors": {
+      "sourceHash": "7a04851433dd",
+      "context": "Dropdown loading option",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading teachers...",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading teachers...",
+        "note": ""
+      }
+    },
+    "auth.signup.student.selectMentorPlaceholder": {
+      "sourceHash": "1b8b80735c69",
+      "context": "Dropdown placeholder",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Select Teacher / Mentor",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Select Teacher / Mentor",
+        "note": ""
+      }
+    },
+    "auth.signup.student.loadingClasses": {
+      "sourceHash": "f124645c456c",
+      "context": "Dropdown loading option",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading classes...",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading classes...",
+        "note": ""
+      }
+    },
+    "auth.signup.student.selectClassPlaceholder": {
+      "sourceHash": "4a9df5a875a5",
+      "context": "Dropdown placeholder",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Select class",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Select class",
+        "note": ""
+      }
+    },
+    "auth.signup.student.errors.loadSchools": {
+      "sourceHash": "69fb7941fac6",
+      "context": "API error banner",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Could not load list of institutions.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not load list of institutions.",
+        "note": ""
+      }
+    },
+    "auth.signup.student.errors.loadMentors": {
+      "sourceHash": "4d76a93cc5a9",
+      "context": "API error banner",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Could not load teachers for this institution.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not load teachers for this institution.",
+        "note": ""
+      }
+    },
+    "auth.signup.student.errors.loadClasses": {
+      "sourceHash": "eb44c2f6f8b7",
+      "context": "API error banner",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Could not load classes for this teacher.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not load classes for this teacher.",
+        "note": ""
+      }
+    },
+    "auth.signup.student.errors.missingSelections": {
+      "sourceHash": "a63846cd908e",
+      "context": "Validation error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Before creating account please select your institution, mentor, and class.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Before creating account please select your institution, mentor, and class.",
+        "note": ""
+      }
+    },
+    "auth.signup.teacher.pageTitle": {
+      "sourceHash": "d7fba2d3d4f5",
+      "context": "Teacher signup document title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Teacher Sign Up",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Teacher Sign Up",
+        "note": ""
+      }
+    },
+    "auth.signup.teacher.heading": {
+      "sourceHash": "d7fba2d3d4f5",
+      "context": "Teacher signup heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Teacher Sign Up",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Teacher Sign Up",
+        "note": ""
+      }
+    },
+    "auth.signup.teacher.subtitle": {
+      "sourceHash": "bbcadca791ed",
+      "context": "Teacher signup subtitle",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Create your EcoQuest teacher account",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Create your EcoQuest teacher account",
+        "note": ""
+      }
+    },
+    "auth.signup.teacher.selectSchoolPlaceholder": {
+      "sourceHash": "7bcdd2a3794c",
+      "context": "Dropdown placeholder",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Select your school",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Select your school",
+        "note": ""
+      }
+    },
+    "auth.signup.teacher.errors.loadSchools": {
+      "sourceHash": "036525662229",
+      "context": "API error banner",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Could not load school list. Please try again.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not load school list. Please try again.",
+        "note": ""
+      }
+    },
+    "auth.signup.teacher.errors.missingSchool": {
+      "sourceHash": "13a1ff26c0d0",
+      "context": "Validation error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Please select a school from the list.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Please select a school from the list.",
+        "note": ""
+      }
+    },
+    "auth.signup.school.pageTitle": {
+      "sourceHash": "25ee4bde3112",
+      "context": "School signup document title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Register your school",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Register your school",
+        "note": ""
+      }
+    },
+    "auth.signup.school.heading": {
+      "sourceHash": "25ee4bde3112",
+      "context": "School signup heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Register your school",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Register your school",
+        "note": ""
+      }
+    },
+    "auth.signup.school.subtitle": {
+      "sourceHash": "53b9a2438f5a",
+      "context": "School signup subtitle",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Create an admin account to manage teachers and students.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Create an admin account to manage teachers and students.",
+        "note": ""
+      }
+    },
+    "auth.signup.school.errorSummaryTitle": {
+      "sourceHash": "e2ebd1b2dacb",
+      "context": "Error summary title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Please fix the following errors:",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Please fix the following errors:",
+        "note": ""
+      }
+    },
+    "auth.signup.school.errors.schoolNameRequired": {
+      "sourceHash": "78572f18fa96",
+      "context": "Validation error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "School name is required.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "School name is required.",
+        "note": ""
+      }
+    },
+    "auth.signup.school.errors.addressRequired": {
+      "sourceHash": "b9902b7f030c",
+      "context": "Validation error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Address is required.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Address is required.",
+        "note": ""
+      }
+    },
+    "auth.signup.school.errors.adminEmailRequired": {
+      "sourceHash": "4483aa852e57",
+      "context": "Validation error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Admin email is required.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Admin email is required.",
+        "note": ""
+      }
+    },
+    "auth.signup.school.errors.passwordMin": {
+      "sourceHash": "1da023356624",
+      "context": "Validation error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Password must have at least 6 characters.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Password must be at least 6 characters.",
+        "note": ""
+      }
+    },
+    "auth.signup.school.errors.passwordMismatch": {
+      "sourceHash": "6c6e178ad2a8",
+      "context": "Validation error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Passwords do not match.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Passwords do not match.",
+        "note": ""
+      }
+    },
+    "auth.signup.school.errors.unknown": {
+      "sourceHash": "f8cb714fa49e",
+      "context": "Fallback error",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Unknown error occurred during registration.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "An unknown error occurred during registration.",
+        "note": ""
+      }
+    },
+    "dashboard.bands.explorer": {
+      "sourceHash": "c39d646f1076",
+      "context": "Learning band badge",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Explorer",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Explorer",
+        "note": ""
+      }
+    },
+    "dashboard.bands.achiever": {
+      "sourceHash": "d25db0bcd404",
+      "context": "Learning band badge",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Achiever",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Achiever",
+        "note": ""
+      }
+    },
+    "dashboard.bands.innovator": {
+      "sourceHash": "73d6561e38d4",
+      "context": "Learning band badge",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Innovator",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Innovator",
+        "note": ""
+      }
+    },
+    "dashboard.student.pageTitle": {
+      "sourceHash": "d9d5fc559ee6",
+      "context": "Dashboard page title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Student Dashboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Student Dashboard",
+        "note": ""
+      }
+    },
+    "dashboard.student.loading": {
+      "sourceHash": "4ecefaae7ab1",
+      "context": "Loading indicator text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading dashboard...",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading dashboard...",
+        "note": ""
+      }
+    },
+    "dashboard.student.loadingLabel": {
+      "sourceHash": "7424b1ac3258",
+      "context": "Spinner aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading dashboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading dashboard",
+        "note": ""
+      }
+    },
+    "dashboard.student.logoutConfirm": {
+      "sourceHash": "067f10b73411",
+      "context": "Logout confirmation prompt",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Are you sure you want to log out?",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Do you really want to log out?",
+        "note": ""
+      }
+    },
+    "dashboard.student.welcome": {
+      "sourceHash": "8ee14abac676",
+      "context": "Dashboard hero heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Welcome back, {{name}}!",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Welcome back, {{name}}!",
+        "note": ""
+      }
+    },
+    "dashboard.student.subtitle": {
+      "sourceHash": "682f90addc7d",
+      "context": "Dashboard hero subheading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Are you ready to bring change today?",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Are you ready to make a difference today?",
+        "note": ""
+      }
+    },
+    "dashboard.student.streak_one": {
+      "sourceHash": "dfde1b56525a",
+      "context": "Streak badge singular",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{count}} day streak!",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{count}} day streak!",
+        "note": ""
+      }
+    },
+    "dashboard.student.streak_other": {
+      "sourceHash": "dfde1b56525a",
+      "context": "Streak badge plural",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{count}} days streak!",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{count}} days streak!",
+        "note": ""
+      }
+    },
+    "dashboard.student.summaryStatsLabel": {
+      "sourceHash": "9df820fee72b",
+      "context": "Stats region aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Summary statistics",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Summary statistics",
+        "note": ""
+      }
+    },
+    "dashboard.student.ecoPoints": {
+      "sourceHash": "8b1ec9eec41f",
+      "context": "Stat card label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Eco Points",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Eco Points",
+        "note": ""
+      }
+    },
+    "dashboard.student.badgesEarned": {
+      "sourceHash": "94a3a1da8282",
+      "context": "Stat card label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Badges earned",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Badges earned",
+        "note": ""
+      }
+    },
+    "dashboard.student.quickActions.heading": {
+      "sourceHash": "2cc2b6f7f200",
+      "context": "Section heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Quick Actions",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Quick Actions",
+        "note": ""
+      }
+    },
+    "dashboard.student.quickActions.takeQuiz": {
+      "sourceHash": "0ac3bac0feba",
+      "context": "Quick action button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Play quiz",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Play quiz",
+        "note": ""
+      }
+    },
+    "dashboard.student.quickActions.viewLeaderboard": {
+      "sourceHash": "fcda659bfc14",
+      "context": "Quick action button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "View Leaderboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "View Leaderboard",
+        "note": ""
+      }
+    },
+    "dashboard.student.badges.heading": {
+      "sourceHash": "9a203d85bfae",
+      "context": "Badges section heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Your Eco Badges",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Your Eco Badges",
+        "note": ""
+      }
+    },
+    "dashboard.student.badges.empty": {
+      "sourceHash": "e31e4076bba8",
+      "context": "Badges empty text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "No badges earned yet",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "No badges earned",
+        "note": ""
+      }
+    },
+    "dashboard.student.tasks.heading": {
+      "sourceHash": "52029ab39608",
+      "context": "Tasks section heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Teacher-assigned tasks",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Tasks assigned by teacher",
+        "note": ""
+      }
+    },
+    "dashboard.student.tasks.viewAll": {
+      "sourceHash": "a911e68aece4",
+      "context": "Link button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "View all tasks ({{count}})",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "View all tasks ({{count}})",
+        "note": ""
+      }
+    },
+    "dashboard.student.tasks.pointsBadge": {
+      "sourceHash": "229a5329505f",
+      "context": "Task points badge",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{points}} points",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{points}} points",
+        "note": ""
+      }
+    },
+    "dashboard.student.tasks.actionResubmit": {
+      "sourceHash": "250add2f69ac",
+      "context": "Task button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Edit and resubmit",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Correct and resubmit",
+        "note": ""
+      }
+    },
+    "dashboard.student.tasks.actionView": {
+      "sourceHash": "a944a7b12112",
+      "context": "Task button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "View task",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "View task",
+        "note": ""
+      }
+    },
+    "dashboard.student.tasks.actionOpen": {
+      "sourceHash": "c7bccce5147b",
+      "context": "Task button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Open task",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Open task",
+        "note": ""
+      }
+    },
+    "dashboard.student.tasks.emptyTitle": {
+      "sourceHash": "01dd7f008d6f",
+      "context": "EmptyState title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "No tasks assigned yet",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "No tasks assigned yet",
+        "note": ""
+      }
+    },
+    "dashboard.student.tasks.emptyDescription": {
+      "sourceHash": "d1820dd0af63",
+      "context": "EmptyState description",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Your teacher has not assigned any tasks yet.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Your teacher has not assigned any tasks yet.",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.heading": {
+      "sourceHash": "9b6df9056fc0",
+      "context": "Section heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Your environmental impact",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Your environmental impact",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.co2Saved": {
+      "sourceHash": "8498bdfbd423",
+      "context": "Impact stat heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "CO2 reduced",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "CO2 saved",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.kgValue": {
+      "sourceHash": "4e6275071122",
+      "context": "Weight value",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{value}} kg",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{value}} kg",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.treesEquiv_one": {
+      "sourceHash": "6790e9e8938e",
+      "context": "Impact caption singular",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Equivalent to planting {{count}} tree this month!",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Equivalent to planting {{count}} tree this month!",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.treesEquiv_other": {
+      "sourceHash": "641ae71cb31c",
+      "context": "Impact caption plural",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Equivalent to planting {{count}} trees this month!",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Equivalent to planting {{count}} trees this month!",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.plasticReduced": {
+      "sourceHash": "d05264fbabd1",
+      "context": "Impact stat heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Plastic reduced",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Plastic reduction",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.bottlesDiverted_one": {
+      "sourceHash": "bb3eb21e6aab",
+      "context": "Impact caption singular",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{count}} plastic bottle kept out of landfills!",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{count}} plastic bottle saved from going into trash!",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.bottlesDiverted_other": {
+      "sourceHash": "ddd02e3d61c5",
+      "context": "Impact caption plural",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{count}} plastic bottles kept out of landfills!",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{count}} plastic bottles saved from going into trash!",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.weeklyGoal": {
+      "sourceHash": "e0ee17ecda37",
+      "context": "Meter label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Weekly goal progress",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Weekly goal progress",
+        "note": ""
+      }
+    },
+    "dashboard.student.impact.keepGoing": {
+      "sourceHash": "d6328468f520",
+      "context": "Motivation caption",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Keep going! You are doing very well this week.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Keep going! You are doing very well this week.",
+        "note": ""
+      }
+    },
+    "dashboard.profile.pageTitle": {
+      "sourceHash": "eca193e8e97a",
+      "context": "Profile page title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Student Profile",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Student Profile",
+        "note": ""
+      }
+    },
+    "dashboard.profile.heading": {
+      "sourceHash": "eca193e8e97a",
+      "context": "Profile page heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Student Profile",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Student Profile",
+        "note": ""
+      }
+    },
+    "dashboard.profile.subtitle": {
+      "sourceHash": "365cc74c8dd1",
+      "context": "Profile subtitle",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Manage your personal details and education level.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Manage your personal information and education level.",
+        "note": ""
+      }
+    },
+    "dashboard.profile.loading": {
+      "sourceHash": "4a47f12d23c4",
+      "context": "Loading text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading profile...",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading profile...",
+        "note": ""
+      }
+    },
+    "dashboard.profile.loadingLabel": {
+      "sourceHash": "3535ababfaeb",
+      "context": "Spinner aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading profile",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading profile",
+        "note": ""
+      }
+    },
+    "dashboard.profile.fields.fullName": {
+      "sourceHash": "8e00cdf71fa7",
+      "context": "Profile field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Full name",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Full name",
+        "note": ""
+      }
+    },
+    "dashboard.profile.fields.email": {
+      "sourceHash": "09bf25ef3083",
+      "context": "Profile field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Email address",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Email address",
+        "note": ""
+      }
+    },
+    "dashboard.profile.fields.schoolName": {
+      "sourceHash": "f252a94c7842",
+      "context": "Profile field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "School/College name",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "School/College name",
+        "note": ""
+      }
+    },
+    "dashboard.profile.fields.category": {
+      "sourceHash": "292c06f0045a",
+      "context": "Profile field label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Category",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Category",
+        "note": ""
+      }
+    },
+    "dashboard.profile.actions.edit": {
+      "sourceHash": "fec2ac0f4cf1",
+      "context": "Action button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Edit profile",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Edit profile",
+        "note": ""
+      }
+    },
+    "dashboard.profile.actions.save": {
+      "sourceHash": "35322b5bb5a2",
+      "context": "Action button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Save changes",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Save changes",
+        "note": ""
+      }
+    },
+    "dashboard.profile.actions.cancel": {
+      "sourceHash": "19766ed6ccb2",
+      "context": "Action button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Cancel",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Cancel",
+        "note": ""
+      }
+    },
+    "dashboard.profile.avatar.alt": {
+      "sourceHash": "d696a35bdd18",
+      "context": "Avatar img alt",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Profile",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Profile",
+        "note": ""
+      }
+    },
+    "dashboard.profile.avatar.defaultLabel": {
+      "sourceHash": "b42940f58527",
+      "context": "Default avatar aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Default profile image",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Default profile image",
+        "note": ""
+      }
+    },
+    "dashboard.profile.avatar.uploadButton": {
+      "sourceHash": "a2a1fbe6ab45",
+      "context": "Camera button aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Upload profile photo",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Upload profile photo",
+        "note": ""
+      }
+    },
+    "dashboard.profile.avatar.chooseFile": {
+      "sourceHash": "71b9eb95098e",
+      "context": "File input aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Choose profile photo file",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Choose profile photo file",
+        "note": ""
+      }
+    },
+    "dashboard.profile.messages.loadError": {
+      "sourceHash": "715db2fccf19",
+      "context": "Error banner",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Could not load profile details.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not load profile details.",
+        "note": ""
+      }
+    },
+    "dashboard.profile.messages.saveSuccess": {
+      "sourceHash": "5d76b99b7f95",
+      "context": "Success banner",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Profile updated successfully!",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Profile updated successfully!",
+        "note": ""
+      }
+    },
+    "dashboard.profile.messages.saveError": {
+      "sourceHash": "69ce723f5789",
+      "context": "Error banner",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Profile update failed. Please try again.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not update profile. Please try again.",
+        "note": ""
+      }
+    },
+    "dashboard.profile.messages.invalidImage": {
+      "sourceHash": "3093b6072c2a",
+      "context": "Validation banner",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Please select a valid image file.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Please choose a valid image file.",
+        "note": ""
+      }
+    },
+    "dashboard.profile.messages.imageTooLarge": {
+      "sourceHash": "f65fe96b0aa6",
+      "context": "Validation banner",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Profile photo must be less than 2 MB.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Profile photo must be smaller than 2 MB.",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.pageTitle": {
+      "sourceHash": "4dd977649d80",
+      "context": "Leaderboard page title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Eco Leaderboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Eco Leaderboard",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.heading": {
+      "sourceHash": "4dd977649d80",
+      "context": "Leaderboard heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Eco Leaderboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Eco Leaderboard",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.subtitle": {
+      "sourceHash": "65a1d0de9fb9",
+      "context": "Leaderboard subtitle",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Top eco warriors bringing change",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Top environmental warriors bringing change",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.loading": {
+      "sourceHash": "1e2927b41334",
+      "context": "Loading text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading leaderboard...",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading leaderboard...",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.loadingLabel": {
+      "sourceHash": "a5cc0648a39f",
+      "context": "Spinner aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading leaderboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading leaderboard",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.errorTitle": {
+      "sourceHash": "8caee0739094",
+      "context": "Alert title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Leaderboard could not load",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not load leaderboard",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.errorMessage": {
+      "sourceHash": "fbae3a747154",
+      "context": "Alert body",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Could not load leaderboard. Please try again shortly.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not load leaderboard. Please try again later.",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.tableCaption": {
+      "sourceHash": "ec9c574d9137",
+      "context": "Table caption",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Student Eco Points leaderboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Student Eco Points leaderboard",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.studentCount_one": {
+      "sourceHash": "c223d387da7d",
+      "context": "Header count badge singular",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{count}} student",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{count}} student",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.studentCount_other": {
+      "sourceHash": "df6a758eb75b",
+      "context": "Header count badge plural",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{count}} students",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{count}} students",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.totalPoints": {
+      "sourceHash": "41bea5d6e782",
+      "context": "Header points badge",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Total {{points}} points",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Total {{points}} points",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.classValue": {
+      "sourceHash": "4b020549f490",
+      "context": "Class cell value",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Class {{name}}",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Class {{name}}",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.columns.globalRank": {
+      "sourceHash": "3ecc60060953",
+      "context": "Column header",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Global rank",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Global rank",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.columns.collegeRank": {
+      "sourceHash": "92d5608c91bc",
+      "context": "Column header",
+      "te": {
+        "status": "machine",
+        "backTranslation": "School / College rank",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "School / College rank",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.columns.student": {
+      "sourceHash": "2a164d541578",
+      "context": "Column header",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Student",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Student",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.columns.school": {
+      "sourceHash": "6cd2e331855d",
+      "context": "Column header",
+      "te": {
+        "status": "machine",
+        "backTranslation": "School",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "School",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.columns.class": {
+      "sourceHash": "4f3a9bd00397",
+      "context": "Column header",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Class",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Class",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.columns.ecoPoints": {
+      "sourceHash": "8b1ec9eec41f",
+      "context": "Column header",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Eco Points",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Eco Points",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.filters.searchLabel": {
+      "sourceHash": "a09757da1746",
+      "context": "Filter input label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Search students",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Search students",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.filters.searchPlaceholder": {
+      "sourceHash": "21a7f6fd481e",
+      "context": "Filter input placeholder",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Search students...",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Search students...",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.filters.schoolLabel": {
+      "sourceHash": "4f9c15d2419e",
+      "context": "Filter select label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Filter by school",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Filter by school",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.filters.allSchools": {
+      "sourceHash": "05122e9a0e20",
+      "context": "Filter option",
+      "te": {
+        "status": "machine",
+        "backTranslation": "All schools",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "All schools",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.filters.classLabel": {
+      "sourceHash": "4ad0a923f706",
+      "context": "Filter input label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Filter by class",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Filter by class",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.filters.classPlaceholder": {
+      "sourceHash": "88048d454df2",
+      "context": "Filter input placeholder",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Filter by class...",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Filter by class...",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.emptyTitle": {
+      "sourceHash": "e99461cdc531",
+      "context": "EmptyState title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "No students found",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "No student found",
+        "note": ""
+      }
+    },
+    "dashboard.leaderboard.emptyDescription": {
+      "sourceHash": "5e49616a631f",
+      "context": "EmptyState description",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Please try changing your filters or search word",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Try changing your filters or search term",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.pageTitle": {
+      "sourceHash": "92eb24315a46",
+      "context": "Notifications page title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Your Notifications",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Your Notifications",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.heading": {
+      "sourceHash": "92eb24315a46",
+      "context": "Notifications heading",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Your Notifications",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Your Notifications",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.subtitle": {
+      "sourceHash": "4c5cc013daf5",
+      "context": "Notifications subtitle",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Tasks due today or past their due date.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Tasks due today or past their due date.",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.loading": {
+      "sourceHash": "26ebd1dd7745",
+      "context": "Loading text",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading your notifications...",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading your notifications...",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.loadingLabel": {
+      "sourceHash": "885fe21d4be1",
+      "context": "Spinner aria-label",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Loading notifications",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Loading notifications",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.errorTitle": {
+      "sourceHash": "163284db6640",
+      "context": "Alert title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Notifications are unavailable",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Notifications unavailable",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.errorMessage": {
+      "sourceHash": "025cca8c1b0f",
+      "context": "Alert body",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Could not load notifications right now.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Could not load notifications right now.",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.overdueBadge": {
+      "sourceHash": "c53523f61a84",
+      "context": "Status badge",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Overdue task",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Overdue task",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.dueTodayBadge": {
+      "sourceHash": "ac605577c329",
+      "context": "Status badge",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Task due today",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Task due today",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.pointsAtStake_one": {
+      "sourceHash": "8332ade180f8",
+      "context": "Points badge singular",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{count}} Eco Points available",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{count}} Eco Points at stake",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.pointsAtStake_other": {
+      "sourceHash": "0bb221fe67c1",
+      "context": "Points badge plural",
+      "te": {
+        "status": "machine",
+        "backTranslation": "{{count}} Eco Points available",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "{{count}} Eco Points at stake",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.completeAction": {
+      "sourceHash": "dae71a1cf779",
+      "context": "Task action button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Complete",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Complete",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.emptyTitle": {
+      "sourceHash": "70b98144fba1",
+      "context": "EmptyState title",
+      "te": {
+        "status": "machine",
+        "backTranslation": "All done!",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "All done!",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.emptyDescription": {
+      "sourceHash": "6c3a45ab0b5e",
+      "context": "EmptyState description",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Right now you have no urgent tasks or notifications.",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Right now you have no urgent tasks or notifications.",
+        "note": ""
+      }
+    },
+    "dashboard.notifications.returnAction": {
+      "sourceHash": "16ec0c9189e8",
+      "context": "EmptyState CTA button",
+      "te": {
+        "status": "machine",
+        "backTranslation": "Return to Dashboard",
+        "note": ""
+      },
+      "hi": {
+        "status": "machine",
+        "backTranslation": "Return to Dashboard",
+        "note": ""
+      }
+    }
+  }
+}

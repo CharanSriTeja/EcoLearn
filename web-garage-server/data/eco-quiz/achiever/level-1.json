@@ -1,0 +1,60 @@
+{
+  "gameId": "eco-quiz",
+  "band": "achiever",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Easy Concepts",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "10 foundational questions with full hints and no life limit.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      1
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": true,
+    "requireMixedTopics": false,
+    "scenarioMode": false
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-achiever-l1-q1",
+      "text": {
+        "en": "Which sector directly emits greenhouse gases when coal is burned for electricity?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Thermal power generation"
+        },
+        {
+          "en": "Rainwater harvesting"
+        },
+        {
+          "en": "Drip irrigation"
+        },
+        {
+          "en": "Bicycle commuting"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Coal-fired power stations oxidize fossil carbon into CO2."
+      },
+      "topic": "climate",
+      "bands": [
+        "achiever"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "gameId": "greenwash-buster",
+  "band": "achiever",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Real Certifications (Max 2 Evidence)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Mixed genuine certifications and subtle traps — maximum 2 evidence cards allowed per case!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseCount": 5,
+    "maxEvidencePerCase": 2
+  },
+  "caseIds": [
+    "gw-07",
+    "gw-09",
+    "gw-13",
+    "gw-17",
+    "gw-15"
+  ]
+}

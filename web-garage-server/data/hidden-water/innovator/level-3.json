@@ -1,0 +1,22 @@
+{
+  "gameId": "hidden-water",
+  "band": "innovator",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Rainfall Variability",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Slightly drier monsoon reduces rainfall allowance—keep calories and water balanced.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "itemCount": 3,
+    "rainfallMultiplier": 0.92,
+    "calorieMultiplier": 1,
+    "incomeMultiplier": 1
+  }
+}

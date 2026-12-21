@@ -1,0 +1,752 @@
+[
+  {
+    "id": "exp-01",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "🚌",
+    "reviewed": false,
+    "tags": ["transport", "air"],
+    "text": { "en": "Morning traffic jams choke the school gate. Parents ask for wider car drop-off lanes." },
+    "choices": [
+      {
+        "id": "bus-priority",
+        "label": { "en": "Start shared walking buses and cycle lanes" },
+        "effects": { "carbon": 8, "livelihoods": 4, "water": 0, "trust": 4 },
+        "delayed": [],
+        "insight": { "en": "Safe shared routes cut gate exhaust and build student independence." }
+      },
+      {
+        "id": "widen-car-lane",
+        "label": { "en": "Pave the school lawn for extra car lanes" },
+        "effects": { "carbon": -8, "livelihoods": 3, "water": -6, "trust": -4 },
+        "delayed": [{ "afterCards": 2, "effects": { "carbon": -5, "water": -5 } }],
+        "insight": { "en": "More lanes invite more cars and remove rainwater-absorbing soil." }
+      }
+    ]
+  },
+  {
+    "id": "exp-02",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🛍️",
+    "reviewed": false,
+    "tags": ["waste", "plastics"],
+    "text": { "en": "Single-use plastic bags litter town drains before monsoon. Vendors say cloth bags cost more." },
+    "choices": [
+      {
+        "id": "sudden-ban",
+        "label": { "en": "Fine all shops using plastic bags immediately" },
+        "effects": { "carbon": 4, "livelihoods": -10, "water": 6, "trust": -8 },
+        "delayed": [],
+        "insight": { "en": "Sudden bans without affordable alternatives hurt small vendors and public trust." }
+      },
+      {
+        "id": "cloth-coop",
+        "label": { "en": "Subsidize local tailors to supply cloth bags" },
+        "effects": { "carbon": 6, "livelihoods": 8, "water": 6, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Linking waste reduction with local tailoring protects drains and livelihoods." }
+      }
+    ]
+  },
+  {
+    "id": "exp-03",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🏞️",
+    "reviewed": false,
+    "tags": ["water", "biodiversity"],
+    "text": { "en": "The town lake is choked with weeds and trash. Builders want to fill half for shops." },
+    "choices": [
+      {
+        "id": "restore-lake",
+        "label": { "en": "Clear weeds and build a walking park" },
+        "effects": { "carbon": 4, "livelihoods": 5, "water": 10, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Restored lakes recharge groundwater, cool neighborhoods, and attract visitors." }
+      },
+      {
+        "id": "fill-lake",
+        "label": { "en": "Fill half the lake for quick shop stalls" },
+        "effects": { "carbon": -4, "livelihoods": 8, "water": -12, "trust": -4 },
+        "delayed": [{ "afterCards": 3, "effects": { "water": -10, "livelihoods": -8, "trust": -8 } }],
+        "insight": { "en": "Shrinking a lake reduces flood storage and often floods nearby shops later." }
+      }
+    ]
+  },
+  {
+    "id": "exp-04",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "☀️",
+    "reviewed": false,
+    "tags": ["energy"],
+    "text": { "en": "Power cuts disrupt afternoon classes. Your town offers funds for either diesel generators or rooftop solar." },
+    "choices": [
+      {
+        "id": "rooftop-solar",
+        "label": { "en": "Install rooftop solar panels with battery backup" },
+        "effects": { "carbon": 10, "livelihoods": 4, "water": 2, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Clean solar avoids diesel fumes and lowers school electricity bills long-term." }
+      },
+      {
+        "id": "diesel-gen",
+        "label": { "en": "Buy a cheap diesel generator right away" },
+        "effects": { "carbon": -9, "livelihoods": 2, "water": 0, "trust": 2 },
+        "delayed": [{ "afterCards": 2, "effects": { "carbon": -5, "livelihoods": -6, "trust": -5 } }],
+        "insight": { "en": "Diesel backup creates noise, smoke, and ongoing fuel expenses." }
+      }
+    ]
+  },
+  {
+    "id": "exp-05",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "💧",
+    "reviewed": false,
+    "tags": ["water"],
+    "text": { "en": "Monsoon water rushes off the school roof into muddy drains while borewells run dry in summer." },
+    "choices": [
+      {
+        "id": "rainwater-pit",
+        "label": { "en": "Build rooftop gutters and a recharge pit" },
+        "effects": { "carbon": 2, "livelihoods": 4, "water": 12, "trust": 6 },
+        "delayed": [{ "afterCards": 3, "effects": { "water": 6 } }],
+        "insight": { "en": "Harvesting roof rain refills groundwater and prevents summer water tankers." }
+      },
+      {
+        "id": "deeper-borewell",
+        "label": { "en": "Drill a deeper borewell and buy tankers" },
+        "effects": { "carbon": -4, "livelihoods": -3, "water": -10, "trust": -2 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -8 } }],
+        "insight": { "en": "Deeper drilling depletes shared aquifers without adding any new water." }
+      }
+    ]
+  },
+  {
+    "id": "exp-06",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "🍱",
+    "reviewed": false,
+    "tags": ["waste", "food"],
+    "text": { "en": "Leftover lunch scraps from the canteen pile up daily and smell behind the playground." },
+    "choices": [
+      {
+        "id": "compost-garden",
+        "label": { "en": "Compost scraps for the school vegetable garden" },
+        "effects": { "carbon": 6, "livelihoods": 4, "water": 4, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Composting keeps wet waste out of dumps and feeds healthy soil." }
+      },
+      {
+        "id": "burn-waste",
+        "label": { "en": "Dump and burn mixed scraps behind school" },
+        "effects": { "carbon": -8, "livelihoods": 0, "water": -4, "trust": -8 },
+        "delayed": [],
+        "insight": { "en": "Open burning releases toxic smoke right where students play." }
+      }
+    ]
+  },
+  {
+    "id": "exp-07",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🌳",
+    "reviewed": false,
+    "tags": ["climate", "biodiversity"],
+    "text": { "en": "Summer heat makes the main market street unbearable. Shopkeepers worry trees will hide their signboards." },
+    "choices": [
+      {
+        "id": "native-shade-trees",
+        "label": { "en": "Plant high-canopy native trees with clear signs" },
+        "effects": { "carbon": 6, "livelihoods": 6, "water": 4, "trust": 6 },
+        "delayed": [{ "afterCards": 2, "effects": { "livelihoods": 4, "trust": 4 } }],
+        "insight": { "en": "Shaded streets attract more afternoon shoppers and lower street heat." }
+      },
+      {
+        "id": "plastic-canopies",
+        "label": { "en": "Keep street bare and run outdoor mist fans" },
+        "effects": { "carbon": -6, "livelihoods": -2, "water": -8, "trust": -3 },
+        "delayed": [],
+        "insight": { "en": "Mist fans waste water and electricity without cooling surrounding concrete." }
+      }
+    ]
+  },
+  {
+    "id": "exp-08",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "❄️",
+    "reviewed": false,
+    "tags": ["energy", "climate"],
+    "text": { "en": "Classrooms feel hot in May. The committee must choose how to cool the building." },
+    "choices": [
+      {
+        "id": "cool-roof-fans",
+        "label": { "en": "Paint white cool roofs and add BLDC fans" },
+        "effects": { "carbon": 8, "livelihoods": 4, "water": 2, "trust": 5 },
+        "delayed": [],
+        "insight": { "en": "Reflective roofs and efficient fans cut heat using a fraction of AC power." }
+      },
+      {
+        "id": "ac-every-room",
+        "label": { "en": "Install old AC units with windows kept open" },
+        "effects": { "carbon": -10, "livelihoods": -4, "water": 0, "trust": 2 },
+        "delayed": [{ "afterCards": 2, "effects": { "livelihoods": -6, "trust": -4 } }],
+        "insight": { "en": "Uncooled buildings with inefficient ACs spike power bills and outages." }
+      }
+    ]
+  },
+  {
+    "id": "exp-09",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🥬",
+    "reviewed": false,
+    "tags": ["sustainable-living", "water"],
+    "text": { "en": "Farmers near town spray heavy chemical pesticides to boost short-term yield, staining nearby streams." },
+    "choices": [
+      {
+        "id": "integrated-pest",
+        "label": { "en": "Train farmers in natural pest control" },
+        "effects": { "carbon": 4, "livelihoods": 6, "water": 9, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Balanced pest control lowers chemical costs and protects stream water." }
+      },
+      {
+        "id": "ignore-runoff",
+        "label": { "en": "Ignore stream runoff to keep spraying cheap" },
+        "effects": { "carbon": -2, "livelihoods": 4, "water": -12, "trust": -6 },
+        "delayed": [{ "afterCards": 3, "effects": { "water": -8, "livelihoods": -8 } }],
+        "insight": { "en": "Polluted streams harm fish and drinking water downstream." }
+      }
+    ]
+  },
+  {
+    "id": "exp-10",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🚲",
+    "reviewed": false,
+    "tags": ["transport"],
+    "text": { "en": "Town residents want safer commutes. Delivery scooters block narrow footpaths." },
+    "choices": [
+      {
+        "id": "protected-paths",
+        "label": { "en": "Build shaded footpaths and cycle tracks" },
+        "effects": { "carbon": 8, "livelihoods": 5, "water": 2, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Safe walking and cycling lanes cut fuel costs for families and students." }
+      },
+      {
+        "id": "remove-footpaths",
+        "label": { "en": "Remove footpaths to widen motorized lanes" },
+        "effects": { "carbon": -8, "livelihoods": 2, "water": -3, "trust": -7 },
+        "delayed": [],
+        "insight": { "en": "Removing safe walking space forces short trips onto motorbikes and cars." }
+      }
+    ]
+  },
+  {
+    "id": "exp-11",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "💡",
+    "reviewed": false,
+    "tags": ["energy"],
+    "text": { "en": "School corridors stay brightly lit all day with old tube lights even when sunlight enters." },
+    "choices": [
+      {
+        "id": "daylight-leds",
+        "label": { "en": "Install skylights, LEDs, and student light monitors" },
+        "effects": { "carbon": 7, "livelihoods": 4, "water": 0, "trust": 5 },
+        "delayed": [],
+        "insight": { "en": "Combining LEDs with daylight habits saves energy every school day." }
+      },
+      {
+        "id": "keep-old-tubes",
+        "label": { "en": "Leave old fluorescent tubes running all day" },
+        "effects": { "carbon": -6, "livelihoods": -2, "water": 0, "trust": -3 },
+        "delayed": [],
+        "insight": { "en": "Wasted daytime lighting inflates school power bills unnecessarily." }
+      }
+    ]
+  },
+  {
+    "id": "exp-12",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🗑️",
+    "reviewed": false,
+    "tags": ["waste"],
+    "text": { "en": "Town garbage trucks mix wet kitchen waste and dry paper into one heap outside town." },
+    "choices": [
+      {
+        "id": "two-bin-collection",
+        "label": { "en": "Start wet and dry segregated collection" },
+        "effects": { "carbon": 6, "livelihoods": 6, "water": 5, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Segregation turns clean recyclables into income for waste workers." }
+      },
+      {
+        "id": "open-dump",
+        "label": { "en": "Keep dumping mixed trash in open pits" },
+        "effects": { "carbon": -8, "livelihoods": -2, "water": -9, "trust": -7 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -7, "trust": -6 } }],
+        "insight": { "en": "Open mixed dumps leak toxic leachate into nearby groundwater." }
+      }
+    ]
+  },
+  {
+    "id": "exp-13",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "📄",
+    "reviewed": false,
+    "tags": ["waste", "sustainable-living"],
+    "text": { "en": "Hundreds of single-sided circulars are printed each week and thrown away by Friday." },
+    "choices": [
+      {
+        "id": "digital-plus-reuse",
+        "label": { "en": "Use digital notices and reuse scrap paper" },
+        "effects": { "carbon": 5, "livelihoods": 3, "water": 4, "trust": 5 },
+        "delayed": [],
+        "insight": { "en": "Cutting needless printing saves trees, water, and stationery money." }
+      },
+      {
+        "id": "glossy-flyers",
+        "label": { "en": "Print glossy color flyers for every notice" },
+        "effects": { "carbon": -5, "livelihoods": -2, "water": -4, "trust": -2 },
+        "delayed": [],
+        "insight": { "en": "Glossy paper wastes resources and is harder to recycle." }
+      }
+    ]
+  },
+  {
+    "id": "exp-14",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🔌",
+    "reviewed": false,
+    "tags": ["waste", "pollution"],
+    "text": { "en": "Broken radios, chargers, and old batteries are piling up in town cupboards." },
+    "choices": [
+      {
+        "id": "ewaste-drive",
+        "label": { "en": "Host monthly e-waste repair and drop-off camp" },
+        "effects": { "carbon": 5, "livelihoods": 6, "water": 8, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Repairing and safely recycling electronics keeps heavy metals out of soil." }
+      },
+      {
+        "id": "scrap-burn",
+        "label": { "en": "Let informal buyers burn wires in fields" },
+        "effects": { "carbon": -8, "livelihoods": 3, "water": -10, "trust": -8 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -6, "trust": -6 } }],
+        "insight": { "en": "Burning e-waste releases poisonous smoke and pollutes farm soil." }
+      }
+    ]
+  },
+  {
+    "id": "exp-15",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🎉",
+    "reviewed": false,
+    "tags": ["water", "pollution"],
+    "text": { "en": "Festival celebrations leave chemical paints and plastic flowers floating in the town river." },
+    "choices": [
+      {
+        "id": "clay-and-flowers",
+        "label": { "en": "Promote clay idols and flower compost tanks" },
+        "effects": { "carbon": 4, "livelihoods": 6, "water": 10, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Natural clay and flower composting honor traditions while keeping rivers clean." }
+      },
+      {
+        "id": "ban-festival-river",
+        "label": { "en": "Lock river access without offering clay options" },
+        "effects": { "carbon": 2, "livelihoods": -6, "water": 4, "trust": -12 },
+        "delayed": [],
+        "insight": { "en": "Hard bans without community alternatives spark anger and low cooperation." }
+      }
+    ]
+  },
+  {
+    "id": "exp-16",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "🥤",
+    "reviewed": false,
+    "tags": ["waste", "water"],
+    "text": { "en": "Students buy dozens of small plastic water bottles during sports day." },
+    "choices": [
+      {
+        "id": "refill-stations",
+        "label": { "en": "Set up clean water refill stations" },
+        "effects": { "carbon": 6, "livelihoods": 3, "water": 6, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Free refill points remove hundreds of plastic bottles at one event." }
+      },
+      {
+        "id": "plastic-packs",
+        "label": { "en": "Distribute disposable plastic water pouches" },
+        "effects": { "carbon": -6, "livelihoods": 0, "water": -5, "trust": -3 },
+        "delayed": [],
+        "insight": { "en": "Tiny plastic pouches blow into drains and rarely get collected." }
+      }
+    ]
+  },
+  {
+    "id": "exp-17",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🦜",
+    "reviewed": false,
+    "tags": ["biodiversity"],
+    "text": { "en": "Town wants to plant saplings along the highway. A nursery offers fast exotic trees or native trees." },
+    "choices": [
+      {
+        "id": "native-species",
+        "label": { "en": "Plant diverse native shade and fruit trees" },
+        "effects": { "carbon": 6, "livelihoods": 4, "water": 6, "trust": 6 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": 4, "livelihoods": 4 } }],
+        "insight": { "en": "Native trees survive local droughts and support birds and pollinators." }
+      },
+      {
+        "id": "single-exotic",
+        "label": { "en": "Plant one thirsty fast-growing exotic tree" },
+        "effects": { "carbon": 3, "livelihoods": 2, "water": -8, "trust": -2 },
+        "delayed": [{ "afterCards": 3, "effects": { "water": -7 } }],
+        "insight": { "en": "Monoculture exotic plantations can drain soil moisture and host little wildlife." }
+      }
+    ]
+  },
+  {
+    "id": "exp-18",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🧱",
+    "reviewed": false,
+    "tags": ["water", "climate"],
+    "text": { "en": "New town sidewalks are planned. Pavers can be solid concrete or porous interlocking blocks." },
+    "choices": [
+      {
+        "id": "porous-pavers",
+        "label": { "en": "Lay permeable pavers that let rain soak" },
+        "effects": { "carbon": 3, "livelihoods": 4, "water": 10, "trust": 5 },
+        "delayed": [],
+        "insight": { "en": "Permeable surfaces cut street flooding and replenish town groundwater." }
+      },
+      {
+        "id": "solid-concrete",
+        "label": { "en": "Seal every sidewalk with solid concrete" },
+        "effects": { "carbon": -5, "livelihoods": 3, "water": -8, "trust": -2 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -6, "trust": -4 } }],
+        "insight": { "en": "Solid concrete speeds runoff and worsens monsoon waterlogging." }
+      }
+    ]
+  },
+  {
+    "id": "exp-19",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "👕",
+    "reviewed": false,
+    "tags": ["sustainable-living", "waste"],
+    "text": { "en": "Outgrown school uniforms and textbooks are thrown away each April." },
+    "choices": [
+      {
+        "id": "swap-library",
+        "label": { "en": "Run a book bank and uniform swap" },
+        "effects": { "carbon": 5, "livelihoods": 8, "water": 5, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Reusing books and uniforms saves families money and cuts textile waste." }
+      },
+      {
+        "id": "new-every-year",
+        "label": { "en": "Mandate brand-new uniform designs yearly" },
+        "effects": { "carbon": -5, "livelihoods": -8, "water": -5, "trust": -8 },
+        "delayed": [],
+        "insight": { "en": "Frequent design changes burden parents and create avoidable waste." }
+      }
+    ]
+  },
+  {
+    "id": "exp-20",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🔥",
+    "reviewed": false,
+    "tags": ["climate", "pollution"],
+    "text": { "en": "Dry autumn leaves gather on town roads. Sweepers usually burn them in piles." },
+    "choices": [
+      {
+        "id": "leaf-mulch-pits",
+        "label": { "en": "Collect leaves for park mulch and compost" },
+        "effects": { "carbon": 7, "livelihoods": 4, "water": 4, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Mulching leaves keeps town air breathable and enriches park soil." }
+      },
+      {
+        "id": "burn-leaf-piles",
+        "label": { "en": "Keep burning leaf piles on roadsides" },
+        "effects": { "carbon": -8, "livelihoods": 0, "water": -2, "trust": -7 },
+        "delayed": [],
+        "insight": { "en": "Roadside leaf fires create fine smoke that harms children and elders." }
+      }
+    ]
+  },
+  {
+    "id": "exp-21",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🍲",
+    "reviewed": false,
+    "tags": ["energy", "pollution"],
+    "text": { "en": "Roadside tea stalls still burn scrap wood and plastic, filling alleys with thick smoke." },
+    "choices": [
+      {
+        "id": "clean-cookstoves",
+        "label": { "en": "Help vendors switch to cleaner LPG or induction" },
+        "effects": { "carbon": 6, "livelihoods": 6, "water": 0, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Supporting cleaner stoves protects vendor health and alley air quality." }
+      },
+      {
+        "id": "shut-stalls",
+        "label": { "en": "Evict all stalls without offering fuel help" },
+        "effects": { "carbon": 4, "livelihoods": -12, "water": 0, "trust": -12 },
+        "delayed": [],
+        "insight": { "en": "Evicting small vendors destroys livelihoods and loses community support." }
+      }
+    ]
+  },
+  {
+    "id": "exp-22",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "🚰",
+    "reviewed": false,
+    "tags": ["water"],
+    "text": { "en": "Old school taps drip nonstop, wasting clean water across every restroom." },
+    "choices": [
+      {
+        "id": "aerators-repair",
+        "label": { "en": "Fix washers and fit low-flow tap aerators" },
+        "effects": { "carbon": 2, "livelihoods": 3, "water": 11, "trust": 5 },
+        "delayed": [],
+        "insight": { "en": "Simple aerators and washer fixes cut water waste immediately." }
+      },
+      {
+        "id": "wait-next-year",
+        "label": { "en": "Ignore dripping taps until next year" },
+        "effects": { "carbon": -1, "livelihoods": -2, "water": -9, "trust": -4 },
+        "delayed": [],
+        "insight": { "en": "Steady drips waste thousands of liters over a single term." }
+      }
+    ]
+  },
+  {
+    "id": "exp-23",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🌾",
+    "reviewed": false,
+    "tags": ["biodiversity", "sustainable-living"],
+    "text": { "en": "Unused corner plots around town have become weed-choked dumping spots." },
+    "choices": [
+      {
+        "id": "community-gardens",
+        "label": { "en": "Turn plots into community pollinator gardens" },
+        "effects": { "carbon": 5, "livelihoods": 5, "water": 6, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Neighborhood gardens bring bees back and deter illegal dumping." }
+      },
+      {
+        "id": "fence-empty",
+        "label": { "en": "Pave plots over as unused gravel lots" },
+        "effects": { "carbon": -3, "livelihoods": 0, "water": -6, "trust": -3 },
+        "delayed": [],
+        "insight": { "en": "Gravel lots trap heat and offer zero habitat for birds or insects." }
+      }
+    ]
+  },
+  {
+    "id": "exp-24",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🚌",
+    "reviewed": false,
+    "tags": ["transport", "energy"],
+    "text": { "en": "The town's old smoky buses break down often. Budget allows two different upgrades." },
+    "choices": [
+      {
+        "id": "electric-shuttle",
+        "label": { "en": "Buy quiet electric town minibuses" },
+        "effects": { "carbon": 10, "livelihoods": 5, "water": 1, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Clean reliable buses cut city smoke and keep fares affordable." }
+      },
+      {
+        "id": "cancel-bus",
+        "label": { "en": "Cancel town buses and rely on autos" },
+        "effects": { "carbon": -9, "livelihoods": -4, "water": 0, "trust": -8 },
+        "delayed": [],
+        "insight": { "en": "Without public buses, daily travel becomes costlier and more congested." }
+      }
+    ]
+  },
+  {
+    "id": "exp-25",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "🧪",
+    "reviewed": false,
+    "tags": ["pollution", "water"],
+    "text": { "en": "Science lab rinse water and old paints are poured straight into the garden drain." },
+    "choices": [
+      {
+        "id": "safe-collection",
+        "label": { "en": "Collect chemical waste safely for proper disposal" },
+        "effects": { "carbon": 2, "livelihoods": 2, "water": 10, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Separating lab chemicals protects soil microbes and local groundwater." }
+      },
+      {
+        "id": "flush-drain",
+        "label": { "en": "Dilute chemicals with tap water down drains" },
+        "effects": { "carbon": -2, "livelihoods": 0, "water": -12, "trust": -6 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -6 } }],
+        "insight": { "en": "Diluting chemicals still sends toxins into waterways and soil." }
+      }
+    ]
+  },
+  {
+    "id": "exp-26",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🔦",
+    "reviewed": false,
+    "tags": ["energy", "biodiversity"],
+    "text": { "en": "Town park floodlights shine upward all night, wasting power and confusing night birds." },
+    "choices": [
+      {
+        "id": "shielded-timers",
+        "label": { "en": "Use shielded downward LEDs with night timers" },
+        "effects": { "carbon": 6, "livelihoods": 3, "water": 2, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Downward shielded lights keep paths safe while saving power and wildlife." }
+      },
+      {
+        "id": "bright-all-night",
+        "label": { "en": "Install brighter unshielded halogen floodlights" },
+        "effects": { "carbon": -6, "livelihoods": -2, "water": -2, "trust": -3 },
+        "delayed": [],
+        "insight": { "en": "Excess upward glare wastes electricity and disrupts nocturnal insects and birds." }
+      }
+    ]
+  },
+  {
+    "id": "exp-27",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🧺",
+    "reviewed": false,
+    "tags": ["waste", "sustainable-living"],
+    "text": { "en": "Families throw out broken fans, toasters, and bicycles because spare parts seem hard to find." },
+    "choices": [
+      {
+        "id": "repair-cafe",
+        "label": { "en": "Open a weekend town repair cafe" },
+        "effects": { "carbon": 6, "livelihoods": 8, "water": 3, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Repairing appliances creates local skilled jobs and slashes waste." }
+      },
+      {
+        "id": "replace-cheap",
+        "label": { "en": "Encourage throwing away broken items for new ones" },
+        "effects": { "carbon": -6, "livelihoods": -4, "water": -3, "trust": -3 },
+        "delayed": [],
+        "insight": { "en": "Throwaway habits drain family savings and fill dumps quickly." }
+      }
+    ]
+  },
+  {
+    "id": "exp-28",
+    "band": "explorer",
+    "scale": "school",
+    "icon": "🥗",
+    "reviewed": false,
+    "tags": ["sustainable-living", "climate"],
+    "text": { "en": "School hostel meals rely on packaged snacks shipped from faraway cities." },
+    "choices": [
+      {
+        "id": "local-millet-menu",
+        "label": { "en": "Source fresh local millets, fruits, and greens" },
+        "effects": { "carbon": 6, "livelihoods": 8, "water": 6, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Local seasonal food cuts transport emissions and supports nearby farmers." }
+      },
+      {
+        "id": "packaged-meals",
+        "label": { "en": "Keep serving plastic-wrapped processed snacks" },
+        "effects": { "carbon": -6, "livelihoods": -3, "water": -3, "trust": -4 },
+        "delayed": [],
+        "insight": { "en": "Ultra-processed packaged snacks generate extra wrapper waste and transport emissions." }
+      }
+    ]
+  },
+  {
+    "id": "exp-29",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "🌊",
+    "reviewed": false,
+    "tags": ["water"],
+    "text": { "en": "Heavy rains flood low-lying school lanes because stormwater drains are blocked with silt." },
+    "choices": [
+      {
+        "id": "pre-monsoon-desilt",
+        "label": { "en": "Clean drains and create green rain gardens" },
+        "effects": { "carbon": 3, "livelihoods": 5, "water": 11, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Clean drains and rain gardens prevent monsoon flooding before it starts." }
+      },
+      {
+        "id": "raise-road-only",
+        "label": { "en": "Pour asphalt higher over clogged drains" },
+        "effects": { "carbon": -5, "livelihoods": 2, "water": -10, "trust": -6 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -6, "trust": -5 } }],
+        "insight": { "en": "Raising roads pushes floodwater straight into nearby ground-floor homes." }
+      }
+    ]
+  },
+  {
+    "id": "exp-30",
+    "band": "explorer",
+    "scale": "town",
+    "icon": "📣",
+    "reviewed": false,
+    "tags": ["sustainable-living"],
+    "text": { "en": "Town residents rarely hear how environmental budgets are spent, sparking rumors." },
+    "choices": [
+      {
+        "id": "open-dashboard",
+        "label": { "en": "Hold open ward meetings with clear budgets" },
+        "effects": { "carbon": 3, "livelihoods": 4, "water": 4, "trust": 12 },
+        "delayed": [],
+        "insight": { "en": "Transparent local planning builds lasting trust for climate projects." }
+      },
+      {
+        "id": "closed-decisions",
+        "label": { "en": "Make rules quietly without public input" },
+        "effects": { "carbon": 1, "livelihoods": -2, "water": 0, "trust": -12 },
+        "delayed": [],
+        "insight": { "en": "Top-down decisions without consultation trigger resistance even for good projects." }
+      }
+    ]
+  }
+]

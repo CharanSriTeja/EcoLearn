@@ -1,0 +1,46 @@
+{
+  "gameId": "headline-2050",
+  "band": "innovator",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: District Scale",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "20 district-scale policy cards balancing carbon, water, livelihoods, and trust.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "cardCount": 20,
+    "delayedBoost": 0,
+    "healthyMin": 35,
+    "healthyMax": 75
+  },
+  "cardIds": [
+    "inn-01",
+    "inn-02",
+    "inn-03",
+    "inn-04",
+    "inn-05",
+    "inn-06",
+    "inn-07",
+    "inn-08",
+    "inn-09",
+    "inn-10",
+    "inn-11",
+    "inn-12",
+    "inn-13",
+    "inn-14",
+    "inn-15",
+    "inn-16",
+    "inn-17",
+    "inn-18",
+    "inn-19",
+    "inn-20",
+    "inn-21",
+    "inn-22"
+  ]
+}

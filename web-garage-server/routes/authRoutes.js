@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 // Import all necessary database models
@@ -8,6 +8,7 @@ const Student = require('../models/Student');
 const Teacher = require('../models/Teacher');
 const School = require('../models/School'); // For school-level admin registration
 const Class = require('../models/Class');
+const { deriveBand } = require('../utils/studentBand');
 // ===============================================
 //         SCHOOL ADMIN AUTHENTICATION
 // ===============================================
@@ -180,9 +181,7 @@ router.post('/login/teacher', async (req, res) => {
 // @desc    Register a new student and link them to their class
 // @access  Public
 router.post('/register/student', async (req, res) => {
-  // --- THIS IS THE FIX ---
-  // Ensure ALL fields are destructured from req.body
-  const { name, email, password, age, address, educationType, school, mentor, classId } = req.body;
+  const { name, email, password, age, address, educationType, grade, school, mentor, classId } = req.body;
 
   try {
     let student = await Student.findOne({ email });
@@ -190,9 +189,29 @@ router.post('/register/student', async (req, res) => {
       return res.status(400).json({ message: 'A student with this email already exists.' });
     }
 
+    const derivedBand = deriveBand(educationType, grade);
+    if (!derivedBand) {
+      return res.status(400).json({ error: 'Invalid educationType or grade. Grade must be between 5 and 12 for school students.' });
+    }
+
+    const parsedGrade =
+      grade !== undefined && grade !== null && grade !== '' && !Number.isNaN(Number(grade))
+        ? Number(grade)
+        : undefined;
+
     // Pass the destructured variables into the constructor
     student = new Student({
-      name, email, password, age, address, educationType, school, mentor, classId
+      name,
+      email,
+      password,
+      age,
+      address,
+      educationType,
+      ...(parsedGrade !== undefined && parsedGrade >= 5 && parsedGrade <= 12 ? { grade: parsedGrade } : {}),
+      band: derivedBand,
+      school,
+      mentor,
+      classId,
     });
 
     // 1. Save the new student document

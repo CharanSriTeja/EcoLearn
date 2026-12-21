@@ -1,6 +1,482 @@
-body{
-    margin: 0;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Canopy & River — Light Palette (WCAG 2.2 AA verified) */
+  --color-bg: 244 248 245;             /* #F4F8F5 */
+  --color-surface: 255 255 255;        /* #FFFFFF */
+  --color-surface-raised: 255 255 255; /* #FFFFFF */
+  --color-surface-sunken: 232 240 234; /* #E8F0EA */
+  --color-surface-muted: 232 240 234;  /* #E8F0EA */
+  --color-text: 15 31 23;              /* #0F1F17 (16.5:1 on surface) */
+  --color-text-muted: 62 84 72;        /* #3E5448 (8.0:1 on surface) */
+  --color-text-subtle: 82 104 92;      /* #52685C (6.1:1 on surface) */
+  --color-border: 110 133 120;         /* #6E8578 (3.97:1 on white) */
+  --color-border-subtle: 203 216 208;  /* #CBD8D0 */
+  --color-border-strong: 79 102 90;    /* #4F665A */
+  --color-scrim: 15 31 23;             /* backdrop tint base */
+
+  --color-primary: 4 120 87;           /* #047857 (5.48:1) */
+  --color-primary-hover: 6 95 70;      /* #065F46 */
+  --color-on-primary: 255 255 255;     /* #FFFFFF */
+  --color-primary-soft: 209 250 229;   /* #D1FAE5 */
+  --color-on-primary-soft: 6 78 59;    /* #064E3B */
+
+  --color-accent: 3 105 161;           /* #0369A1 (5.93:1) */
+  --color-accent-hover: 7 89 133;      /* #075985 */
+  --color-on-accent: 255 255 255;      /* #FFFFFF */
+
+  --color-success: 21 128 61;          /* #15803D (5.02:1) */
+  --color-on-success: 255 255 255;
+  --color-success-soft: 220 252 231;
+  --color-on-success-soft: 20 83 45;
+  --color-success-border: 22 163 74;
+
+  --color-warning: 180 83 9;           /* #B45309 (5.02:1) */
+  --color-on-warning: 255 255 255;
+  --color-warning-soft: 254 243 199;
+  --color-on-warning-soft: 120 53 15;
+  --color-warning-border: 217 119 6;
+
+  --color-danger: 185 28 28;           /* #B91C1C (6.47:1) */
+  --color-on-danger: 255 255 255;
+  --color-danger-soft: 254 226 226;
+  --color-on-danger-soft: 127 29 29;
+  --color-danger-border: 220 38 38;
+
+  --color-info: 14 116 144;            /* #0E7490 (5.36:1) */
+  --color-on-info: 255 255 255;
+  --color-info-soft: 207 250 254;
+  --color-on-info-soft: 22 78 99;
+  --color-info-border: 8 145 178;
+
+  /* Colorblind-safe 6-colour chart palette (Okabe-Ito inspired, AA contrast) */
+  --color-chart-1: 3 105 161;          /* Blue #0369A1 */
+  --color-chart-2: 180 83 9;           /* Amber/Orange #B45309 */
+  --color-chart-3: 4 120 87;           /* Teal/Green #047857 */
+  --color-chart-4: 126 34 206;         /* Purple #7E22CE */
+  --color-chart-5: 190 24 93;          /* Magenta #BE185D */
+  --color-chart-6: 71 85 105;          /* Slate #475569 */
+
+  --color-ring: 3 105 161;
+
+  /* Radii, Shadows, Z-Index & Motion */
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+  --radius-badge: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(15 31 23 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(15 31 23 / 0.1);
+  --shadow-lg: 0 14px 28px -6px rgb(15 31 23 / 0.16);
+
+  --z-sticky: 20;
+  --z-dropdown: 30;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
 }
-*{
+
+/* Canopy & River — Dark Palette (soft off-white text on deep tinted surfaces) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: 11 20 16;                /* #0B1410 */
+  --color-surface: 18 32 26;           /* #12201A */
+  --color-surface-raised: 24 42 34;    /* #182A22 */
+  --color-surface-sunken: 8 15 12;     /* #080F0C */
+  --color-surface-muted: 26 45 36;     /* #1A2D24 */
+  --color-text: 236 250 243;           /* #ECFAF3 */
+  --color-text-muted: 171 199 184;     /* #ABC7B8 */
+  --color-text-subtle: 138 168 152;    /* #8AA898 */
+  --color-border: 101 133 116;         /* #658574 (4.14:1 on surface) */
+  --color-border-subtle: 38 62 51;     /* #263E33 */
+  --color-border-strong: 134 166 149;  /* #86A695 */
+  --color-scrim: 3 8 6;
+
+  --color-primary: 52 211 153;         /* #34D399 */
+  --color-primary-hover: 110 231 183;  /* #6EE7B7 */
+  --color-on-primary: 5 46 31;         /* #052E1F */
+  --color-primary-soft: 6 78 59;       /* #064E3B */
+  --color-on-primary-soft: 209 250 229;
+
+  --color-accent: 56 189 248;          /* #38BDF8 */
+  --color-accent-hover: 125 211 252;   /* #7DD3FC */
+  --color-on-accent: 8 47 73;          /* #082F49 */
+
+  --color-success: 74 222 128;
+  --color-on-success: 5 46 22;
+  --color-success-soft: 20 83 45;
+  --color-on-success-soft: 220 252 231;
+  --color-success-border: 74 222 128;
+
+  --color-warning: 251 191 36;
+  --color-on-warning: 41 24 2;
+  --color-warning-soft: 69 26 3;
+  --color-on-warning-soft: 254 243 199;
+  --color-warning-border: 251 191 36;
+
+  --color-danger: 248 113 113;
+  --color-on-danger: 69 10 10;
+  --color-danger-soft: 69 10 10;
+  --color-on-danger-soft: 254 226 226;
+  --color-danger-border: 248 113 113;
+
+  --color-info: 34 211 238;
+  --color-on-info: 8 51 68;
+  --color-info-soft: 22 78 99;
+  --color-on-info-soft: 207 250 254;
+  --color-info-border: 34 211 238;
+
+  /* Colorblind-safe 6-colour chart palette — dark mode */
+  --color-chart-1: 96 165 250;         /* Blue #60A5FA */
+  --color-chart-2: 251 191 36;         /* Amber #FBBF24 */
+  --color-chart-3: 52 211 153;         /* Emerald #34D399 */
+  --color-chart-4: 192 132 252;        /* Purple #C084FC */
+  --color-chart-5: 244 114 182;        /* Pink #F472B6 */
+  --color-chart-6: 148 163 184;        /* Slate #94A3B8 */
+
+  --color-ring: 56 189 248;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-md: 0 6px 16px -2px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 16px 32px -6px rgb(0 0 0 / 0.6);
+}
+
+/* No-JS fallback when data-theme has not been applied */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: 11 20 16;
+    --color-surface: 18 32 26;
+    --color-surface-raised: 24 42 34;
+    --color-surface-sunken: 8 15 12;
+    --color-surface-muted: 26 45 36;
+    --color-text: 236 250 243;
+    --color-text-muted: 171 199 184;
+    --color-text-subtle: 138 168 152;
+    --color-border: 101 133 116;
+    --color-border-subtle: 38 62 51;
+    --color-border-strong: 134 166 149;
+    --color-scrim: 3 8 6;
+    --color-primary: 52 211 153;
+    --color-primary-hover: 110 231 183;
+    --color-on-primary: 5 46 31;
+    --color-primary-soft: 6 78 59;
+    --color-on-primary-soft: 209 250 229;
+    --color-accent: 56 189 248;
+    --color-accent-hover: 125 211 252;
+    --color-on-accent: 8 47 73;
+    --color-success: 74 222 128;
+    --color-on-success: 5 46 22;
+    --color-success-soft: 20 83 45;
+    --color-on-success-soft: 220 252 231;
+    --color-success-border: 74 222 128;
+    --color-warning: 251 191 36;
+    --color-on-warning: 41 24 2;
+    --color-warning-soft: 69 26 3;
+    --color-on-warning-soft: 254 243 199;
+    --color-warning-border: 251 191 36;
+    --color-danger: 248 113 113;
+    --color-on-danger: 69 10 10;
+    --color-danger-soft: 69 10 10;
+    --color-on-danger-soft: 254 226 226;
+    --color-danger-border: 248 113 113;
+    --color-info: 34 211 238;
+    --color-on-info: 8 51 68;
+    --color-info-soft: 22 78 99;
+    --color-on-info-soft: 207 250 254;
+    --color-info-border: 34 211 238;
+    --color-chart-1: 96 165 250;
+    --color-chart-2: 251 191 36;
+    --color-chart-3: 52 211 153;
+    --color-chart-4: 192 132 252;
+    --color-chart-5: 244 114 182;
+    --color-chart-6: 148 163 184;
+    --color-ring: 56 189 248;
+  }
+}
+
+/* Explorer band personality (Classes 5-8): slightly rounder controls and cards */
+[data-band='explorer'] {
+  --radius-card: 1.25rem;
+  --radius-control: 1rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: theme('fontFamily.sans');
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgb(var(--color-text));
+    background-color: rgb(var(--color-bg));
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Smooth surface switch only after first paint and only when motion is allowed */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-theme-ready='true'] body,
+    html[data-theme-ready='true'] header,
+    html[data-theme-ready='true'] main,
+    html[data-theme-ready='true'] footer {
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    }
+  }
+
+  html[lang='te'] body,
+  html[lang='hi'] body,
+  [lang='te'],
+  [lang='hi'] {
+    line-height: 1.6;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--color-text-subtle));
+    opacity: 1;
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-primary-soft));
+    color: rgb(var(--color-on-primary-soft));
+  }
+
+  /* Prevent iOS auto-zoom on form controls */
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--color-ring));
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Paper plate for light-background textbook figures in dark mode */
+  .paper-plate {
+    background-color: #ffffff;
+    border: 1px solid rgb(var(--color-border-subtle));
+    border-radius: var(--radius-control);
+    padding: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   TEMPORARY: Overrides for FROZEN photo-verification and chat files
+   Remove this section when frozen files are unfrozen and migrated.
+   ========================================================================== */
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_modalOverlay_'] {
+  z-index: var(--z-modal);
+  background-color: rgb(var(--color-scrim) / 0.6);
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_modal_'] {
+  background: rgb(var(--color-surface-raised));
+  color: rgb(var(--color-text));
+  border: 1px solid rgb(var(--color-border-subtle));
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lg);
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_modalHeader_'] {
+  border-bottom-color: rgb(var(--color-border-subtle));
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_modalHeader_'] h2,
+[class*='_submissionSection_'] h3,
+[class*='_reviewSection_'] h3,
+[class*='_inputLabel_'],
+[class*='_value_'],
+[class*='_imageName_'],
+[class*='_contentBox_'] p {
+  color: rgb(var(--color-text));
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_label_'],
+[class*='_imageLabel_'],
+[class*='_suggestionsLabel_'] {
+  color: rgb(var(--color-text-muted));
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_closeBtn_'] {
+  min-width: 44px;
+  min-height: 44px;
+  color: rgb(var(--color-text-muted));
+  border-radius: var(--radius-control);
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_closeBtn_']:hover {
+  background-color: rgb(var(--color-surface-muted));
+  color: rgb(var(--color-text));
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_studentInfo_'],
+[class*='_contentBox_'],
+[class*='_imageSection_'] {
+  background-color: rgb(var(--color-surface-muted));
+  border-color: rgb(var(--color-border-subtle));
+  border-radius: var(--radius-control);
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_status_'][class*='_pending_'] {
+  background-color: rgb(var(--color-warning-soft));
+  color: rgb(var(--color-on-warning-soft));
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_status_'][class*='_reviewed_'] {
+  background-color: rgb(var(--color-success-soft));
+  color: rgb(var(--color-on-success-soft));
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_scoreInput_'],
+[class*='_feedbackTextarea_'] {
+  min-height: 44px;
+  font-size: 1rem;
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-text));
+  border-color: rgb(var(--color-border));
+  border-radius: var(--radius-control);
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_errorInput_'] {
+  border-color: rgb(var(--color-danger));
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_errorText_'] {
+  color: rgb(var(--color-danger));
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_suggestionBtn_'] {
+  min-height: 44px;
+  background-color: rgb(var(--color-surface-muted));
+  color: rgb(var(--color-text));
+  border-color: rgb(var(--color-border));
+  border-radius: var(--radius-control);
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_modalActions_'] {
+  border-top-color: rgb(var(--color-border-subtle));
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_cancelBtn_'] {
+  min-height: 44px;
+  color: rgb(var(--color-text));
+  border-color: rgb(var(--color-border));
+  border-radius: var(--radius-control);
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_rejectBtn_'] {
+  min-height: 44px;
+  background-color: rgb(var(--color-danger));
+  color: rgb(var(--color-on-danger));
+  border-radius: var(--radius-control);
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_approveBtn_'] {
+  min-height: 44px;
+  background-color: rgb(var(--color-primary));
+  color: rgb(var(--color-on-primary));
+  border-radius: var(--radius-control);
+}
+
+/* For frozen file: src/components/SubmissionModal/SubmissionModal.module.css */
+[class*='_approveBtn_']:hover {
+  background-color: rgb(var(--color-primary-hover));
+}
+
+/* For frozen file: src/components/ChatBot/ChatPanel.jsx */
+:root[data-theme='dark'] [class*='prose'] {
+  color: rgb(var(--color-text));
+}
+
+/* For frozen file: src/components/ChatBot/ChatPanel.jsx */
+:root[data-theme='dark'] [class*='prose'] code,
+:root[data-theme='dark'] [class*='prose'] pre {
+  background-color: rgb(var(--color-surface-sunken));
+  color: rgb(var(--color-text));
+  border-color: rgb(var(--color-border-subtle));
+}
+
+/* For frozen file: src/components/ChatBot/ChatPanel.jsx */
+:root[data-theme='dark'] [class*='prose'] a {
+  color: rgb(var(--color-accent));
+}
+
+/* For frozen file: src/components/ChatBot/ConversationSidebar.jsx */
+:root[data-theme='dark'] .bg-black\/50 {
+  background-color: rgb(var(--color-scrim) / 0.65);
 }

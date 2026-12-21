@@ -1,0 +1,23 @@
+{
+  "gameId": "smog-sleuth",
+  "band": "achiever",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: Two Sources",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Separate industrial SO2 plumes from urban exhaust spikes across 2 cases.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseCount": 2
+  },
+  "scenarioIds": [
+    "smog-so2-industrial",
+    "smog-traffic-ozone"
+  ]
+}

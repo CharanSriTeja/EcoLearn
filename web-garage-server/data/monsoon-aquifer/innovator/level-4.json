@@ -1,0 +1,22 @@
+{
+  "gameId": "monsoon-aquifer",
+  "band": "innovator",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Competing Demand",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Higher urban & irrigation draw (+2 GL/yr) challenges 15-year storage.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 15,
+    "midGamePredictYear": 7,
+    "monsoonOffset": -0.05,
+    "extraDraw": 2
+  }
+}

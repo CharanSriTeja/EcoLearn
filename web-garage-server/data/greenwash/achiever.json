@@ -1,0 +1,706 @@
+[
+  {
+    "id": "gw-01",
+    "topic": "waste",
+    "reviewed": false,
+    "claim": { "en": "HaritBag carry bags: '100% Eco-Biodegradable — vanishes in nature!'" },
+    "context": { "en": "Sold at grocery counters in thin green plastic film with no standard code printed." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Lab polymer check",
+        "text": "Film is oxo-degradable polyethylene with metal salts that break plastic into micro-fragments.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Brand poster",
+        "text": "Printed banner shows a green leaf icon invented by the distributor.",
+        "reliability": "weak"
+      },
+      {
+        "id": "e3",
+        "title": "Certification check",
+        "text": "No IS/ISO 17088 compostability mark or CPCB registration appears on the roll.",
+        "reliability": "strong"
+      }
+    ],
+    "verdict": "false",
+    "reasonCode": "no-proof",
+    "explanation": {
+      "en": "Oxo-degradable plastics fragment into persistent microplastics rather than safely biodegrading, and no recognized compostable standard is present."
+    }
+  },
+  {
+    "id": "gw-02",
+    "topic": "water",
+    "reviewed": false,
+    "claim": { "en": "NeerPure Packaged Water: '100% Earth-Friendly Bottle — Made with Natural Spring Water'" },
+    "context": { "en": "Single-use 500 ml PET water bottle promoted at an outdoor music event." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Packaging material",
+        "text": "Bottle is virgin single-use PET plastic with a glued PVC shrink sleeve.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Source note",
+        "text": "Fine print lists municipal borewell water treated by reverse osmosis.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Influencer ad",
+        "text": "Sponsored reel calls the bottle 'pure mountain freshness'.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "vague-wording",
+    "explanation": {
+      "en": "'Earth-Friendly' is an undefined buzzword while the bottle uses virgin single-use plastic with a hard-to-recycle PVC sleeve and treated borewell water."
+    }
+  },
+  {
+    "id": "gw-03",
+    "topic": "sustainable-living",
+    "reviewed": false,
+    "claim": { "en": "PrakritiGlow Floor Cleaner: '100% Chemical-Free & Safe for Rivers'" },
+    "context": { "en": "Bottle sold online with a dark green leaf badge and herbal scent." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Ingredient list",
+        "text": "Contains sodium laureth sulfate, synthetic fragrance, and pine oil surfactants (all chemicals).",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Marketing tagline",
+        "text": "Front label uses a bright green badge reading 'Herbal Clean Formula'.",
+        "reliability": "weak"
+      },
+      {
+        "id": "e3",
+        "title": "Aquatic safety note",
+        "text": "Back label warns: 'Toxic to aquatic organisms; keep away from ponds.'",
+        "reliability": "strong"
+      }
+    ],
+    "verdict": "false",
+    "reasonCode": "hidden-tradeoff",
+    "explanation": {
+      "en": "Everything made of matter consists of chemicals, and the back label itself warns of aquatic toxicity despite the front claim."
+    }
+  },
+  {
+    "id": "gw-04",
+    "topic": "transport",
+    "reviewed": false,
+    "claim": { "en": "VidyutRide Scooter: 'Zero Carbon Footprint — Guaranteed Zero Emissions Forever!'" },
+    "context": { "en": "City billboard advertising a new battery electric scooter." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Tailpipe vs lifecycle",
+        "text": "Scooter produces zero tailpipe exhaust while riding, but battery mining and grid charging generate upstream emissions.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Grid mix check",
+        "text": "Local grid electricity still includes a significant share of coal-fired power.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Showroom flyer",
+        "text": "Brochure shows happy clouds and a smiling earth cartoon.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "hidden-tradeoff",
+    "explanation": {
+      "en": "Electric scooters have zero tailpipe emissions and usually lower lifecycle emissions than petrol bikes, but claiming 'zero carbon footprint' ignores manufacturing and grid electricity."
+    }
+  },
+  {
+    "id": "gw-05",
+    "topic": "climate",
+    "reviewed": false,
+    "claim": { "en": "BhoomiSip Cola: 'Certified Carbon Neutral Drink — Buy Without Guilt'" },
+    "context": { "en": "Aluminium can carrying a self-styled 'Carbon Neutral' stamp." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Offset audit",
+        "text": "Company bought cheap unverified forestry credits without reducing factory fuel or refrigeration emissions.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Label lookup",
+        "text": "The 'Carbon Neutral' stamp links to the company's own marketing page, not an independent standard.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Celebrity quote",
+        "text": "Ad poster quotes an actor saying they love the refreshing taste.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "irrelevant-label",
+    "explanation": {
+      "en": "Relying on a self-designed label and unverified offsets without cutting core emissions is a classic greenwashing tactic."
+    }
+  },
+  {
+    "id": "gw-06",
+    "topic": "biodiversity",
+    "reviewed": false,
+    "claim": { "en": "VanaThreads T-Shirt: 'One Tee Bought = One Rainforest Saved!'" },
+    "context": { "en": "Fast-fashion brand running a weekend flash sale." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Tree-planting partner record",
+        "text": "No public survival audit exists; saplings were planted as a single non-native eucalyptus block.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Garment tags",
+        "text": "Shirt is virgin polyester derived from petroleum with no recycled fiber.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Social post",
+        "text": "Brand posted a stock photo of lush green mountains.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "false",
+    "reasonCode": "no-proof",
+    "explanation": {
+      "en": "Planting unmonitored monoculture saplings does not 'save a rainforest,' and no audited evidence supports the claim."
+    }
+  },
+  {
+    "id": "gw-07",
+    "topic": "energy",
+    "reviewed": false,
+    "claim": { "en": "KiranAppliance Refrigerator: 'BEE 5-Star Rated — Tested Energy Efficient'" },
+    "context": { "en": "Kitchen appliance displayed with an official Bureau of Energy Efficiency sticker." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "BEE label verification",
+        "text": "QR code on the BEE 5-Star label matches the official government star-rating database for that model number.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Annual kWh test",
+        "text": "Published test report lists annual electricity consumption under standard test conditions.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Store banner",
+        "text": "Shop banner says 'Best cooling in town'.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "accurate",
+    "reasonCode": "verified-accurate",
+    "explanation": {
+      "en": "The efficiency claim is backed by an official, verifiable BEE 5-Star label and published test consumption figures."
+    }
+  },
+  {
+    "id": "gw-08",
+    "topic": "waste",
+    "reviewed": false,
+    "claim": { "en": "SwaachWrap Foil: 'CFC-Free Packaging — Protecting the Ozone Layer!'" },
+    "context": { "en": "Plastic food wrap carton highlighting 'CFC-Free' in bold letters." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Regulatory context",
+        "text": "CFCs were phased out globally under the Montreal Protocol and are not used in standard food wraps anyway.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Wrap material",
+        "text": "Wrap is single-use PVC film that cannot be recycled in household dry waste.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Carton artwork",
+        "text": "Box shows a blue sky and a shield icon.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "true-but-trivial",
+    "explanation": {
+      "en": "Highlighting the absence of a substance already banned/unused for years is technically true but distracts from non-recyclable single-use plastic."
+    }
+  },
+  {
+    "id": "gw-09",
+    "topic": "sustainable-living",
+    "reviewed": false,
+    "claim": { "en": "SuryaWeave Notebook: '100% Recycled Post-Consumer Paper — FSC Recycled Certified'" },
+    "context": { "en": "Stationery pack displaying an FSC Recycled certificate number." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Certificate lookup",
+        "text": "FSC certificate number on the back cover verifies active registration for 100% post-consumer recycled fiber.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Ink disclosure",
+        "text": "Uses soy-based printing ink and unbleached covers without plastic lamination.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Customer review",
+        "text": "One buyer left a 5-star review praising smooth pages.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "accurate",
+    "reasonCode": "verified-accurate",
+    "explanation": {
+      "en": "The notebook carries a verifiable FSC Recycled certification and transparent material details."
+    }
+  },
+  {
+    "id": "gw-10",
+    "topic": "waste",
+    "reviewed": false,
+    "claim": { "en": "NirmalCup Chai Cups: 'Paper Cups — Zero Plastic Waste!'" },
+    "context": { "en": "Disposable takeaway tea cups stacked outside an office canteen." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Inner lining check",
+        "text": "Cup interior is coated with a thin polyethylene (LDPE) plastic lining to hold hot tea without leaking.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Recycler feedback",
+        "text": "Local paper mills reject lined cups because plastic film clogs pulping screens.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Canteen sign",
+        "text": "Counter sign says 'Switch from plastic to paper today!'",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "false",
+    "reasonCode": "hidden-tradeoff",
+    "explanation": {
+      "en": "Most disposable paper tea cups contain an inner plastic liner, making them neither plastic-free nor easily recyclable."
+    }
+  },
+  {
+    "id": "gw-11",
+    "topic": "pollution",
+    "reviewed": false,
+    "claim": { "en": "MeghAir Purifier: 'Reduces Indoor Energy Use by 40% Compared to Older Models'" },
+    "context": { "en": "Online product chart comparing watt usage." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Comparison baseline",
+        "text": "The 40% claim compares sleep mode on the new unit against turbo speed on a discontinued 2012 model.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Filter life note",
+        "text": "Requires proprietary non-recyclable filter cartridges every 3 months.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Ad graphic",
+        "text": "Bold green arrow points down with '40% less power!'.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "cherry-picked",
+    "explanation": {
+      "en": "Comparing low-power sleep mode against an old unit's turbo mode cherry-picks conditions to exaggerate savings."
+    }
+  },
+  {
+    "id": "gw-12",
+    "topic": "sustainable-living",
+    "reviewed": false,
+    "claim": { "en": "DhartiWash Detergent: '100% Natural Formula — Gentle on Nature'" },
+    "context": { "en": "Plastic detergent bottle with mountain imagery." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Ingredient inspection",
+        "text": "Contains optical brighteners and petroleum-derived surfactants alongside a drop of neem extract.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Label check",
+        "text": "'100% Natural' is not defined by any standard and no third-party eco-certification is shown.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Fragrance note",
+        "text": "Ad highlights 'fresh morning breeze scent'.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "false",
+    "reasonCode": "vague-wording",
+    "explanation": {
+      "en": "Using synthetic petroleum surfactants and optical brighteners contradicts a '100% Natural' claim."
+    }
+  },
+  {
+    "id": "gw-13",
+    "topic": "energy",
+    "reviewed": false,
+    "claim": { "en": "SuryaRoof Panels: 'Clean Solar Electricity — Zero Emissions at Point of Generation'" },
+    "context": { "en": "Technical datasheet for rooftop monocrystalline solar panels." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Lifecycle datasheet",
+        "text": "Datasheet clarifies zero operational emissions while noting manufacturing emissions are paid back within a few years of use.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Warranty & recycling",
+        "text": "Includes a 25-year performance warranty and authorized take-back partner details.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Customer photo",
+        "text": "Shows panels installed on a school terrace.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "accurate",
+    "reasonCode": "verified-accurate",
+    "explanation": {
+      "en": "The claim accurately specifies 'at point of generation' and openly discloses manufacturing lifecycle impacts."
+    }
+  },
+  {
+    "id": "gw-14",
+    "topic": "climate",
+    "reviewed": false,
+    "claim": { "en": "PavanAirways: 'Fly Green — Our Newest Jet Uses 20% Sustainable Fuel Blends!'" },
+    "context": { "en": "Airline ad promoting 'green flights' across domestic routes." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Fleet fuel share",
+        "text": "Only one showcase flight per month uses a small bio-jet blend; fleet-wide fossil jet fuel stays over 99%.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Lifecycle note",
+        "text": "Fossil jet fuel still powers nearly every passenger kilometer advertised under the campaign.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Boarding pass badge",
+        "text": "Boarding pass prints a small green airplane icon.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "cherry-picked",
+    "explanation": {
+      "en": "Highlighting one small trial blend as if the whole airline flies green cherry-picks a tiny showcase while fleet emissions remain fossil-driven."
+    }
+  },
+  {
+    "id": "gw-15",
+    "topic": "waste",
+    "reviewed": false,
+    "claim": { "en": "KaveriLeaf Cutlery: '100% Compostable — Breaks Down Anywhere!'" },
+    "context": { "en": "Single-use PLA bioplastic spoons served at a college fest." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Composting requirement",
+        "text": "PLA bioplastic requires high-temperature industrial composting facilities, not home pits or open landfills.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "City facility check",
+        "text": "The town has no industrial composter, so collected spoons go to the regular landfill.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Fest stall banner",
+        "text": "Stall displays a sign reading 'Zero Guilt Spoons!'.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "hidden-tradeoff",
+    "explanation": {
+      "en": "PLA spoons do not break down quickly 'anywhere'; without industrial composting, they persist like ordinary plastic."
+    }
+  },
+  {
+    "id": "gw-16",
+    "topic": "sustainable-living",
+    "reviewed": false,
+    "claim": { "en": "MridaWear Jeans: 'Eco-Wash Denim — Now Uses Recycled Hangtags!'" },
+    "context": { "en": "Clothing rack promotion highlighted in bright green." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Production audit",
+        "text": "Denim fabric uses conventional high-water cotton dyeing and synthetic elastane; only the cardboard price tag is recycled.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Water disclosure",
+        "text": "No water recycling or effluent treatment details are provided for the dye house.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Display card",
+        "text": "Tag reads 'Small steps for a greener wardrobe'.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "true-but-trivial",
+    "explanation": {
+      "en": "Recycled hangtags are trivial compared to the heavy water and chemical footprint of conventional denim dyeing."
+    }
+  },
+  {
+    "id": "gw-17",
+    "topic": "water",
+    "reviewed": false,
+    "claim": { "en": "JalMitra Tap Aerator: 'Cuts Tap Flow Rate — Verified WaterMark Flow Test'" },
+    "context": { "en": "Plumbing hardware box with flow-rate specifications." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Flow-rate test",
+        "text": "Independent plumbing test confirms flow drops from standard high-flow taps while keeping wash pressure usable.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Clear scope",
+        "text": "Box specifies the exact pressure range and advises cleaning the mesh screen every few months.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Hardware display",
+        "text": "Shelf sticker highlights water-saving brass nozzle.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "accurate",
+    "reasonCode": "verified-accurate",
+    "explanation": {
+      "en": "The water-saving claim is specific, testable, and supported by independent flow-rate testing."
+    }
+  },
+  {
+    "id": "gw-18",
+    "topic": "waste",
+    "reviewed": false,
+    "claim": { "en": "TaraSnacks Chips: '100% Recyclable Pouch — Save the Planet!'" },
+    "context": { "en": "Shiny metallized snack packet sold at school canteens." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Pouch structure",
+        "text": "Packet bonds PET, metallized aluminum layer, and PE film together; local kabadiwalas do not buy it.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Fine print",
+        "text": "Back says 'Recyclable only at specialized pyrolysis plants' with zero drop-off locations listed.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Front symbol",
+        "text": "Displays a chasing-arrows triangle around the word 'Recycle'.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "irrelevant-label",
+    "explanation": {
+      "en": "Printing a chasing-arrows symbol on multi-layer snack film misleads buyers when practical household recycling does not exist."
+    }
+  },
+  {
+    "id": "gw-19",
+    "topic": "pollution",
+    "reviewed": false,
+    "claim": { "en": "VayuClean Diesel Car: 'Green Engine Tech — Virtually Zero Pollution!'" },
+    "context": { "en": "Newspaper full-page advertisement for a diesel SUV." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Emission profile",
+        "text": "Diesel engines emit CO2, nitrogen oxides (NOx), and fine particulates; meeting current standards is not 'virtually zero pollution'.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Fuel consumption",
+        "text": "Heavy SUV body weight increases fuel burned per kilometer compared to compact cars or transit.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Ad photography",
+        "text": "Car is photographed parked beside a clean waterfall.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "false",
+    "reasonCode": "no-proof",
+    "explanation": {
+      "en": "Calling a fossil-fuel diesel SUV 'virtually zero pollution' is false and unsupported by emissions physics."
+    }
+  },
+  {
+    "id": "gw-20",
+    "topic": "sustainable-living",
+    "reviewed": false,
+    "claim": { "en": "AmritMilk Carton: 'Sustainably Sourced Dairy — Happier Cows, Greener Earth'" },
+    "context": { "en": "Chilled milk carton with pasture illustrations." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Audit availability",
+        "text": "Website shares no feed sourcing standards, methane reduction steps, or third-party farm audit.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Carton note",
+        "text": "Carton uses standard plastic-coated paperboard with no collection partner listed.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Packaging color",
+        "text": "Pastel green clouds and smiling cows cover the front.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "misleading",
+    "reasonCode": "vague-wording",
+    "explanation": {
+      "en": "'Sustainably Sourced' and 'Greener Earth' are vague claims without verifiable farm practices or independent audits."
+    }
+  },
+  {
+    "id": "gw-21",
+    "topic": "waste",
+    "reviewed": false,
+    "claim": { "en": "ChaiPoint Cafe Sign: 'Zero-Plastic Disposable Paper Cups — Safe to Toss Anywhere'" },
+    "context": { "en": "Hot tea takeaway paper cups stacked beside a dustbin without composting pickup." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Cup lining check",
+        "text": "Inside of the cup has a thin polyethylene (LDPE) waterproof plastic lining fused to paper.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Shop counter card",
+        "text": "Printed placard shows smiling green leaves and says 'Earth-loving paper cup'.",
+        "reliability": "weak"
+      },
+      {
+        "id": "e3",
+        "title": "Municipal waste note",
+        "text": "No industrial pulping or composting stream collects used tea cups locally.",
+        "reliability": "strong"
+      }
+    ],
+    "verdict": "false",
+    "reasonCode": "hidden-tradeoff",
+    "explanation": {
+      "en": "Standard takeaway paper cups contain an inner plastic barrier that prevents easy recycling; bringing a reusable steel or glass cup avoids disposable waste."
+    }
+  },
+  {
+    "id": "gw-22",
+    "topic": "waste",
+    "reviewed": false,
+    "claim": { "en": "Kitchen Label Guide: 'Best-Before Date Passed Yesterday — Must Throw Away Unopened Dry Dal'" },
+    "context": { "en": "Dry sealed lentils kept cool and dry in a pantry with no mold, insects, or off-odor." },
+    "evidence": [
+      {
+        "id": "e1",
+        "title": "Food safety distinction",
+        "text": "FSSAI / standard date marking distinguishes 'Use-By' (safety) from 'Best-Before' (peak quality, often safe past date if sealed and dry).",
+        "reliability": "strong"
+      },
+      {
+        "id": "e2",
+        "title": "Visual & smell inspection",
+        "text": "Pack is intact, dry, odor-free, and shows zero weevils or moisture clumping.",
+        "reliability": "strong"
+      },
+      {
+        "id": "e3",
+        "title": "Forum comment",
+        "text": "Anonymous chat post claims any food expires cleanly at midnight on its Best-Before date.",
+        "reliability": "weak"
+      }
+    ],
+    "verdict": "false",
+    "reasonCode": "no-proof",
+    "explanation": {
+      "en": "Confusing 'Best-Before' quality dates with spoilage causes needless household food waste when dry staples remain wholesome and safe to cook."
+    }
+  }
+]

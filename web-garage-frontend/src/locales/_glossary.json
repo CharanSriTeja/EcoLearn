@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "description": "Approved English, Telugu (te), and Hindi (hi) terminology for EcoLearn. Polite register ('మీరు' in Telugu, 'आप' in Hindi), gender-neutral where possible, Class 6 reading level.",
+  "terms": [
+    {
+      "id": "ecoPoints",
+      "en": "Eco Points",
+      "te": "ఎకో పాయింట్లు",
+      "hi": "इको पॉइंट्स",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Platform reward currency; matches existing common.json.",
+      "teForms": ["ఎకో పాయింట్లు", "ఎకో పాయింట్ల"]
+    },
+    {
+      "id": "points",
+      "en": "points",
+      "te": "పాయింట్లు",
+      "hi": "अंक",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Standalone unit for scores; matches existing common.json (use 'పాయింట్ల' / 'अंकों' when inflected).",
+      "teForms": ["పాయింట్లు", "పాయింట్ల"],
+      "hiForms": ["अंक", "अंकों", "पॉइंट्स"]
+    },
+    {
+      "id": "level",
+      "en": "level",
+      "te": "లెవెల్",
+      "hi": "लेवल",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Game progression stage; use 'స్థాయి' / 'स्तर' for academic education level.",
+      "teForms": ["లెవెల్", "స్థాయి"],
+      "hiForms": ["लेवल", "स्तर"]
+    },
+    {
+      "id": "badge",
+      "en": "badge",
+      "te": "బ్యాడ్జ్",
+      "hi": "बैज",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Achievement reward item; plural 'బ్యాడ్జ్‌లు' in Telugu.",
+      "teForms": ["బ్యాడ్జ్", "బ్యాడ్జ్‌లు"],
+      "hiForms": ["बैज"]
+    },
+    {
+      "id": "streak",
+      "en": "streak",
+      "te": "స్ట్రీక్",
+      "hi": "स्ट्रीक",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Consecutive active days."
+    },
+    {
+      "id": "quiz",
+      "en": "quiz",
+      "te": "క్విజ్",
+      "hi": "क्विज़",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Matches existing common.json."
+    },
+    {
+      "id": "studyCard",
+      "en": "study card",
+      "te": "స్టడీ కార్డ్",
+      "hi": "स्टडी कार्ड",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Concept card module (cards stay English in v1)."
+    },
+    {
+      "id": "task",
+      "en": "task",
+      "te": "టాస్క్",
+      "hi": "टास्क",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Teacher-assigned action item."
+    },
+    {
+      "id": "class",
+      "en": "class",
+      "te": "తరగతి",
+      "hi": "कक्षा",
+      "category": "platform",
+      "reviewed": false,
+      "note": "School grade/section.",
+      "teForms": ["తరగతి", "తరగతుల"],
+      "hiForms": ["कक्षा", "कक्षाओं"]
+    },
+    {
+      "id": "teacher",
+      "en": "teacher",
+      "te": "టీచర్",
+      "hi": "शिक्षक",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Gender-neutral respectful term for educator."
+    },
+    {
+      "id": "student",
+      "en": "student",
+      "te": "విద్యార్థి",
+      "hi": "विद्यार्थी",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Gender-neutral learner term in both Telugu and Hindi.",
+      "teForms": ["విద్యార్థి", "విద్యార్థులు", "విద్యార్థుల"],
+      "hiForms": ["विद्यार्थी", "विद्यार्थियों"]
+    },
+    {
+      "id": "leaderboard",
+      "en": "leaderboard",
+      "te": "లీడర్‌బోర్డ్",
+      "hi": "लीडरबोर्ड",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Rankings table."
+    },
+    {
+      "id": "school",
+      "en": "school",
+      "te": "పాఠశాల",
+      "hi": "स्कूल",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Everyday student term.",
+      "teForms": ["పాఠశాల", "పాఠశాలలు", "పాఠశాలల"],
+      "hiForms": ["स्कूल", "स्कूलों"]
+    },
+    {
+      "id": "college",
+      "en": "college",
+      "te": "కళాశాల",
+      "hi": "कॉलेज",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Higher education institution."
+    },
+    {
+      "id": "dashboard",
+      "en": "dashboard",
+      "te": "డ్యాష్‌బోర్డ్",
+      "hi": "डैशबोर्ड",
+      "category": "platform",
+      "reviewed": false,
+      "note": "Main home screen."
+    },
+    {
+      "id": "profile",
+      "en": "profile",
+      "te": "ప్రొఫైల్",
+      "hi": "प्रोफ़ाइल",
+      "category": "platform",
+      "reviewed": false,
+      "note": "User account settings."
+    },
+    {
+      "id": "login",
+      "en": "log in",
+      "te": "లాగిన్",
+      "hi": "लॉगिन",
+      "category": "auth",
+      "reviewed": false,
+      "note": "Transliterated standard UI term."
+    },
+    {
+      "id": "signup",
+      "en": "sign up",
+      "te": "సైన్ అప్",
+      "hi": "साइन अप",
+      "category": "auth",
+      "reviewed": false,
+      "note": "Account registration action."
+    },
+    {
+      "id": "ecosystem",
+      "en": "ecosystem",
+      "te": "పర్యావరణ వ్యవస్థ",
+      "hi": "पारिस्थितिकी तंत्र",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Standard NCERT/SCERT textbook term."
+    },
+    {
+      "id": "biodiversity",
+      "en": "biodiversity",
+      "te": "జీవవైవిధ్యం",
+      "hi": "जैव विविधता",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Standard NCERT/SCERT textbook term."
+    },
+    {
+      "id": "pollution",
+      "en": "pollution",
+      "te": "కాలుష్యం",
+      "hi": "प्रदूषण",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Standard NCERT/SCERT textbook term.",
+      "teForms": ["కాలుష్యం", "కాలుష్య"],
+      "hiForms": ["प्रदूषण"]
+    },
+    {
+      "id": "recycling",
+      "en": "recycling",
+      "te": "రీసైక్లింగ్",
+      "hi": "रीसाइक्लिंग",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Consistent with 'binRecycle' in existing common.json (రీసైకిల్ / रीसाइकिल).",
+      "teForms": ["రీసైక్లింగ్", "రీసైకిల్"],
+      "hiForms": ["रीसाइक्लिंग", "रीसाइकिल"]
+    },
+    {
+      "id": "compost",
+      "en": "compost",
+      "te": "కంపోస్ట్",
+      "hi": "कम्पोस्ट",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Matches 'binCompost' in existing common.json."
+    },
+    {
+      "id": "renewableEnergy",
+      "en": "renewable energy",
+      "te": "పునరుత్పాదక శక్తి",
+      "hi": "नवीकरणीय ऊर्जा",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Standard NCERT science term."
+    },
+    {
+      "id": "carbonFootprint",
+      "en": "carbon footprint",
+      "te": "కార్బన్ ఫుట్‌ప్రింట్",
+      "hi": "कार्बन फ़ुटप्रिंट",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Transliterated standard climate term."
+    },
+    {
+      "id": "climateChange",
+      "en": "climate change",
+      "te": "వాతావరణ మార్పు",
+      "hi": "जलवायु परिवर्तन",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Standard NCERT geography/science term."
+    },
+    {
+      "id": "foodChain",
+      "en": "food chain",
+      "te": "ఆహార గొలుసు",
+      "hi": "खाद्य श्रृंखला",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Standard NCERT biology term."
+    },
+    {
+      "id": "foodWeb",
+      "en": "food web",
+      "te": "ఆహార జాలం",
+      "hi": "खाद्य जाल",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Used in Trophic Domino."
+    },
+    {
+      "id": "habitat",
+      "en": "habitat",
+      "te": "ఆవాసం",
+      "hi": "आवास",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Standard NCERT biology term."
+    },
+    {
+      "id": "mangrove",
+      "en": "mangrove",
+      "te": "మడ అడవి",
+      "hi": "मैंग्रोव",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Coastal ecosystem term.",
+      "teForms": ["మడ అడవి", "మడ అడవులు", "మడ"],
+      "hiForms": ["मैंग्रोव"]
+    },
+    {
+      "id": "aquifer",
+      "en": "aquifer",
+      "te": "భూగర్భ జలాశయం",
+      "hi": "जलभृत",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Groundwater storage layer.",
+      "teForms": ["భూగర్భ జలాశయం", "భూగర్భ జల"],
+      "hiForms": ["जलभृत"]
+    },
+    {
+      "id": "sustainability",
+      "en": "sustainability",
+      "te": "సుస్థిరత",
+      "hi": "टिकाऊपन",
+      "category": "environment",
+      "reviewed": false,
+      "note": "Simple student-friendly term.",
+      "teForms": ["సుస్థిరత", "సుస్థిర"],
+      "hiForms": ["टिकाऊपन", "टिकाऊ", "सतत"]
+    }
+  ]
+}

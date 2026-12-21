@@ -1,0 +1,21 @@
+{
+  "gameId": "mangrove-shield",
+  "band": "achiever",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Salinity & Tide Timing",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Prioritize freshwater-saltwater tidal flushing before planting.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "stepCount": 5,
+    "waveHeightBefore": 3.5
+  },
+  "scenarioId": "ms-godavari-delta"
+}

@@ -1,0 +1,21 @@
+{
+  "gameId": "mangrove-shield",
+  "band": "achiever",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: 5-Step Restoration",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Order all 5 restoration stages from creek clearing to canopy protection.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "stepCount": 5,
+    "waveHeightBefore": 3
+  },
+  "scenarioId": "ms-godavari-delta"
+}

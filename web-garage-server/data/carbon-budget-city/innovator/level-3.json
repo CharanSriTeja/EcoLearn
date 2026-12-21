@@ -1,0 +1,22 @@
+{
+  "gameId": "carbon-budget-city",
+  "band": "innovator",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Heavy Industry Added",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Manage industrial demand surges (+4 Mt/yr baseline) across 10 years.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 10,
+    "initialBudgetMt": 400,
+    "industrialLoadMt": 4,
+    "delayBoost": 0
+  }
+}

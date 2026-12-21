@@ -1,0 +1,21 @@
+{
+  "gameId": "trophic-domino",
+  "band": "innovator",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: 5-Node Pond",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Predict cascades across a compact 5-species pond web (up to 2 interventions).",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "webId": "td-wetland-explorer",
+    "nodeLimit": 5,
+    "maxInterventions": 2
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "shell": {
+    "skipToGame": "Skip to game",
+    "defaultTitle": "Eco Game",
+    "levelStarsAria_one": "{{levelLabel}} — {{stars}} / 3 star",
+    "levelStarsAria_other": "{{levelLabel}} — {{stars}} / 3 stars",
+    "levelLockedAria": "{{levelLabel}} — {{lockedNote}}"
+  },
+  "topics": {
+    "climate": "Climate",
+    "waste": "Waste",
+    "water": "Water",
+    "energy": "Energy",
+    "biodiversity": "Biodiversity",
+    "pollution": "Pollution",
+    "sustainable-living": "Sustainable Living"
+  },
+  "cardEngine": {
+    "swipeTip": "Tip: Tap a choice or swipe left / right on touch screens.",
+    "meterStatus": {
+      "critical": "Critical",
+      "caution": "Caution",
+      "healthy": "Healthy"
+    }
+  },
+  "quiz": {
+    "livesBadge_one": "{{count}} life",
+    "livesBadge_other": "{{count}} lives",
+    "secondsShort": "{{count}}s"
+  },
+  "match": {
+    "level5Intro": "Mixed cross-topic challenge with distractors.",
+    "levelCuratedIntro": "Curated multi-pack matching challenge.",
+    "tapToFlip": "Tap to flip"
+  },
+  "headline": {
+    "targetBandNote": "(Target meter band: {{min}}–{{max}})"
+  },
+  "greenwash": {
+    "debriefText": "{{verdictIcon}} {{verdictLabel}} | {{reasonIcon}} {{reasonLabel}} | {{evidenceLabel}}: {{opened}}. {{explanation}}"
+  },
+  "carbonCity": {
+    "yearProgress": "Year {{current}} / {{total}}",
+    "co2Budget": "CO₂ Budget: {{remaining}} Mt",
+    "annualRate": "{{rate}} Mt/yr",
+    "annualEmissions": "Annual Emissions",
+    "gridReliability": "Grid Reliability",
+    "lowReliabilityTag": "(Low)",
+    "sectors": {
+      "power": "Power Sector",
+      "transport": "Urban Transport",
+      "buildings": "Buildings & Cooling"
+    },
+    "enactYearPlan": "Enact Year {{year}} Plan",
+    "logTitle": "Year {{year}} — {{rate}} Mt/yr · Reliability {{reliability}}%",
+    "logDelayedText": "Delayed arrivals: {{notes}}. Remaining CO2 budget: {{remaining}} Mt.",
+    "logText": "Remaining CO2 budget: {{remaining}} Mt.",
+    "collapseTitle": "Grid Collapse at Year {{year}}",
+    "budgetProtectedTitle": "{{years}}-Year Budget Protected (+{{remaining}} Mt buffer)",
+    "budgetOvershotTitle": "CO2 Budget Overshot ({{remaining}} Mt)",
+    "finalDebriefText": "Final annual emission rate: {{rate}} Mt/yr · Grid reliability: {{reliability}}%."
+  },
+  "carbonXray": {
+    "productProgress": "Product {{current}} / {{total}}",
+    "predictPrompt": "Step 1: Estimate total lifecycle emissions (kgCO₂e) for \"{{product}}\"",
+    "estimatedTotalPrefix": "Estimated total:",
+    "scopeGuidance": "Now classify each activity (Scope 1 = direct company fuel/process, Scope 2 = purchased power, Scope 3 = supply chain):",
+    "hotspotLabel": "Largest emissions hotspot",
+    "hotspotPlaceholder": "Which activity is the largest emissions hotspot?",
+    "submitBtn": "X-Ray Lifecycle",
+    "illustrativeTotal": "Illustrative Lifecycle Total: {{kg}} kgCO₂e",
+    "nextProduct": "Next Product",
+    "debriefTitle": "{{icon}} {{name}} — {{kg}} kgCO₂e (illustrative)",
+    "debriefText": "Guess accuracy: {{guessAccuracy}}% · Scope sorting: {{scopeAccuracy}}%. {{explanation}}"
+  },
+  "garden": {
+    "seasons": {
+      "spring": "spring",
+      "summer": "summer",
+      "fall": "fall",
+      "winter": "winter"
+    },
+    "waterNeedsHigher": "Needs {{plantWater}}/5 water, season supplies {{condWater}}/5 — risk of wilting.",
+    "waterNeedsLower": "Prefers drier soil ({{plantWater}}/5), wetter season ({{condWater}}/5) risks root rot.",
+    "sunNeedsHigher": "Needs bright sun ({{plantSun}}/5 vs {{condSun}}/5) — slower fruit set.",
+    "sunNeedsLower": "Tender leaves may scorch in {{condSun}}/5 sun.",
+    "windMismatch": "Wind mismatch ({{plantWind}}/5 ideal vs {{condWind}}/5 season).",
+    "wellSuited": "Well-suited for {{water}}/5 water and {{sun}}/5 sun.",
+    "plantInSeasonTitle": "{{emoji}} {{name}} in {{season}}",
+    "statsSummary": "💧 Water {{water}}/5 · ☀️ Sun {{sun}}/5 · 💨 Wind {{wind}}/5 · Avg Fit: {{avgScore}}%",
+    "waterBudgetStat": " · Water Budget: {{used}}/{{max}}",
+    "companionStat": " · Companion Varieties: {{count}}/2+",
+    "bedOccupiedAria": "Bed {{number}}: {{name}}",
+    "bedEmptyAria": "Plant bed {{number}}",
+    "bedsRemaining_one": "Plant {{count}} more bed",
+    "bedsRemaining_other": "Plant {{count}} more beds"
+  },
+  "hiddenWater": {
+    "phase1Badge": "Phase 1 · Virtual Water Estimate ({{current}}/{{total}})",
+    "phase2Badge": "Phase 2 · Village Crop Swap ({{plots}} plots)",
+    "predictPrompt": "{{icon}} How many litres of hidden water does \"{{name}}\" require?",
+    "illustrativeFootprint": "{{icon}} {{name}} — Illustrative footprint: {{liters}} L",
+    "yourPrediction": "Your prediction: {{liters}} L ({{accuracy}}% calibration)",
+    "startPhase2": "Start Phase 2: Village Plots",
+    "waterBudgetValue": "{{used}} / {{budget}} kL",
+    "waterBudgetLabel": "Rainfall Water Budget ({{status}})",
+    "overBudget": "Over budget",
+    "withinBudget": "Within budget",
+    "calorieTargetLabel": "Calorie Target (k-kcal) ({{status}})",
+    "belowTarget": "Below target",
+    "targetMet": "Target met",
+    "villageIncomeLabel": "Village Income ({{status}})",
+    "plotLabel": "Plot {{number}}",
+    "submitBtn": "Harvest Season & Submit Plan",
+    "debriefItemTitle": "{{icon}} {{name}}: {{liters}} L",
+    "debriefItemText": "Your guess: {{liters}} L ({{accuracy}}% match). {{explanation}}",
+    "targetsMetTitle": "Village Targets & Water Budget Met!",
+    "targetsMissedTitle": "Budget or Target Missed",
+    "planDebriefText": "Water used: {{waterUsed}}/{{waterBudget}} kL · Calories: {{calories}}/{{calorieTarget}} kcal · Income: ₹{{income}}/₹{{incomeTarget}}"
+  },
+  "mangrove": {
+    "cycloneSurgePrefix": "Cyclone Surge",
+    "incoming": "Incoming",
+    "survivalLabel": "Mangrove survival:",
+    "sequenceScoreLabel": "Sequence score:",
+    "moveUpAria": "Move {{title}} up",
+    "moveDownAria": "Move {{title}} down",
+    "statusOptimal": "✅ Optimal order",
+    "statusIdeal": "⚠️ Ideal: #{{ideal}}",
+    "statusWashed": "❌ Washed out (Ideal: #{{ideal}})",
+    "runWaveBtn": "Run Cyclone Wave Test",
+    "debriefTitle": "Cyclone Surge Shield: {{pct}}% sapling survival",
+    "debriefText": "Wave surge height dropped from {{before}}m to {{after}}m across your restored mangrove belt.",
+    "stepOutcomeTitle": "{{icon}} #{{pos}} {{title}} ({{status}} — ideal step #{{ideal}})"
+  },
+  "monsoon": {
+    "yearProgress": "Year {{current}} / {{total}}",
+    "safeFloor": "Safe Floor: {{gl}} GL",
+    "aquiferStock": "Aquifer Stock",
+    "belowSafeFloor": "(Below Safe Floor)",
+    "safeTag": "(Safe)",
+    "farmerResilience": "Farmer Resilience",
+    "droughtPredictPrompt": "Drought alert! Next 2 monsoons are weak (~55% rainfall), and recharge lags by 2 years. Where will Aquifer Stock (GL) stand after Year 9?",
+    "levers": {
+      "extractionLimit": "Extraction Limit",
+      "checkDamUpkeep": "Check-Dam Upkeep (2-yr recharge lag)",
+      "cropDemand": "Crop Water Demand"
+    },
+    "simulateYearBtn": "Simulate Year {{year}}",
+    "yearLogTitle": "Year {{year}} — Monsoon {{monsoonPct}}% · Storage {{storage}} GL",
+    "yearLogText": "Lagged recharge: +{{recharge}} GL · Extraction demand: -{{draw}} GL · Resilience: {{resilience}}%",
+    "depletedTitle": "Aquifer Depleted at Year {{year}}",
+    "storageSummaryTitle": "{{years}}-Year Aquifer Storage: {{storage}} GL",
+    "finalDebriefText": "Farmer resilience: {{resilience}}% · Drought stress-test prediction match: {{predictionAccuracy}}%."
+  },
+  "ocean": {
+    "levelBadge": "Level {{level}}",
+    "skimmerCount": "Skimmer: {{cleared}}/{{limit}}",
+    "trashLeft": "Trash left: {{count}}",
+    "animalsLeft": "Animals left: {{count}}",
+    "collectTrashAria": "Collect {{label}}",
+    "dangerAnimalAria": "Guide endangered marine animal near trash to safety",
+    "safeAnimalAria": "Guide marine animal to safety",
+    "marineHelpTitle": "{{icon}} Marine life moved to clean water",
+    "marineHelpText": "Clearing debris nearby keeps turtles, fish, and crabs safe from entanglement.",
+    "defaultDebriefTitle": "Ocean Cleanup",
+    "defaultDebriefText": "Tap trash items to see how each debris type harms marine ecosystems."
+  },
+  "river": {
+    "testsLeft": "Tests left: {{count}}",
+    "strikes": "Strikes: {{count}}/2",
+    "seasonFlowPrefix": "Season flow context:",
+    "fishKill": "Fish Kill",
+    "runDiagnosticLabel": "Run diagnostic test at selected node:",
+    "sampleWaterBtn": "Sample Water",
+    "sagCurveTitle": "Sag Curve Preview",
+    "fileIndictmentHeading": "File Indictment (2 wrong locks the case)",
+    "sourceLabel": "Pollution source",
+    "sourcePlaceholder": "Select pollution source...",
+    "mechanismLabel": "Ecological mechanism",
+    "mechanismPlaceholder": "Select mechanism...",
+    "submitIndictmentBtn": "Submit Indictment",
+    "solvedTitle": "Case Solved!",
+    "lockedTitle": "Case Locked (2 Wrong Indictments)",
+    "wrongAttempt_one": "Not quite ({{count}} indictment attempt left).",
+    "wrongAttempt_other": "Not quite ({{count}} indictment attempts left).",
+    "sourceMatches": "Source matches!",
+    "sourceCheck": "Re-check which node changes downstream.",
+    "mechanismMatches": "Mechanism matches!",
+    "mechanismCheck": "Check DO/BOD/pH/metals clues."
+  },
+  "smog": {
+    "illustrativeData": "Illustrative Data",
+    "sourceLabel": "Primary pollution source",
+    "sourcePlaceholder": "Identify primary source...",
+    "interventionLabel": "Effective intervention",
+    "interventionPlaceholder": "Select effective intervention...",
+    "submitDiagnosisBtn": "Submit Diagnosis",
+    "sourceRight": "✅ Source right",
+    "sourceWrong": "❌ Source wrong",
+    "interventionRight": "✅ Intervention right",
+    "interventionWrong": "❌ Intervention wrong",
+    "fullDiagnosis": "Full Diagnosis",
+    "needsReview": "Needs Review",
+    "hourLabel": "{{hour}}h"
+  },
+  "trophic": {
+    "stepPredict": "Step 1/2: Predict",
+    "stepIntervene": "Step 2/2: Intervene",
+    "disturbanceTitle": "Disturbance",
+    "predictHeading": "Predict what happens to each species over 2 shock cycles (worth 50% of points):",
+    "directions": {
+      "boom": "boom",
+      "stable": "stable",
+      "crash": "crash"
+    },
+    "predictionScorePrefix": "Prediction score:",
+    "chooseInterventions_one": "Now choose up to {{count}} intervention across cycles 3–5:",
+    "chooseInterventions_other": "Now choose up to {{count}} interventions across cycles 3–5:",
+    "submitInterveneBtn": "Simulate Cycles 3–5 & Finish",
+    "calibrationTitle": "Prediction Calibration: {{accuracy}}% ({{hits}}/{{total}})",
+    "predictedObservedText": "{{species}}: predicted {{predicted}}, observed {{observed}}",
+    "stabilityTitle": "Post-Intervention Stability: {{healthy}}/{{total}} healthy",
+    "survivalSummary_one": "Ecosystem survival over 5 cycles reached {{stability}}% after {{count}} intervention.",
+    "survivalSummary_other": "Ecosystem survival over 5 cycles reached {{stability}}% after {{count}} interventions."
+  },
+  "registryGoals": {
+    "eco-quiz": {
+      "0": "Practice core concepts across climate, water, waste, energy, and biodiversity",
+      "1": "Review explanations for every missed question",
+      "2": "Build a daily learning habit with the shared daily challenge"
+    },
+    "waste-sorting-sprint": {
+      "0": "Separate dry recyclables, wet compost, e-waste, and hazardous household waste",
+      "1": "Recognize items like sachets and ceramics that contaminate recycling",
+      "2": "Distinguish clean vs. food-soiled packaging rules"
+    },
+    "headline-2050": {
+      "0": "Weigh real-world trade-offs between climate action, jobs, water, and public trust",
+      "1": "Spot delayed consequences that appear several years after a policy choice",
+      "2": "Practice multisolving choices that strengthen multiple goals together"
+    },
+    "greenwash-buster": {
+      "0": "Verify eco-labels against recognized standards instead of vague marketing claims",
+      "1": "Identify hidden trade-offs, cherry-picked baselines, and trivial claims",
+      "2": "Gather strong evidence efficiently before issuing an audit ruling"
+    },
+    "river-forensic": {
+      "0": "Use limited diagnostic tests (pH, DO, BOD, nitrates, metals) efficiently",
+      "1": "Distinguish the pollution source from the ecological mechanism"
+    },
+    "hidden-water": {
+      "0": "Calibrate intuition for hidden water inside everyday foods and goods",
+      "1": "Balance nutrition, farmer income, and monsoon water limits"
+    },
+    "trophic-domino": {
+      "0": "Predict cascading trophic effects across producers, prey, and predators",
+      "1": "Stabilize ecosystems using minimal, well-timed interventions"
+    },
+    "eco-match": {
+      "0": "Connect Indian wildlife species to their habitats",
+      "1": "Match pollution problems with effective community solutions",
+      "2": "Master core sustainability concepts with minimal wasted guesses"
+    },
+    "ocean-cleanup": {
+      "0": "Prioritize clearing plastic, ghost nets, and oil hazards around marine fauna",
+      "1": "Understand why different debris types harm coastal ecosystems"
+    },
+    "garden-planner": {
+      "0": "Match crops to seasonal water, sunlight, and wind conditions",
+      "1": "Avoid irrigation stress and poor-yield mismatches"
+    },
+    "smog-sleuth": {
+      "0": "Read diurnal air-quality curves alongside wind and seasonal meteorology",
+      "1": "Choose targeted interventions instead of mismatched controls"
+    },
+    "mangrove-shield": {
+      "0": "Order hydrology, sediment trapping, nursery planting, and community stewardship",
+      "1": "See how restoration order controls wave-attenuation survival"
+    },
+    "carbon-budget-city": {
+      "0": "Sequence grid, transit, and building decarbonization under delayed policy lags",
+      "1": "Stay within a cumulative 10-year emissions budget"
+    },
+    "monsoon-aquifer": {
+      "0": "Manage recharge lag across extraction caps, check dams, and crop water demand",
+      "1": "Anticipate drought-year drawdown during mid-run stress tests"
+    },
+    "carbon-xray": {
+      "0": "Distinguish Scope 1, 2, and 3 emissions across extraction, manufacturing, and use",
+      "1": "Identify where lifecycle decarbonization yields the largest cut"
+    }
+  }
+}

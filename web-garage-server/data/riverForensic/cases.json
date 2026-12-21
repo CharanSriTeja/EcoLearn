@@ -1,0 +1,146 @@
+[
+  {
+    "id": "rf-distillery-organic",
+    "riverName": {
+      "en": "Godavari Tributary Reach (Illustrative)",
+      "te": "గోదావరి ఉపనది భాగం",
+      "hi": "गोदावरी की सहायक नदी क्षेत्र"
+    },
+    "reviewed": false,
+    "maxBudget": { "explorer": 5, "achiever": 4, "innovator": 4 },
+    "guiltySourceId": "sugar-mill",
+    "guiltyMechanism": "bod-deoxygenation",
+    "suspects": [
+      {
+        "id": "sugar-mill",
+        "name": { "en": "Narmada Sugar Mill (Fictional)", "te": "నర్మదా షుగర్ మిల్ (కల్పితం)", "hi": "नर्मदा शुगर मिल (काल्पनिक)" },
+        "nodeId": "n2"
+      },
+      {
+        "id": "dye-works",
+        "name": { "en": "Deccan Textile Dyeing (Fictional)", "te": "దక్కన్ టెక్స్‌టైల్ డైయింగ్ (కల్పితం)", "hi": "डेक्कन टेक्सटाइल डाइंग (काल्पनिक)" },
+        "nodeId": "n1"
+      },
+      {
+        "id": "farm-channel",
+        "name": { "en": "East Canal Paddy Farms", "te": "తూర్పు కాలువ వరి పొలాలు", "hi": "पूर्वी नहर धान के खेत" },
+        "nodeId": "n3"
+      }
+    ],
+    "nodes": [
+      { "id": "n0", "label": "Upstream Reserve", "order": 0, "readings": { "ph": 7.3, "do": 8.1, "bod": 1.8, "nitrates": 1.2, "metals": 0.01 } },
+      { "id": "n1", "label": "Textile Cluster Drain", "order": 1, "readings": { "ph": 7.2, "do": 7.9, "bod": 2.1, "nitrates": 1.4, "metals": 0.02 } },
+      { "id": "n2", "label": "Sugar Mill Outfall", "order": 2, "readings": { "ph": 6.7, "do": 4.8, "bod": 38.0, "nitrates": 2.0, "metals": 0.02 } },
+      { "id": "n3", "label": "Paddy Return Drain", "order": 3, "readings": { "ph": 6.8, "do": 2.1, "bod": 29.0, "nitrates": 3.4, "metals": 0.02 } },
+      { "id": "n4", "label": "Downstream Fish Kill", "order": 4, "hasFishKill": true, "readings": { "ph": 6.9, "do": 1.4, "bod": 19.0, "nitrates": 3.1, "metals": 0.02 } }
+    ],
+    "visualClues": {
+      "ph": { "normal": "Water looks clear; neutral litmus strip stays pale green.", "alert": "Litmus shifts slightly acidic/alkaline." },
+      "do": { "normal": "Plenty of healthy ripples and thriving small fish.", "alert": "Fish gasping near the surface; dissolved oxygen dropped sharply." },
+      "bod": { "normal": "Low organic froth or decay smell.", "alert": "Dark sugary foam and decaying sludge consuming oxygen downstream." },
+      "nitrates": { "normal": "Minimal green algal scum.", "alert": "Moderate algae near banks." },
+      "metals": { "normal": "No heavy-metal sheen or sediment stain.", "alert": "Metallic residue detected." }
+    },
+    "explanation": {
+      "en": "High-BOD organic molasses effluent from the sugar mill fed microbes that consumed dissolved oxygen downstream, creating an oxygen sag where fish suffocated.",
+      "te": "షుగర్ మిల్ నుండి వచ్చిన సేంద్రీయ వ్యర్థాలు నీటిలో BOD పెంచి కరిగిన ఆక్సిజన్‌ను తగ్గించాయి.",
+      "hi": "चीनी मिल से आए उच्च-BOD जैविक अपशिष्ट ने नीचे की ओर घुलित ऑक्सीजन (DO) घटा दी, जिससे मछलियाँ मर गईं।"
+    }
+  },
+  {
+    "id": "rf-plating-acid-metals",
+    "riverName": {
+      "en": "Industrial Basin Stream (Illustrative)",
+      "te": "పారిశ్రామిక బేసిన్ వాగు",
+      "hi": "औद्योगिक बेसिन धारा"
+    },
+    "reviewed": false,
+    "maxBudget": { "explorer": 5, "achiever": 4, "innovator": 4 },
+    "guiltySourceId": "electro-unit",
+    "guiltyMechanism": "acid-heavy-metal-toxicity",
+    "suspects": [
+      {
+        "id": "dairy-coop",
+        "name": { "en": "Kaveri Dairy Chilling Plant (Fictional)", "te": "కావేరి డెయిరీ ప్లాంట్ (కల్పితం)", "hi": "कावेरी डेयरी प्लांट (काल्पनिक)" },
+        "nodeId": "n1"
+      },
+      {
+        "id": "electro-unit",
+        "name": { "en": "Apex Metal Plating (Fictional)", "te": "అపెక్స్ మెటల్ ప్లేటింగ్ (కల్పితం)", "hi": "एपेक्स मेटल प्लेटिंग (काल्पनिक)" },
+        "nodeId": "n2"
+      },
+      {
+        "id": "brick-kiln",
+        "name": { "en": "Riverside Quarry & Kiln", "te": "నదీ తీర క్వారీ", "hi": "नदी किनारे भट्ठा" },
+        "nodeId": "n3"
+      }
+    ],
+    "nodes": [
+      { "id": "n0", "label": "Upstream Weir", "order": 0, "readings": { "ph": 7.4, "do": 7.8, "bod": 1.6, "nitrates": 1.1, "metals": 0.01 } },
+      { "id": "n1", "label": "Dairy Outfall", "order": 1, "readings": { "ph": 7.2, "do": 7.1, "bod": 4.8, "nitrates": 1.5, "metals": 0.01 } },
+      { "id": "n2", "label": "Plating Unit Culvert", "order": 2, "readings": { "ph": 3.8, "do": 6.9, "bod": 2.4, "nitrates": 1.6, "metals": 4.6 } },
+      { "id": "n3", "label": "Quarry Runoff Point", "order": 3, "readings": { "ph": 4.9, "do": 6.7, "bod": 2.2, "nitrates": 1.8, "metals": 3.1 } },
+      { "id": "n4", "label": "Downstream Fish Kill", "order": 4, "hasFishKill": true, "readings": { "ph": 5.4, "do": 6.5, "bod": 2.0, "nitrates": 1.7, "metals": 2.3 } }
+    ],
+    "visualClues": {
+      "ph": { "normal": "Neutral water chemistry.", "alert": "Acidic spike turns indicator strip bright red-orange!" },
+      "do": { "normal": "Dissolved oxygen remains adequate for fish survival.", "alert": "Dissolved oxygen is depleted." },
+      "bod": { "normal": "Organic load is near background levels.", "alert": "Organic BOD spike observed." },
+      "nitrates": { "normal": "Nitrates remain low.", "alert": "Fertilizer nitrates elevated." },
+      "metals": { "normal": "Metals stay below detection.", "alert": "Trace metals (chromium/copper) sharply elevated right below culvert." }
+    },
+    "explanation": {
+      "en": "Even with healthy dissolved oxygen, acidic electroplating discharge mobilized toxic heavy metals that damaged fish gills downstream.",
+      "te": "ఆక్సిజన్ సరిపడా ఉన్నా, ఆమ్లయుత మెటల్ ప్లేటింగ్ వ్యర్థాల వల్ల విషలోహాలు పెరిగి చేపలు చనిపోయాయి.",
+      "hi": "पर्याप्त ऑक्सीजन के बावजूद, अम्लीय इलेक्ट्रोप्लेटिंग अपशिष्ट ने भारी धातुओं की विषाक्तता बढ़ाई जिससे मछलियाँ मर गईं।"
+    }
+  },
+  {
+    "id": "rf-fertilizer-algal",
+    "riverName": {
+      "en": "Krishna Backwater Stretch (Illustrative)",
+      "te": "కృష్ణా వెనుక జలాల ప్రాంతం",
+      "hi": "कृष्णा बैकवाटर खंड"
+    },
+    "reviewed": false,
+    "maxBudget": { "explorer": 5, "achiever": 4, "innovator": 4 },
+    "guiltySourceId": "agro-drain",
+    "guiltyMechanism": "eutrophication-night-crash",
+    "suspects": [
+      {
+        "id": "sand-dredge",
+        "name": { "en": "Sand Screening Yard", "te": "ఇసుక యార్డ్", "hi": "रेत छनाई यार्ड" },
+        "nodeId": "n1"
+      },
+      {
+        "id": "agro-drain",
+        "name": { "en": "Intensive Fertilizer Drainage", "te": "ఎరువుల పొలాల కాలువ", "hi": "उर्वरक कृषि नाला" },
+        "nodeId": "n2"
+      },
+      {
+        "id": "ice-factory",
+        "name": { "en": "Harbor Ice Plant (Fictional)", "te": "హార్బర్ ఐస్ ప్లాంట్ (కల్పితం)", "hi": "हार्बर आइस प्लांट (काल्पनिक)" },
+        "nodeId": "n3"
+      }
+    ],
+    "nodes": [
+      { "id": "n0", "label": "Reservoir Inlet", "order": 0, "readings": { "ph": 7.5, "do": 7.9, "bod": 1.5, "nitrates": 1.0, "metals": 0.01 } },
+      { "id": "n1", "label": "Sand Yard", "order": 1, "readings": { "ph": 7.5, "do": 7.7, "bod": 1.7, "nitrates": 1.1, "metals": 0.02 } },
+      { "id": "n2", "label": "Agricultural Drain", "order": 2, "readings": { "ph": 7.8, "do": 6.4, "bod": 7.5, "nitrates": 26.0, "metals": 0.02 } },
+      { "id": "n3", "label": "Ice Plant Outlet", "order": 3, "readings": { "ph": 7.6, "do": 4.2, "bod": 11.0, "nitrates": 21.0, "metals": 0.02 } },
+      { "id": "n4", "label": "Dawn Fish Kill", "order": 4, "hasFishKill": true, "readings": { "ph": 7.4, "do": 1.6, "bod": 15.0, "nitrates": 18.5, "metals": 0.02 } }
+    ],
+    "visualClues": {
+      "ph": { "normal": "Water pH stays mildly alkaline/neutral.", "alert": "Sharp pH shift." },
+      "do": { "normal": "Oxygen healthy upstream.", "alert": "Severe pre-dawn oxygen crash below the algal mat." },
+      "bod": { "normal": "BOD stays low.", "alert": "Decaying algae blooms boost BOD downstream." },
+      "nitrates": { "normal": "Low nutrient trace.", "alert": "Thick bright-green algal bloom fed by surging nitrates!" },
+      "metals": { "normal": "No metal contamination.", "alert": "Heavy metals elevated." }
+    },
+    "explanation": {
+      "en": "Excess fertilizer nitrates triggered an algal bloom; when the algae died and respired overnight, oxygen crashed at dawn and killed fish.",
+      "te": "ఎరువుల నైట్రేట్లు ఆల్గల్ బ్లూమ్‌కు కారణమై, రాత్రి వేళ ఆక్సిజన్ పూర్తిగా తగ్గిపోయేలా చేశాయి.",
+      "hi": "अधिक उर्वरक नाइट्रेट्स से शैवाल प्रस्फुटन (एल्गल ब्लूम) हुआ; रात में शैवाल सड़ने से भोर में ऑक्सीजन गिर गई।"
+    }
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "gameId": "garden-planner",
+  "band": "explorer",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Drought / Monsoon Shift",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Adapt all 9 beds to a severe dry spell (-1 water, +1 sun) while keeping diversity!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "allowedSeasons": [
+      "spring",
+      "summer",
+      "fall",
+      "winter"
+    ],
+    "maxWaterUnits": 22,
+    "requireVariety": true,
+    "weatherShift": {
+      "waterDelta": -1,
+      "sunDelta": 1,
+      "windDelta": 0,
+      "label": "Dry Spell Event"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "gameId": "mangrove-shield",
+  "band": "achiever",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Cyclone Surge Scenario",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Maximize coastal wave attenuation against a severe 4.2m cyclone surge!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "stepCount": 5,
+    "waveHeightBefore": 4.2
+  },
+  "scenarioId": "ms-godavari-delta"
+}

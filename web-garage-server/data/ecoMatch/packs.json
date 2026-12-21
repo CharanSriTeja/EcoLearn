@@ -1,0 +1,251 @@
+[
+  {
+    "id": "animals-habitats",
+    "title": {
+      "en": "Indian Wildlife & Habitats",
+      "te": "భారతీయ వన్యప్రాణులు & ఆవాసాలు",
+      "hi": "भारतीय वन्यजीव और आवास"
+    },
+    "description": {
+      "en": "Match Indian species with the ecosystems they depend on.",
+      "te": "భారతీయ జీవులను అవి నివసించే పర్యావరణ వ్యవస్థలతో జతపరచండి.",
+      "hi": "भारतीय प्रजातियों को उनके प्राकृतिक आवास से मिलाएं।"
+    },
+    "topic": "biodiversity",
+    "reviewed": false,
+    "pairs": [
+      {
+        "id": "ah-tiger",
+        "left": { "en": "Royal Bengal Tiger", "te": "రాయల్ బెంగాల్ టైగర్", "hi": "रॉयल बंगाल टाइगर" },
+        "icon": "🐯",
+        "right": { "en": "Sundarbans Mangrove Forests", "te": "సుందర్‌బన్స్ మడ అడవులు", "hi": "सुंदरबन मैंग्रोव वन" },
+        "explanation": {
+          "en": "Bengal tigers inhabit dense mangrove islands and alluvial forests where prey and freshwater channels meet.",
+          "te": "బెంగాల్ పులులు దట్టమైన మడ అడవులు మరియు అటవీ ప్రాంతాల్లో నివసిస్తాయి.",
+          "hi": "बंगाल टाइगर घने मैंग्रोव द्वीपों और जंगलों में रहते हैं जहाँ शिकार और मीठे पानी के स्रोत मिलते हैं।"
+        }
+      },
+      {
+        "id": "ah-ridley",
+        "left": { "en": "Olive Ridley Sea Turtle", "te": "ఆలివ్ రిడ్లీ సముద్ర తాబేలు", "hi": "ऑलिव रिडले समुद्री कछुआ" },
+        "icon": "🐢",
+        "right": { "en": "East Coast Sandy Nesting Beaches", "te": "తూర్పు తీర ఇసుక బీచ్‌లు", "hi": "पूर्वी तट के रेतीले समुद्र तट" },
+        "explanation": {
+          "en": "Olive Ridley turtles travel from open oceans to nest along quiet east-coast beaches in Odisha and Andhra Pradesh.",
+          "te": "ఆలివ్ రిడ్లీ తాబేళ్లు ఒడిశా, ఆంధ్రప్రదేశ్ తీర ప్రాంతాల్లో గుడ్లు పెడతాయి.",
+          "hi": "ऑलिव रिडले कछुए अंडे देने के लिए ओडिशा और आंध्र प्रदेश के शांत पूर्वी तटीय रेतीले तटों पर आते हैं।"
+        }
+      },
+      {
+        "id": "ah-snow-leopard",
+        "left": { "en": "Snow Leopard", "te": "మంచు చిరుత", "hi": "हिम तेंदुआ" },
+        "icon": "🐆",
+        "right": { "en": "High Himalayan Alpine Crags", "te": "ఎత్తైన హిమాలయ పర్వత ప్రాంతాలు", "hi": "ऊंचे हिमालयी अल्पाइन पर्वत" },
+        "explanation": {
+          "en": "Thick fur and wide paws adapt the snow leopard to steep, rocky Himalayan slopes.",
+          "te": "మందపాటి బొచ్చు, వెడల్పైన పాదాలు మంచు చిరుతకు హిమాలయ పర్వతాల్లో సహాయపడతాయి.",
+          "hi": "घने फर और चौड़े पंजे हिम तेंदुए को ऊंचे बर्फीले हिमालयी ढलानों के अनुकूल बनाते हैं।"
+        }
+      },
+      {
+        "id": "ah-dolphin",
+        "left": { "en": "Ganges River Dolphin", "te": "గంగా నది డాల్ఫిన్", "hi": "गंगा नदी डॉल्फ़िन" },
+        "icon": "🐬",
+        "right": { "en": "Deep Freshwater River Channels", "te": "లోతైన మంచినీటి నదీ ప్రవాహాలు", "hi": "गहरी मीठे पानी की नदियाँ" },
+        "explanation": {
+          "en": "India's national aquatic animal lives strictly in freshwater rivers and uses echolocation to hunt in murky water.",
+          "te": "భారత జాతీయ జలచరమైన ఈ డాల్ఫిన్ మంచినీటి నదుల్లో శబ్ద తరంగాల ద్వారా వేటాడుతుంది.",
+          "hi": "भारत का राष्ट्रीय जलीय जीव केवल मीठे पानी की नदियों में रहता है और इकोलोकेशन से शिकार करता है।"
+        }
+      },
+      {
+        "id": "ah-bustard",
+        "left": { "en": "Great Indian Bustard", "te": "బట్టమేక పిట్ట (గ్రేట్ ఇండియన్ బస్టర్డ్)", "hi": "ग्रेट इंडियन बस्टर्ड" },
+        "icon": "🪶",
+        "right": { "en": "Dry Grasslands & Scrublands", "te": "ఎండిన గడ్డి మైదానాలు", "hi": "शुष्क घास के मैदान" },
+        "explanation": {
+          "en": "Grassland birds need open, undisturbed savanna grasses and are threatened when grasslands are converted or fenced.",
+          "te": "గడ్డి మైదానాలు నాశనం కావడం వల్ల ఈ పక్షి జాతి తీవ్ర ముప్పును ఎదుర్కొంటోంది.",
+          "hi": "इस दुर्लभ पक्षी को खुले घास के मैदानों की आवश्यकता होती है, जो भूमि उपयोग बदलने से खतरे में हैं।"
+        }
+      },
+      {
+        "id": "ah-elephant",
+        "left": { "en": "Asian Elephant", "te": "ఆసియా ఏనుగు", "hi": "एशियाई हाथी" },
+        "icon": "🐘",
+        "right": { "en": "Connected Forest Corridors", "te": "అనుసంధానమైన అటవీ మార్గాలు", "hi": "जुड़े हुए वन गलियारे" },
+        "explanation": {
+          "en": "Elephants travel wide seasonal ranges and depend on unbroken forest corridors connecting water and food patches.",
+          "te": "ఏనుగులు ఆహారం, నీటి కోసం అటవీ మార్గాల గుండా ప్రయాణిస్తాయి.",
+          "hi": "हाथी भोजन और पानी की तलाश में ऋतु के अनुसार बड़े वन गलियारों से होकर चलते हैं।"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pollution-solutions",
+    "title": {
+      "en": "Pollution & Practical Solutions",
+      "te": "కాలుష్యం & పరిష్కారాలు",
+      "hi": "प्रदूषण और व्यावहारिक समाधान"
+    },
+    "description": {
+      "en": "Pair everyday air, water, and land pollution sources with fixes that work.",
+      "te": "గాలి, నీరు, నేల కాలుష్య కారకాలను సరైన పరిష్కారాలతో జతపరచండి.",
+      "hi": "वायु, जल और भूमि प्रदूषण के स्रोतों को सही समाधानों से मिलाएं।"
+    },
+    "topic": "pollution",
+    "reviewed": false,
+    "pairs": [
+      {
+        "id": "ps-coal-smoke",
+        "left": { "en": "Thermal Plant & Diesel Smoke", "te": "బొగ్గు ప్లాంట్ & డీజిల్ పొగ", "hi": "तापीय संयंत्र और डीज़ल धुआं" },
+        "icon": "🏭",
+        "right": { "en": "Solar Rooftops & Clean Filters", "te": "సౌర విద్యుత్ & క్లీన్ ఫిల్టర్లు", "hi": "सौर ऊर्जा और स्वच्छ फ़िल्टर" },
+        "explanation": {
+          "en": "Shifting power generation to solar/wind and adding stack scrubbers directly cuts fine particulate and sulfur emissions.",
+          "te": "సౌర శక్తి మరియు స్క్రబ్బర్లు గాలిలో పొగ కణాలను తగ్గిస్తాయి.",
+          "hi": "सौर ऊर्जा अपनाने और चिमनी स्क्रबर लगाने से सूक्ष्म कण और सल्फर उत्सर्जन कम होते हैं।"
+        }
+      },
+      {
+        "id": "ps-exhaust",
+        "left": { "en": "Heavy Urban Tailpipe Traffic", "te": "నగర ట్రాఫిక్ వాహనాల పొగ", "hi": "शहरी यातायात से निकलता धुआं" },
+        "icon": "🚗",
+        "right": { "en": "Buses, Cycling & Electric Transit", "te": "బస్సులు, సైకిళ్ళు & ఎలక్ట్రిక్ వాహనాలు", "hi": "बसें, साइकिल और इलेक्ट्रिक परिवहन" },
+        "explanation": {
+          "en": "Moving commuters onto shared public transit, walking, cycling, and EVs lowers street-level NO2 and particulates.",
+          "te": "ప్రజా రవాణా మరియు సైకిళ్ళు వాడటం వల్ల నగర వాయు కాలుష్యం తగ్గుతుంది.",
+          "hi": "सार्वजनिक परिवहन, साइकिल और ईवी से सड़क स्तर का नाइट्रोजन डाइऑक्साइड और धुआं घटता है।"
+        }
+      },
+      {
+        "id": "ps-plastic",
+        "left": { "en": "Single-Use Plastic Litter", "te": "సింగిల్ యూజ్ ప్లాస్టిక్ చెత్త", "hi": "सिंगल-यूज़ प्लास्टिक कचरा" },
+        "icon": "🛍️",
+        "right": { "en": "Cloth Bags & Dry Waste Recovery", "te": "గుడ్డ సంచులు & పొడి వ్యర్థాల రీసైక్లింగ్", "hi": "कपड़े के थैले और सूखे कचरे की रीसाइक्लिंग" },
+        "explanation": {
+          "en": "Reusable cloth bags prevent plastic litter from choking storm drains and rivers.",
+          "te": "గుడ్డ సంచులు వాడటం వల్ల ప్లాస్టిక్ కాలువలను అడ్డుకోకుండా నివారించవచ్చు.",
+          "hi": "कपड़े के थैले प्लास्टिक कचरे को नालियों और नदियों में जाने से रोकते हैं।"
+        }
+      },
+      {
+        "id": "ps-runoff",
+        "left": { "en": "Untreated Dye & Sewage Effluent", "te": "శుద్ధి చేయని పరిశ్రమ & మురుగు నీరు", "hi": "अनुपचारित औद्योगिक और सीवेज पानी" },
+        "icon": "🧪",
+        "right": { "en": "Effluent & Sewage Treatment Plants", "te": "నీటి శుద్ధి కేంద్రాలు (STP/ETP)", "hi": "अपशिष्ट और सीवेज उपचार संयंत्र" },
+        "explanation": {
+          "en": "Treating wastewater before discharge removes toxic dyes and lowers biological oxygen demand in lakes and rivers.",
+          "te": "నీటిని శుద్ధి చేసి వదలడం వల్ల నదుల్లో ఆక్సిజన్ స్థాయి తగ్గకుండా ఉంటుంది.",
+          "hi": "निकासी से पहले अपशिष्ट जल का उपचार करने से विषैले रसायन हटते हैं और नदियों में ऑक्सीजन बनी रहती है।"
+        }
+      },
+      {
+        "id": "ps-deforest",
+        "left": { "en": "Bare Slopes Losing Topsoil", "te": "చెట్లు లేని వాలు ప్రాంతాల్లో మట్టి కోత", "hi": "पेड़ों के बिना ढलानों से मिट्टी का कटाव" },
+        "icon": "🪓",
+        "right": { "en": "Native Tree & Vetiver Buffers", "te": "స్థానిక చెట్లు & గడ్డి వరుసలు", "hi": "देशी वृक्ष और घास के अवरोध" },
+        "explanation": {
+          "en": "Native roots anchor soil against monsoon runoff and keep silt out of streams.",
+          "te": "స్థానిక చెట్ల వేర్లు వర్షాకాలంలో మట్టి కోతను ఆపుతాయి.",
+          "hi": "देशी पौधों की जड़ें मानसून के बहाव से मिट्टी को बांधे रखती हैं और नदियों को गाद से बचाती हैं।"
+        }
+      },
+      {
+        "id": "ps-ewaste",
+        "left": { "en": "Burned Cables & Discarded Batteries", "te": "కాల్చిన వైర్లు & పాత బ్యాటరీలు", "hi": "जले हुए तार और फेंकी गई बैटरियां" },
+        "icon": "🔋",
+        "right": { "en": "Authorized E-Waste Collection Centers", "te": "అధికారిక ఇ-వేస్ట్ సేకరణ కేంద్రాలు", "hi": "अधिकृत ई-वेस्ट संग्रह केंद्र" },
+        "explanation": {
+          "en": "Formal e-waste centers safely recover copper and keep lead and mercury out of soil and smoke.",
+          "te": "అధికారిక ఇ-వేస్ట్ కేంద్రాలు సీసం, పాదరసం వంటి విష పదార్థాలను నేలలో కలవకుండా ఆపుతాయి.",
+          "hi": "अधिकृत ई-वेस्ट केंद्र तांबा सुरक्षित रूप से निकालते हैं और सीसा व पारा मिट्टी में जाने से रोकते हैं।"
+        }
+      }
+    ]
+  },
+  {
+    "id": "terms-definitions",
+    "title": {
+      "en": "Eco Terms & Concepts",
+      "te": "పర్యావరణ పదాలు & భావనలు",
+      "hi": "पर्यावरण शब्द और अवधारणाएं"
+    },
+    "description": {
+      "en": "Connect key environmental terms with their clear meanings.",
+      "te": "ప్రధాన పర్యావరణ పదాలను వాటి సరైన అర్థాలతో జతపరచండి.",
+      "hi": "मुख्य पर्यावरण शब्दों को उनके सही अर्थों से जोड़ें।"
+    },
+    "topic": "sustainable-living",
+    "reviewed": false,
+    "pairs": [
+      {
+        "id": "td-carbon",
+        "left": { "en": "Carbon Footprint", "te": "కార్బన్ ఫుట్‌ప్రింట్", "hi": "कार्बन फुटप्रिंट" },
+        "icon": "👣",
+        "right": { "en": "Total greenhouse gases released by an activity", "te": "ఒక కార్యకలాపం వల్ల విడుదలయ్యే మొత్తం గ్రీన్‌హౌస్ వాయువులు", "hi": "किसी गतिविधि से निकलने वाली कुल ग्रीनहाउस गैसें" },
+        "explanation": {
+          "en": "Tracking a product or habit's total greenhouse gases highlights where energy changes save the most emissions.",
+          "te": "గ్రీన్‌హౌస్ వాయువులను లెక్కించడం ద్వారా కాలుష్యాన్ని తగ్గించే మార్గాలు తెలుస్తాయి.",
+          "hi": "कुल ग्रीनहाउस गैसों को मापने से पता चलता है कि ऊर्जा और आदतों में बदलाव से कहाँ सबसे अधिक उत्सर्जन कम होगा।"
+        }
+      },
+      {
+        "id": "td-renewable",
+        "left": { "en": "Renewable Energy", "te": "పునరుత్పాదక శక్తి", "hi": "नवीकरणीय ऊर्जा" },
+        "icon": "☀️",
+        "right": { "en": "Energy replenished naturally like sun and wind", "te": "సూర్యుడు, గాలి వంటి సహజంగా తిరిగి లభించే శక్తి", "hi": "सूर्य और हवा जैसी प्राकृतिक रूप से पुनः प्राप्त होने वाली ऊर्जा" },
+        "explanation": {
+          "en": "Unlike coal or oil, sunlight, wind, and flowing water replenish continuously on human timescales.",
+          "te": "బొగ్గు, చమురులా కాకుండా సూర్యరశ్మి మరియు గాలి నిరంతరం అందుబాటులో ఉంటాయి.",
+          "hi": "कोयले या तेल के विपरीत, धूप और हवा मानव समय-सीमा में लगातार उपलब्ध रहते हैं।"
+        }
+      },
+      {
+        "id": "td-biodiversity",
+        "left": { "en": "Biodiversity", "te": "జీవవైవిధ్యం", "hi": "जैव विविधता" },
+        "icon": "🦋",
+        "right": { "en": "Variety of species and ecosystems in nature", "te": "ప్రకృతిలోని వివిధ జీవజాతులు మరియు ఆవాసాల వైవిధ్యం", "hi": "प्रकृति में प्रजातियों और पारिस्थितिकी तंत्र की विविधता" },
+        "explanation": {
+          "en": "High biodiversity keeps pollination, soil health, and food webs resilient when weather fluctuates.",
+          "te": "జీవవైవిధ్యం పర్యావరణ వ్యవస్థలను స్థిరంగా ఉంచుతుంది.",
+          "hi": "उच्च जैव विविधता मौसम के बदलावों के बीच परागण, मिट्टी और खाद्य जाल को मजबूत रखती है।"
+        }
+      },
+      {
+        "id": "td-compost",
+        "left": { "en": "Composting", "te": "కంపోస్టింగ్", "hi": "कम्पोस्टिंग" },
+        "icon": "🌱",
+        "right": { "en": "Turning food and garden scraps into rich soil", "te": "ఆహార, తోట వ్యర్థాలను సారవంతమైన ఎరువుగా మార్చడం", "hi": "भोजन और बगीचे के कचरे को उपजाऊ मिट्टी में बदलना" },
+        "explanation": {
+          "en": "Aerobic composting keeps wet kitchen waste out of landfills, cutting methane gas while feeding soil.",
+          "te": "కంపోస్టింగ్ వల్ల తడి చెత్త నుండి మీథేన్ వాయువు రాకుండా నేల సారవంతమవుతుంది.",
+          "hi": "कम्पोस्टिंग गीले कचरे को लैंडफिल से दूर रखकर मीथेन घटाती है और मिट्टी को पोषण देती है।"
+        }
+      },
+      {
+        "id": "td-watershed",
+        "left": { "en": "Watershed", "te": "వాటర్‌షెడ్", "hi": "जलग्रहण क्षेत्र (वाटरशेड)" },
+        "icon": "💧",
+        "right": { "en": "Land area draining rain into one river or lake", "te": "వర్షపు నీటిని ఒకే నది లేదా చెరువులోకి పంపే భూభాగం", "hi": "वह भूमि क्षेत्र जहाँ से बारिश का पानी एक नदी या झील में बहता है" },
+        "explanation": {
+          "en": "Protecting trees and check dams across an entire watershed stabilizes groundwater downstream.",
+          "te": "వాటర్‌షెడ్ పరిరక్షణ వల్ల భూగర్భ జలాలు పెరుగుతాయి.",
+          "hi": "पूरे जलग्रहण क्षेत्र में पेड़ और चेक डैम बचाने से भूजल स्तर स्थिर रहता है।"
+        }
+      },
+      {
+        "id": "td-ecosystem",
+        "left": { "en": "Ecosystem", "te": "పర్యావరణ వ్యవస్థ", "hi": "पारिस्थितिकी तंत्र" },
+        "icon": "🕸️",
+        "right": { "en": "Community of organisms interacting with habitat", "te": "జీవులు మరియు వాటి భౌతిక పరిసరాల పరస్పర వ్యవస్థ", "hi": "जीवों और उनके आवास के बीच का आपसी तंत्र" },
+        "explanation": {
+          "en": "Sunlight, soil, water, plants, decomposers, and animals function together as one interconnected web.",
+          "te": "మొక్కలు, జంతువులు, సూక్ష్మజీవులు, నీరు మరియు నేల అన్నీ కలిసి ఒక వ్యవస్థలా పనిచేస్తాయి.",
+          "hi": "सूर्य का प्रकाश, मिट्टी, पानी, पौधे, अपघटक और जानवर एक जुड़े हुए तंत्र के रूप में कार्य करते हैं।"
+        }
+      }
+    ]
+  }
+]

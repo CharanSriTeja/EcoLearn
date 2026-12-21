@@ -1,0 +1,22 @@
+{
+  "gameId": "monsoon-aquifer",
+  "band": "innovator",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: 10-Year Recharge Cycle",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Manage lagged rainwater percolation over 10 years (Year 5 check).",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 10,
+    "midGamePredictYear": 5,
+    "monsoonOffset": 0,
+    "extraDraw": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "gameId": "waste-sorting-sprint",
+  "band": "achiever",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Clean vs Dirty Rules",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Check whether packaging is clean/rinsed or food-soiled before choosing the bin.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "binMode": "expanded",
+    "checkCondition": true,
+    "roundSize": 10,
+    "localRules": false
+  },
+  "itemIds": [
+    "plastic-bottle-clean",
+    "glass-jar-clean",
+    "soiled-paper-towel",
+    "cardboard-box-clean",
+    "greasy-pizza-box",
+    "milk-packet-rinsed",
+    "milk-packet-unrinsed",
+    "glass-sauce-bottle",
+    "oily-takeout-container",
+    "clean-hdpe-detergent-bottle"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "gameId": "eco-match",
+  "band": "explorer",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: 8 Concept Definitions",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Match 8 ecological terms and definitions accurately.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "pairLimit": 8,
+    "allowPackSelect": false,
+    "distractors": 0
+  },
+  "pairIds": [
+    "td-carbon",
+    "td-renewable",
+    "td-biodiversity",
+    "td-compost",
+    "td-watershed",
+    "td-ecosystem",
+    "ah-tiger",
+    "ah-ridley"
+  ],
+  "distractorPairIds": []
+}

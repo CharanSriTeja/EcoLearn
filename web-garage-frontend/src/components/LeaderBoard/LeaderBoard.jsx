@@ -1,176 +1,303 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import axios from 'axios';
-import { 
-  Trophy, Medal, Award, Crown, Filter, Search, 
-  Users, School, Target, Zap, ChevronDown 
-} from 'lucide-react';
-import styles from './LeaderBoard.module.css';
+import React, { useState, useEffect, useMemo, useContext } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import api from '../../utils/api';
+import UserContext from '../../context/UserContext.jsx';
+import { formatNumber } from '../../i18n/formatters';
+import { Trophy, Medal, Award, Crown, Users, School, Target, Zap, ArrowLeft } from 'lucide-react';
+import { AppShell } from '../layout/AppShell';
+import { Alert, Badge, Card, EmptyState, Input, PageHeader, Skeleton, Spinner, Table } from '../ui';
+import { buildStudyNavItems, performLogout } from '../../pages/study/studyNav';
 
 const Leaderboard = () => {
-  // State for data from the backend
+  const { lang } = useContext(UserContext);
+  const { t } = useTranslation(['dashboard', 'nav']);
   const [allStudents, setAllStudents] = useState([]);
   const [uniqueSchools, setUniqueSchools] = useState([]);
-  
-  // State for managing user-selected filters
+
   const [selectedSchool, setSelectedSchool] = useState('all');
   const [selectedClass, setSelectedClass] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
-  
-  // State for loading and error handling
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Fetch initial data (all students and unique schools for filters)
   useEffect(() => {
     const fetchInitialData = async () => {
       setLoading(true);
       try {
-        // Fetch all student data for the leaderboard in one go
-        const studentsPromise = axios.get(`${import.meta.env.VITE_API_BASE_URL}/leaderboard`);
-        // Fetch the list of schools for the filter dropdown
-        const schoolsPromise = axios.get(`${import.meta.env.VITE_API_BASE_URL}/schools`);
+        const [studentsRes, schoolsRes] = await Promise.all([
+          api.get('/leaderboard'),
+          api.get('/schools'),
+        ]);
 
-        // Wait for both API calls to complete
-        const [studentsRes, schoolsRes] = await Promise.all([studentsPromise, schoolsPromise]);
-        
-        setAllStudents(studentsRes.data);
-        setUniqueSchools(schoolsRes.data);
-
+        setAllStudents(Array.isArray(studentsRes.data) ? studentsRes.data : []);
+        setUniqueSchools(Array.isArray(schoolsRes.data) ? schoolsRes.data : []);
       } catch (err) {
-        console.error("Failed to fetch leaderboard data:", err);
-        setError("Could not load the leaderboard. Please try again later.");
+        console.error('Failed to fetch leaderboard data:', err);
+        setError(t('dashboard:leaderboard.errorMessage'));
       } finally {
         setLoading(false);
       }
     };
     fetchInitialData();
-  }, []);
+  }, [t]);
 
-  // Filter and sort students based on state filters
+  const rankedStudents = useMemo(() => {
+    const sortedAll = [...allStudents].sort(
+      (a, b) => (b.ecoPoints || 0) - (a.ecoPoints || 0) || String(a.name || '').localeCompare(String(b.name || ''))
+    );
+
+    const collegeCounters = new Map();
+    const collegeLastPts = new Map();
+    const collegeLastRank = new Map();
+
+    let lastGlobalPts = null;
+    let lastGlobalRank = 0;
+
+    return sortedAll.map((student, idx) => {
+      const pts = student.ecoPoints || 0;
+      const globalRank = pts === lastGlobalPts ? lastGlobalRank : idx + 1;
+      lastGlobalPts = pts;
+      lastGlobalRank = globalRank;
+
+      const schoolKey = String(student.school || '').trim().toLowerCase() || '__unknown__';
+      const seenInSchool = (collegeCounters.get(schoolKey) || 0) + 1;
+      collegeCounters.set(schoolKey, seenInSchool);
+
+      const prevSchoolPts = collegeLastPts.get(schoolKey);
+      const collegeRank =
+        prevSchoolPts === pts ? collegeLastRank.get(schoolKey) : seenInSchool;
+      collegeLastPts.set(schoolKey, pts);
+      collegeLastRank.set(schoolKey, collegeRank);
+
+      return {
+        ...student,
+        globalRank,
+        collegeRank,
+      };
+    });
+  }, [allStudents]);
+
   const filteredAndSortedStudents = useMemo(() => {
-    return allStudents
-      .filter(student => {
-        const matchesSchool = selectedSchool === 'all' || student.school === selectedSchool;
-        // The class filter is now a simple text search on the class name
-        const matchesClass = selectedClass === 'all' || (student.class && student.class.toLowerCase().includes(selectedClass.toLowerCase()));
-        const matchesSearch = student.name.toLowerCase().includes(searchTerm.toLowerCase());
-        
-        return matchesSchool && matchesClass && matchesSearch;
-      })
-      // The backend already sorts, but we re-sort on the client in case of filtering
-      .sort((a, b) => b.ecoPoints - a.ecoPoints);
-  }, [allStudents, selectedSchool, selectedClass, searchTerm]);
+    return rankedStudents.filter((student) => {
+      const matchesSchool = selectedSchool === 'all' || student.school === selectedSchool;
+      const matchesClass =
+        selectedClass === 'all' ||
+        (student.class && student.class.toLowerCase().includes(selectedClass.toLowerCase()));
+      const matchesSearch = student.name.toLowerCase().includes(searchTerm.toLowerCase());
 
-  // --- Helper functions for rank icons and styling (no changes needed) ---
-  const getRankIcon = (rank) => {
-    switch(rank) {
-      case 1: return <Crown className={styles['rank-icon-gold']} size={24} />;
-      case 2: return <Medal className={styles['rank-icon-silver']} size={24} />;
-      case 3: return <Award className={styles['rank-icon-bronze']} size={24} />;
-      default: return <span className={styles['rank-number']}>#{rank}</span>;
+      return matchesSchool && matchesClass && matchesSearch;
+    });
+  }, [rankedStudents, selectedSchool, selectedClass, searchTerm]);
+
+  const getGlobalRankBadge = (rank) => {
+    switch (rank) {
+      case 1:
+        return (
+          <Badge tone="warning" icon={<Crown size={16} />} className="px-3 py-1 text-base font-extrabold">
+            #{rank}
+          </Badge>
+        );
+      case 2:
+        return (
+          <Badge tone="primary" icon={<Medal size={16} />} className="px-3 py-1 text-base font-extrabold">
+            #{rank}
+          </Badge>
+        );
+      case 3:
+        return (
+          <Badge tone="success" icon={<Award size={16} />} className="px-3 py-1 text-base font-extrabold">
+            #{rank}
+          </Badge>
+        );
+      default:
+        return (
+          <span className="inline-flex min-w-10 items-center justify-center rounded-badge bg-primary-soft px-2.5 py-1 text-base font-extrabold text-on-primary-soft">
+            #{rank}
+          </span>
+        );
     }
   };
-  
-  const getRankClass = (rank) => {
-    switch(rank) {
-      case 1: return styles['rank-first'];
-      case 2: return styles['rank-second'];
-      case 3: return styles['rank-third'];
-      default: return '';
-    }
-  };
 
-  // --- Render Logic ---
-  if (loading) {
-    return <div className={styles['leaderboard-container']}><div className={styles['no-results']}>Loading Leaderboard...</div></div>;
-  }
-  if (error) {
-    return <div className={styles['leaderboard-container']}><div className={styles['no-results']} style={{color: 'red'}}>{error}</div></div>;
-  }
+  const getSchoolRankBadge = (rank) => (
+    <span className="inline-flex items-center justify-center rounded-badge border border-border-subtle bg-info-soft px-2 py-0.5 text-xs font-semibold text-on-info-soft">
+      #{rank}
+    </span>
+  );
+
+  const studentNav = buildStudyNavItems(
+    () => performLogout(t('dashboard:student.logoutConfirm')),
+    { t }
+  );
+
+  const columns = [
+    {
+      key: 'globalRank',
+      label: t('dashboard:leaderboard.columns.globalRank'),
+      render: (student) => getGlobalRankBadge(student.globalRank),
+    },
+    {
+      key: 'collegeRank',
+      label: t('dashboard:leaderboard.columns.collegeRank'),
+      render: (student) => getSchoolRankBadge(student.collegeRank),
+    },
+    {
+      key: 'name',
+      label: t('dashboard:leaderboard.columns.student'),
+      render: (student) => (
+        <div className="flex items-center gap-3">
+          {student.avatar && (
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-on-primary-soft"
+            >
+              {student.avatar}
+            </span>
+          )}
+          <span className="font-semibold text-text">{student.name}</span>
+        </div>
+      ),
+    },
+    {
+      key: 'school',
+      label: t('dashboard:leaderboard.columns.school'),
+      render: (student) => (
+        <span className="inline-flex items-center gap-1.5 text-text-muted">
+          <School size={14} aria-hidden="true" />
+          <span>{student.school}</span>
+        </span>
+      ),
+    },
+    {
+      key: 'class',
+      label: t('dashboard:leaderboard.columns.class'),
+      render: (student) => (
+        <span className="inline-flex items-center gap-1.5 text-text-muted">
+          <Target size={14} aria-hidden="true" />
+          <span>{t('dashboard:leaderboard.classValue', { name: student.class })}</span>
+        </span>
+      ),
+    },
+    {
+      key: 'ecoPoints',
+      label: t('dashboard:leaderboard.columns.ecoPoints'),
+      align: 'right',
+      render: (student) => (
+        <span className="inline-flex items-center gap-1 font-bold text-primary">
+          <Zap size={14} aria-hidden="true" />
+          <span>{formatNumber(student.ecoPoints || 0, lang)}</span>
+        </span>
+      ),
+    },
+  ];
+
+  const totalPoints = filteredAndSortedStudents.reduce((sum, s) => sum + (s.ecoPoints || 0), 0);
 
   return (
-    <div className={styles['leaderboard-container']}>
-      {/* Header Section */}
-      <div className={styles['header-section']}>
-        <div className={styles['header-content']}>
-          <div className={styles['header-title-section']}>
-            <Trophy className={styles['header-icon']} size={32} />
-            <div>
-              <h1 className={styles['header-title']}>Eco Leaderboard</h1>
-              <p className={styles['header-subtitle']}>Top eco warriors making a difference</p>
+    <AppShell
+      pageTitle={t('dashboard:leaderboard.pageTitle')}
+      brandTo="/student-dashboard"
+      navItems={studentNav}
+    >
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+        <PageHeader
+          title={t('dashboard:leaderboard.heading')}
+          subtitle={t('dashboard:leaderboard.subtitle')}
+          backAction={
+            <Link
+              to="/student-dashboard"
+              className="inline-flex min-h-11 items-center gap-2 rounded-control px-3 py-2 text-sm font-semibold text-text-muted no-underline hover:bg-surface-muted hover:text-text"
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+              <span>{t('nav:public.backToDashboard')}</span>
+            </Link>
+          }
+          actions={
+            <div className="flex flex-wrap gap-2">
+              <Badge tone="primary" icon={<Users size={14} />}>
+                {t('dashboard:leaderboard.studentCount', {
+                  count: filteredAndSortedStudents.length,
+                })}
+              </Badge>
+              <Badge tone="accent" icon={<Zap size={14} />}>
+                {t('dashboard:leaderboard.totalPoints', {
+                  points: formatNumber(totalPoints, lang),
+                })}
+              </Badge>
             </div>
-          </div>
-          <div className={styles['stats-section']}>
-            <div className={styles['stat-item']}>
-              <Users size={20} />
-              <span>{filteredAndSortedStudents.length} Students</span>
-            </div>
-            <div className={styles['stat-item']}>
-              <Zap size={20} />
-              <span>{filteredAndSortedStudents.reduce((sum, s) => sum + s.ecoPoints, 0).toLocaleString()} Total Points</span>
-            </div>
-          </div>
-        </div>
-      </div>
+          }
+        />
 
-      {/* Filters Section */}
-      <div className={styles['filters-section']}>
-        <div className={styles['filters-container']}>
-          <div className={styles['search-container']}>
-            <Search className={styles['search-icon']} size={20} />
-            <input type="text" placeholder="Search students..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className={styles['search-input']} />
-          </div>
-          <div className={styles['filter-container']}>
-            <School className={styles['filter-icon']} size={18} />
-            <select value={selectedSchool} onChange={(e) => setSelectedSchool(e.target.value)} className={styles['filter-select']}>
-              <option value="all">All Schools</option>
-              {uniqueSchools.map(school => <option key={school} value={school}>{school}</option>)}
-            </select>
-            <ChevronDown className={styles['select-arrow']} size={16} />
-          </div>
-          <div className={styles['filter-container']}>
-            <Target className={styles['filter-icon']} size={18} />
-            <input type="text" placeholder="Filter by class..." value={selectedClass === 'all' ? '' : selectedClass} onChange={(e) => setSelectedClass(e.target.value || 'all')} className={styles['search-input']} />
-          </div>
-        </div>
-      </div>
-
-      {/* Leaderboard List */}
-      <div className={styles['leaderboard-section']}>
-        {filteredAndSortedStudents.length === 0 ? (
-          <div className={styles['no-results']}>
-            <Trophy size={48} className={styles['no-results-icon']} />
-            <h3>No students found</h3>
-            <p>Try adjusting your filters or search term</p>
-          </div>
+        {loading ? (
+          <Card className="space-y-4" aria-busy="true">
+            <div className="flex items-center gap-3">
+              <Spinner size="md" label={t('dashboard:leaderboard.loadingLabel')} />
+              <p className="m-0 text-base font-semibold">{t('dashboard:leaderboard.loading')}</p>
+            </div>
+            <Skeleton variant="card" />
+          </Card>
+        ) : error ? (
+          <Alert tone="danger" title={t('dashboard:leaderboard.errorTitle')}>
+            {error}
+          </Alert>
         ) : (
-          <div className={styles['leaderboard-list']}>
-            {filteredAndSortedStudents.map((student, index) => {
-              const rank = index + 1;
-              return (
-                <div key={student.id} className={`${styles['student-card']} ${getRankClass(rank)}`}>
-                  <div className={styles['rank-section']}>{getRankIcon(rank)}</div>
-                  <div className={styles['student-info']}>
-                    <div className={styles['avatar']}>{student.avatar}</div>
-                    <div className={styles['student-details']}>
-                      <h3 className={styles['student-name']}>{student.name}</h3>
-                      <div className={styles['student-meta']}>
-                        <span className={styles['school-name']}><School size={14} />{student.school}</span>
-                        <span className={styles['class-name']}><Target size={14} />Class {student.class}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className={styles['points-section']}>
-                    <div className={styles['points-value']}>{student.ecoPoints.toLocaleString()}</div>
-                    <div className={styles['points-label']}><Zap size={14} />Eco Points</div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <>
+            <Card>
+              <div className="grid gap-4 md:grid-cols-3">
+                <Input
+                  id="leaderboard-search"
+                  type="text"
+                  label={t('dashboard:leaderboard.filters.searchLabel')}
+                  placeholder={t('dashboard:leaderboard.filters.searchPlaceholder')}
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+
+                <Input
+                  as="select"
+                  id="leaderboard-school"
+                  label={t('dashboard:leaderboard.filters.schoolLabel')}
+                  value={selectedSchool}
+                  onChange={(e) => setSelectedSchool(e.target.value)}
+                >
+                  <option value="all">{t('dashboard:leaderboard.filters.allSchools')}</option>
+                  {uniqueSchools.map((school) => (
+                    <option key={school} value={school}>
+                      {school}
+                    </option>
+                  ))}
+                </Input>
+
+                <Input
+                  id="leaderboard-class"
+                  type="text"
+                  label={t('dashboard:leaderboard.filters.classLabel')}
+                  placeholder={t('dashboard:leaderboard.filters.classPlaceholder')}
+                  value={selectedClass === 'all' ? '' : selectedClass}
+                  onChange={(e) => setSelectedClass(e.target.value || 'all')}
+                />
+              </div>
+            </Card>
+
+            <Table
+              caption={t('dashboard:leaderboard.tableCaption')}
+              captionHidden
+              columns={columns}
+              rows={filteredAndSortedStudents}
+              rowKey={(student, idx) => student.id || student._id || idx}
+              emptyState={
+                <EmptyState
+                  icon={<Trophy size={26} />}
+                  title={t('dashboard:leaderboard.emptyTitle')}
+                  description={t('dashboard:leaderboard.emptyDescription')}
+                />
+              }
+            />
+          </>
         )}
       </div>
-    </div>
+    </AppShell>
   );
 };
 

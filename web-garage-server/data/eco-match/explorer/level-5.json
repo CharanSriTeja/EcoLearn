@@ -1,0 +1,37 @@
+{
+  "gameId": "eco-match",
+  "band": "explorer",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Mixed Packs with Distractors",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Match 10 cross-topic pairs while ignoring 2 extra decoy answers on the right!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "pairLimit": 10,
+    "allowPackSelect": false,
+    "distractors": 2
+  },
+  "pairIds": [
+    "ah-tiger",
+    "ah-ridley",
+    "ah-snow-leopard",
+    "ah-dolphin",
+    "ps-coal-smoke",
+    "ps-exhaust",
+    "ps-plastic",
+    "td-carbon",
+    "td-renewable",
+    "td-biodiversity"
+  ],
+  "distractorPairIds": [
+    "ps-deforest",
+    "td-ecosystem"
+  ]
+}

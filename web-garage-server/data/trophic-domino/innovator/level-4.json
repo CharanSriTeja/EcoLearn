@@ -1,0 +1,21 @@
+{
+  "gameId": "trophic-domino",
+  "band": "innovator",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Keystone Removal Cascade",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Predict multi-trophic ripples when a keystone species drops in a 10-node estuary.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "webId": "td-estuary-innovator",
+    "nodeLimit": 10,
+    "maxInterventions": 2
+  }
+}

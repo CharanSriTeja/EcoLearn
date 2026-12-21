@@ -1,114 +1,152 @@
-import React, { useState, useEffect } from 'react'; // Import useEffect
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
-import styles from './TeacherSignUp.module.css';
+import { useTranslation } from 'react-i18next';
+import api from '../../utils/api';
+import { AppShell } from '../layout/AppShell';
+import { Alert, Button, Card, Input } from '../ui';
 
 const TeacherSignUp = () => {
+  const { t } = useTranslation('auth');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     password: '',
-    school: '',  // Changed 'school' to 'schoolName' to match the backend model
+    school: '',
   });
 
-  // New state for storing the list of schools and any errors
   const [schools, setSchools] = useState([]);
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const navigate = useNavigate();
 
-  // --- NEW: Fetch the list of schools when the component loads ---
   useEffect(() => {
     const fetchSchools = async () => {
       try {
-        // This route is already working in your schoolRoutes.js
-        const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/schools`);
-        setSchools(response.data);
+        const response = await api.get('/schools');
+        setSchools(Array.isArray(response.data) ? response.data : []);
       } catch (err) {
-        console.error("Failed to fetch schools:", err);
-        setError("Could not load the list of schools. Please try again.");
+        console.error('Failed to fetch schools:', err);
+        setError(t('signup.teacher.errors.loadSchools'));
       }
     };
 
     fetchSchools();
-  }, []); // The empty array ensures this runs only once on mount
+  }, [t]);
 
   const handleInputChange = (e) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setError('');
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // This check now correctly reads the 'school' property from the state.
+    setError('');
+
     if (!formData.school) {
-        alert('Please select a school from the list.');
-        return;
+      setError(t('signup.teacher.errors.missingSchool'));
+      return;
     }
 
+    setSubmitting(true);
     try {
-      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/auth/register/teacher`, formData);
-      alert(response.data.message);
+      await api.post('/auth/register/teacher', formData);
       navigate('/login?role=teacher');
-    } catch (error) {
-      const errorMessage = error.response ? error.response.data.message : 'An unknown error occurred.';
-      alert('Registration failed: ' + errorMessage);
+    } catch (err) {
+      const errorMessage = err.response?.data?.message || t('signup.registrationFailed');
+      setError(errorMessage);
+    } finally {
+      setSubmitting(false);
     }
   };
 
-
-
   return (
-    <div className={styles.pageContainer}>
-      <div className={styles.formContainer}>
-        <h2 className={styles.title}>Teacher Sign Up</h2>
-        <p className={styles.subtitle}>Create your EcoQuest Teacher Account</p>
-
-        <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="name">Full Name</label>
-            <input type="text" id="name" name="name" className={styles.formInput} value={formData.name} onChange={handleInputChange} required />
+    <AppShell pageTitle={t('signup.teacher.pageTitle')}>
+      <div className="mx-auto max-w-md px-4 py-10 sm:px-6 sm:py-14">
+        <Card tone="elevated" className="space-y-6">
+          <div className="space-y-1 text-center">
+            <h1 className="m-0 text-2xl font-bold text-text sm:text-3xl">
+              {t('signup.teacher.heading')}
+            </h1>
+            <p className="m-0 text-sm sm:text-base text-text-muted">
+              {t('signup.teacher.subtitle')}
+            </p>
           </div>
 
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="email">Email Address</label>
-            <input type="email" id="email" name="email" className={styles.formInput} value={formData.email} onChange={handleInputChange} required />
-          </div>
+          {error && <Alert tone="danger">{error}</Alert>}
 
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="password">Password</label>
-            <input type="password" id="password" name="password" className={styles.formInput} value={formData.password} onChange={handleInputChange} minLength="6" required />
-          </div>
-          
-          {/* --- THIS IS THE UPDATED PART --- */}
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="school">School</label>
-            <select
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              type="text"
+              id="name"
+              name="name"
+              label={t('fields.fullName')}
+              autoComplete="name"
+              value={formData.name}
+              onChange={handleInputChange}
+              required
+            />
+
+            <Input
+              type="email"
+              id="email"
+              name="email"
+              label={t('fields.email')}
+              autoComplete="email"
+              inputMode="email"
+              value={formData.email}
+              onChange={handleInputChange}
+              required
+            />
+
+            <Input
+              type="password"
+              id="password"
+              name="password"
+              label={t('fields.password')}
+              autoComplete="new-password"
+              value={formData.password}
+              onChange={handleInputChange}
+              minLength={6}
+              required
+            />
+
+            <Input
+              as="select"
               id="school"
-              // --- FIX #2: This 'name' attribute MUST match the state key from FIX #1. ---
-              name="school" 
-              className={styles.formInput}
+              name="school"
+              label={t('fields.school')}
               value={formData.school}
               onChange={handleInputChange}
               required
             >
-              <option value="" disabled>Select your school</option>
+              <option value="" disabled>
+                {t('signup.teacher.selectSchoolPlaceholder')}
+              </option>
               {schools.map((schoolName) => (
-                <option key={schoolName} value={schoolName}>{schoolName}</option>
+                <option key={schoolName} value={schoolName}>
+                  {schoolName}
+                </option>
               ))}
-            </select>
-          </div>
-          {/* Display an error if schools could not be fetched */}
-          {error && <p style={{color: 'red', textAlign: 'center'}}>{error}</p>}
+            </Input>
 
-          <button type="submit" className={styles.submitButton}>Create Account</button>
-        </form>
+            <Button type="submit" variant="primary" size="lg" loading={submitting} className="w-full">
+              {t('signup.createAccount')}
+            </Button>
+          </form>
 
-        <p className={styles.switchLink}>
-          Already have an account? <Link to="/login?role=teacher">Log In</Link>
-        </p>
+          <p className="m-0 text-center text-sm sm:text-base text-text-muted">
+            {t('signup.alreadyHaveAccount')}{' '}
+            <Link
+              to="/login?role=teacher"
+              className="font-semibold text-primary hover:text-primary-hover"
+            >
+              {t('signup.logIn')}
+            </Link>
+          </p>
+        </Card>
       </div>
-    </div>
+    </AppShell>
   );
 };
 

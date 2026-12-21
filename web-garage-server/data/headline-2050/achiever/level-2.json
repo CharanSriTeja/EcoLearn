@@ -1,0 +1,46 @@
+{
+  "gameId": "headline-2050",
+  "band": "achiever",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: District Scale",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "20 district-scale policy cards balancing carbon, water, livelihoods, and trust.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "cardCount": 20,
+    "delayedBoost": 0,
+    "healthyMin": 35,
+    "healthyMax": 75
+  },
+  "cardIds": [
+    "ach-01",
+    "ach-02",
+    "ach-03",
+    "ach-04",
+    "ach-05",
+    "ach-06",
+    "ach-07",
+    "ach-08",
+    "ach-09",
+    "ach-10",
+    "ach-11",
+    "ach-12",
+    "ach-13",
+    "ach-14",
+    "ach-15",
+    "ach-16",
+    "ach-17",
+    "ach-18",
+    "ach-19",
+    "ach-20",
+    "ach-21",
+    "ach-22"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "innovator",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Mastery (No Hints)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Hardest 10-question challenge with topic hints and visual aids disabled.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      2,
+      3
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": false,
+    "requireMixedTopics": true,
+    "scenarioMode": true
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-innovator-l5-q1",
+      "text": {
+        "en": "Scenario: Rapidly retiring baseload coal without grid storage or flexible hydro/demand response risks which failure mode?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Evening ramp reliability deficits when solar generation falls"
+        },
+        {
+          "en": "Permanent elimination of wind resources"
+        },
+        {
+          "en": "Zero transmission losses"
+        },
+        {
+          "en": "Negative carbon payback of solar panels"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Grid decarbonization requires firm clean capacity, storage, or demand flexibility alongside renewables."
+      },
+      "topic": "energy",
+      "bands": [
+        "innovator"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    }
+  ]
+}

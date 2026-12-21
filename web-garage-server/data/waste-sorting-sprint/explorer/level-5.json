@@ -1,0 +1,34 @@
+{
+  "gameId": "waste-sorting-sprint",
+  "band": "explorer",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Mixed Streams & Local Rules",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Apply local municipal rules: rinsed tetra packs, hazardous chemicals, e-waste, and contamination checks.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "binMode": "expanded",
+    "checkCondition": true,
+    "roundSize": 10,
+    "localRules": true
+  },
+  "itemIds": [
+    "tetra-pak-rinsed",
+    "used-aa-battery",
+    "cfl-bulb",
+    "expired-medicines",
+    "thermometer-mercury",
+    "paint-can-leftover",
+    "greasy-pizza-box",
+    "milk-packet-rinsed",
+    "oily-takeout-container",
+    "clean-hdpe-detergent-bottle"
+  ]
+}

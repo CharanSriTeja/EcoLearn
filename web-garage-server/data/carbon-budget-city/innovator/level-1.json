@@ -1,0 +1,22 @@
+{
+  "gameId": "carbon-budget-city",
+  "band": "innovator",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Small Town (5 Years)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Steer a 5-year small-town budget (220 Mt CO2) while maintaining grid reliability.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 5,
+    "initialBudgetMt": 220,
+    "industrialLoadMt": 0,
+    "delayBoost": 0
+  }
+}

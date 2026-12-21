@@ -1,0 +1,60 @@
+{
+  "gameId": "eco-quiz",
+  "band": "explorer",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Easy Concepts",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "10 foundational questions with full hints and no life limit.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      1
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": true,
+    "requireMixedTopics": false,
+    "scenarioMode": false
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-explorer-l1-q1",
+      "text": {
+        "en": "Which natural resource can sunlight help generate without burning coal?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Solar electricity"
+        },
+        {
+          "en": "Diesel fuel"
+        },
+        {
+          "en": "Plastic bags"
+        },
+        {
+          "en": "Coal ash"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Solar panels convert sunlight directly into clean electricity."
+      },
+      "topic": "energy",
+      "bands": [
+        "explorer"
+      ],
+      "difficulty": 1,
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "explorer",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Mastery (No Hints)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Hardest 10-question challenge with topic hints and visual aids disabled.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      2,
+      3
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": false,
+    "requireMixedTopics": true,
+    "scenarioMode": true
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-explorer-l5-q1",
+      "text": {
+        "en": "Scenario: Trees around a village lake are cut down. Why might summer water levels drop faster afterward?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Less shade increases evaporation and bare soil slows groundwater recharge"
+        },
+        {
+          "en": "Trees consume oceans"
+        },
+        {
+          "en": "Wind stops blowing near lakes"
+        },
+        {
+          "en": "Fish stop swimming"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Tree cover shades water, slows runoff, and helps soil retain moisture."
+      },
+      "topic": "biodiversity",
+      "bands": [
+        "explorer"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    }
+  ]
+}

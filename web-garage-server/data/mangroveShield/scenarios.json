@@ -1,0 +1,73 @@
+[
+  {
+    "id": "ms-godavari-delta",
+    "reviewed": false,
+    "title": {
+      "en": "Coringa Coastal Stretch (Illustrative)",
+      "te": "కోరింగ తీర ప్రాంతం",
+      "hi": "कोरिंगा तटीय क्षेत्र"
+    },
+    "cycloneContext": {
+      "en": "A Bay of Bengal cyclone storm surge is forecast. Place the 5 restoration steps in ecological order so saplings survive and break waves.",
+      "te": "తుఫాను అలల తీవ్రతను తట్టుకోవడానికి 5 మడ పునరుద్ధరణ దశలను సరైన క్రమంలో అమర్చండి.",
+      "hi": "चक्रवाती तूफ़ान से बचाव के लिए मैंग्रोव बहाली के 5 चरणों को सही पारिस्थितिक क्रम में रखें।"
+    },
+    "steps": [
+      {
+        "id": "reopen-tidal-creeks",
+        "order": 1,
+        "title": { "en": "Restore Tidal Creek Flow", "te": "టైడల్ కాలువల ప్రవాహం పునరుద్ధరించండి", "hi": "ज्वारीय खाड़ियों का प्रवाह बहाल करें" },
+        "icon": "🌊",
+        "why": {
+          "en": "Mangroves need daily brackish tidal flushing; blocked water stagnates and kills planted seedlings.",
+          "te": "మడ మొక్కలకు ప్రతిరోజూ ఉప్పునీటి ఆటుపోట్లు అవసరం; నీరు నిలిచిపోతే మొక్కలు చనిపోతాయి.",
+          "hi": "मैंग्रोव को दैनिक ज्वारीय जल प्रवाह चाहिए; रुका हुआ पानी पौधों को मार देता है।"
+        }
+      },
+      {
+        "id": "trap-mudflat-silt",
+        "order": 2,
+        "title": { "en": "Place Bamboo Silt Traps", "te": "వెదురు బురద అడ్డంకులు వేయండి", "hi": "बांस के गाद अवरोध लगाएं" },
+        "icon": "🎋",
+        "why": {
+          "en": "Permeable bamboo brushwood dampens swell so mud settles and roots can anchor instead of washing out.",
+          "te": "వెదురు కంచెలు అలల వేగాన్ని తగ్గించి మెత్తని బురద స్థిరపడేలా చేస్తాయి.",
+          "hi": "बांस की बाड़ लहरों को धीमा करती है ताकि कीचड़ जम सके और जड़ें टिक सकें।"
+        }
+      },
+      {
+        "id": "raise-local-nursery",
+        "order": 3,
+        "title": { "en": "Raise Mixed Mangrove Nursery", "te": "స్థానిక మడ నర్సరీ పెంచండి", "hi": "स्थानीय मैंग्रोव नर्सरी तैयार करें" },
+        "icon": "🌱",
+        "why": {
+          "en": "Raising diverse local saplings (Avicennia & Rhizophora) builds hardy root systems before open planting.",
+          "te": "వివిధ స్థానిక మడ జాతులను నర్సరీలో పెంచడం వల్ల బలమైన వేర్లు ఏర్పడతాయి.",
+          "hi": "नर्सरी में विभिन्न स्थानीय प्रजातियां उगाने से रोपण से पहले मजबूत जड़ें बनती हैं।"
+        }
+      },
+      {
+        "id": "plant-by-tide-zone",
+        "order": 4,
+        "title": { "en": "Plant Species by Tidal Zone", "te": "ఆటుపోట్ల జోన్ ప్రకారం నాటండి", "hi": "ज्वारीय क्षेत्र के अनुसार रोपण करें" },
+        "icon": "🌿",
+        "why": {
+          "en": "Pioneer salt-tolerant species belong at the seaward edge while mid-tide species sit behind them.",
+          "te": "సముద్రపు అంచున ఉప్పును తట్టుకునే జాతులు, లోపల మధ్య తరహా జాతులు నాటాలి.",
+          "hi": "तट के किनारे खारेपन को सहने वाली अग्रणी प्रजातियां और पीछे मध्य-ज्वार की प्रजातियां लगती हैं।"
+        }
+      },
+      {
+        "id": "community-stewardship",
+        "order": 5,
+        "title": { "en": "Fence Grazing & Clear Plastic", "te": "పశువుల నుండి రక్షణ & ప్లాస్టిక్ తొలగింపు", "hi": "चराई से सुरक्षा और प्लास्टिक सफाई" },
+        "icon": "🤝",
+        "why": {
+          "en": "Ongoing village monitoring keeps goats and tangled plastic off young shoots until roots interlock into a storm shield.",
+          "te": "గ్రామ రక్షణ వల్ల ప్లాస్టిక్, పశువుల నుండి యువ మొక్కలు సురక్షితంగా పెరుగుతాయి.",
+          "hi": "सामुदायिक निगरानी युवा पौधों को चराई और उलझते प्लास्टिक से बचाती है।"
+        }
+      }
+    ]
+  }
+]

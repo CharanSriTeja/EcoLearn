@@ -1,0 +1,22 @@
+{
+  "gameId": "hidden-water",
+  "band": "innovator",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Estimate 5 Foods",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Estimate the hidden virtual water footprint of 5 everyday items, then plan village crops.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "itemCount": 5,
+    "rainfallMultiplier": 1,
+    "calorieMultiplier": 1,
+    "incomeMultiplier": 1
+  }
+}

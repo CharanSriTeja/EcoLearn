@@ -1,0 +1,27 @@
+{
+  "gameId": "garden-planner",
+  "band": "explorer",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Companion Planting",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Plant at least 2 different crop species for pest resilience and soil health.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "allowedSeasons": [
+      "spring",
+      "summer",
+      "fall",
+      "winter"
+    ],
+    "maxWaterUnits": 27,
+    "requireVariety": true,
+    "weatherShift": null
+  }
+}

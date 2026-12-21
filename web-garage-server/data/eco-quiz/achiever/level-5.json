@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "achiever",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Mastery (No Hints)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Hardest 10-question challenge with topic hints and visual aids disabled.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      2,
+      3
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": false,
+    "requireMixedTopics": true,
+    "scenarioMode": true
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-achiever-l5-q1",
+      "text": {
+        "en": "Scenario: Replacing porous wetlands with paved parking often causes flash floods downstream because:",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Impervious surfaces block infiltration and speed peak stormwater runoff"
+        },
+        {
+          "en": "Asphalt absorbs too much rain"
+        },
+        {
+          "en": "Pavement increases evaporation instantly"
+        },
+        {
+          "en": "Wetlands produce extra rain"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Wetlands act as natural sponges; sealing soil sends storm runoff rapidly into drains."
+      },
+      "topic": "water",
+      "bands": [
+        "achiever"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    }
+  ]
+}

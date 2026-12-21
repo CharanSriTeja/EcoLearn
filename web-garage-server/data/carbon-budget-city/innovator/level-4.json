@@ -1,0 +1,22 @@
+{
+  "gameId": "carbon-budget-city",
+  "band": "innovator",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Policy Delays & Equity",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Infrastructure transitions lag longer (+1 yr delay) while keeping grid reliability stable.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 10,
+    "initialBudgetMt": 380,
+    "industrialLoadMt": 4,
+    "delayBoost": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gameId": "waste-sorting-sprint",
+  "band": "achiever",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: 3 Obvious Bins",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Sort everyday items cleanly into Recycle, Compost, or Trash.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "binMode": "three-obvious",
+    "checkCondition": false,
+    "roundSize": 8,
+    "localRules": false
+  },
+  "itemIds": [
+    "plastic-bottle-clean",
+    "banana-peel",
+    "glass-jar-clean",
+    "aluminum-can",
+    "styrofoam-cup",
+    "cardboard-box-clean",
+    "newspaper",
+    "used-tea-leaves"
+  ]
+}

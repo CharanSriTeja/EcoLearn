@@ -1,0 +1,22 @@
+{
+  "gameId": "monsoon-aquifer",
+  "band": "innovator",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: 5 Normal Years",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Balance extraction across 5 normal monsoon cycles with a Year 3 stress check.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 5,
+    "midGamePredictYear": 3,
+    "monsoonOffset": 0,
+    "extraDraw": 0
+  }
+}

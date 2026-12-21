@@ -1,0 +1,27 @@
+{
+  "gameId": "greenwash-buster",
+  "band": "achiever",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Obvious Claims",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Inspect up to 3 evidence cards per case to catch blatant no-proof and false claims.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseCount": 5,
+    "maxEvidencePerCase": 3
+  },
+  "caseIds": [
+    "gw-01",
+    "gw-05",
+    "gw-06",
+    "gw-19",
+    "gw-22"
+  ]
+}

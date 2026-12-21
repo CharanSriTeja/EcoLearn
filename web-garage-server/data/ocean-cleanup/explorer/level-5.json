@@ -1,0 +1,23 @@
+{
+  "gameId": "ocean-cleanup",
+  "band": "explorer",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Ghost Nets & Chemical Drums",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Remove hazardous drums and ghost nets in drifting coastal waters!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "trashCount": 12,
+    "lifeCount": 7,
+    "driftEnabled": true,
+    "capacityLimit": 0,
+    "oilSpillFocus": true
+  }
+}

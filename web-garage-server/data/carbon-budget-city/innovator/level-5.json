@@ -1,0 +1,22 @@
+{
+  "gameId": "carbon-budget-city",
+  "band": "innovator",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Tight Net-Zero Budget",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Survive 10 years with heavy industrial demand inside a strict 340 Mt ceiling!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 10,
+    "initialBudgetMt": 340,
+    "industrialLoadMt": 5,
+    "delayBoost": 1
+  }
+}

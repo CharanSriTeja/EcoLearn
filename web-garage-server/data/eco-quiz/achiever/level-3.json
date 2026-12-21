@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "achiever",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Mixed Topics (2 Lives)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Mixed topics across rounds with a strict 2-lives limit.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      1,
+      2
+    ],
+    "questionCount": 10,
+    "lives": 2,
+    "hintsAllowed": true,
+    "requireMixedTopics": true,
+    "scenarioMode": false
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-achiever-l3-q1",
+      "text": {
+        "en": "What is the primary goal of segregating wet organic waste from dry plastics at home?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Prevent food contamination of recyclables and reduce landfill methane"
+        },
+        {
+          "en": "Increase truck trips"
+        },
+        {
+          "en": "Dissolve plastics in water"
+        },
+        {
+          "en": "Heat landfills faster"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Keeping streams separate improves recycling recovery and enables clean composting."
+      },
+      "topic": "waste",
+      "bands": [
+        "achiever"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    }
+  ]
+}

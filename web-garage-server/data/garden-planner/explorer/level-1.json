@@ -1,0 +1,24 @@
+{
+  "gameId": "garden-planner",
+  "band": "explorer",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Spring Beds",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Plan 9 companion garden beds suited to mild spring weather.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "allowedSeasons": [
+      "spring"
+    ],
+    "maxWaterUnits": 0,
+    "requireVariety": false,
+    "weatherShift": null
+  }
+}

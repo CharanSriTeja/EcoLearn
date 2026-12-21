@@ -1,0 +1,23 @@
+{
+  "gameId": "ocean-cleanup",
+  "band": "explorer",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: Marine Rescue Zone",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Spot animals tangled near plastic bags and fishing line.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "trashCount": 8,
+    "lifeCount": 5,
+    "driftEnabled": false,
+    "capacityLimit": 0,
+    "oilSpillFocus": false
+  }
+}

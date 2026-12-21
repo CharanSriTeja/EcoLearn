@@ -1,0 +1,48 @@
+{
+  "gameId": "headline-2050",
+  "band": "explorer",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Delayed Ripples",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "22 cards prioritizing delayed consequences that resurface later in the run.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "cardCount": 22,
+    "delayedBoost": 1,
+    "healthyMin": 35,
+    "healthyMax": 75
+  },
+  "cardIds": [
+    "exp-01",
+    "exp-03",
+    "exp-04",
+    "exp-05",
+    "exp-07",
+    "exp-08",
+    "exp-09",
+    "exp-12",
+    "exp-14",
+    "exp-17",
+    "exp-18",
+    "exp-25",
+    "exp-29",
+    "exp-02",
+    "exp-06",
+    "exp-10",
+    "exp-11",
+    "exp-13",
+    "exp-15",
+    "exp-16",
+    "exp-19",
+    "exp-20",
+    "exp-21",
+    "exp-22"
+  ]
+}

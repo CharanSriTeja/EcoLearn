@@ -1,0 +1,23 @@
+{
+  "gameId": "smog-sleuth",
+  "band": "achiever",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Seasonal Crop Burning",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Spot winter inversion traps paired with post-monsoon biomass smoke.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseCount": 2
+  },
+  "scenarioIds": [
+    "smog-winter-biomass",
+    "smog-dust-storm"
+  ]
+}

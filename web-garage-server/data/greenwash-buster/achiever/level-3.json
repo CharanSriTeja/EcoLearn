@@ -1,0 +1,27 @@
+{
+  "gameId": "greenwash-buster",
+  "band": "achiever",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Hidden Trade-Offs",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Watch for hidden lifecycle harms and cherry-picked testing.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseCount": 5,
+    "maxEvidencePerCase": 3
+  },
+  "caseIds": [
+    "gw-03",
+    "gw-04",
+    "gw-10",
+    "gw-11",
+    "gw-15"
+  ]
+}

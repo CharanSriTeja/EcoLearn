@@ -1,0 +1,27 @@
+{
+  "gameId": "garden-planner",
+  "band": "explorer",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: All Seasons",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Explore crop choices across Spring, Summer, Fall, or Winter conditions.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "allowedSeasons": [
+      "spring",
+      "summer",
+      "fall",
+      "winter"
+    ],
+    "maxWaterUnits": 0,
+    "requireVariety": false,
+    "weatherShift": null
+  }
+}

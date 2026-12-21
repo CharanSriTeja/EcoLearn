@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import styles from './TeacherProfile.module.css';
+import { Badge, Button, Card, Input, Modal, Tabs } from '../ui';
 
 const TeacherProfile = ({ teacher, onClose, onUpdate, onAddClass }) => {
   const [activeTab, setActiveTab] = useState('profile');
@@ -10,7 +10,7 @@ const TeacherProfile = ({ teacher, onClose, onUpdate, onAddClass }) => {
     school: teacher.school || '',
     subject: teacher.subject || '',
     experience: teacher.experience || '',
-    bio: teacher.bio || ''
+    bio: teacher.bio || '',
   });
 
   const [newClass, setNewClass] = useState({
@@ -18,38 +18,36 @@ const TeacherProfile = ({ teacher, onClose, onUpdate, onAddClass }) => {
     grade: '',
     section: '',
     academicYear: new Date().getFullYear() + '-' + (new Date().getFullYear() + 1),
-    maxStudents: 40
+    maxStudents: 40,
   });
 
   const [errors, setErrors] = useState({});
   const [isEditing, setIsEditing] = useState(false);
 
   const handleProfileChange = (field, value) => {
-    setProfileData(prev => ({
+    setProfileData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
-    
-    // Clear error when user starts typing
+
     if (errors[field]) {
-      setErrors(prev => ({
+      setErrors((prev) => ({
         ...prev,
-        [field]: ''
+        [field]: '',
       }));
     }
   };
 
   const handleClassChange = (field, value) => {
-    setNewClass(prev => ({
+    setNewClass((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
-    
-    // Clear error when user starts typing
+
     if (errors[field]) {
-      setErrors(prev => ({
+      setErrors((prev) => ({
         ...prev,
-        [field]: ''
+        [field]: '',
       }));
     }
   };
@@ -120,284 +118,253 @@ const TeacherProfile = ({ teacher, onClose, onUpdate, onAddClass }) => {
         tasks: [],
         submissions: [],
         ecoPoints: 0,
-        badges: []
+        badges: [],
       };
-      
+
       onAddClass(classData);
-      
-      // Reset form
+
       setNewClass({
         name: '',
         grade: '',
         section: '',
         academicYear: new Date().getFullYear() + '-' + (new Date().getFullYear() + 1),
-        maxStudents: 40
+        maxStudents: 40,
       });
-      
-      alert('Class added successfully!');
     }
   };
 
   const currentYear = new Date().getFullYear();
   const academicYears = [
     `${currentYear}-${currentYear + 1}`,
-    `${currentYear + 1}-${currentYear + 2}`
+    `${currentYear + 1}-${currentYear + 2}`,
   ];
 
   return (
-    <div className={styles.modalOverlay} onClick={onClose}>
-      <div className={styles.modal} onClick={e => e.stopPropagation()}>
-        <div className={styles.modalHeader}>
-          <h2>Teacher Profile</h2>
-          <button className={styles.closeBtn} onClick={onClose}>×</button>
-        </div>
-
-        {/* Profile Tabs */}
-        <div className={styles.profileTabs}>
-          <button
-            className={`${styles.tab} ${activeTab === 'profile' ? styles.activeTab : ''}`}
-            onClick={() => setActiveTab('profile')}
-          >
-            My Profile
-          </button>
-          <button
-            className={`${styles.tab} ${activeTab === 'classes' ? styles.activeTab : ''}`}
-            onClick={() => setActiveTab('classes')}
-          >
-            Add New Class
-          </button>
-        </div>
-
-        <div className={styles.modalContent}>
-          {activeTab === 'profile' && (
-            <div className={styles.profileSection}>
-              {/* Profile Header */}
-              <div className={styles.profileHeader}>
-                <div className={styles.avatarSection}>
-                  <div className={styles.avatar}>
-                    {profileData.name.charAt(0).toUpperCase()}
-                  </div>
-                  <div className={styles.profileInfo}>
-                    <h3>{profileData.name || 'Teacher Name'}</h3>
-                    <p>{profileData.email}</p>
-                    <span className={styles.schoolBadge}>{profileData.school}</span>
-                  </div>
-                </div>
-                <button
-                  className={styles.editBtn}
-                  onClick={() => setIsEditing(!isEditing)}
-                >
-                  {isEditing ? 'Cancel' : 'Edit Profile'}
-                </button>
-              </div>
-
-              {/* Profile Form */}
-              <div className={styles.profileForm}>
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>Full Name *</label>
-                    <input
-                      type="text"
-                      value={profileData.name}
-                      onChange={(e) => handleProfileChange('name', e.target.value)}
-                      disabled={!isEditing}
-                      className={`${styles.input} ${errors.name ? styles.errorInput : ''}`}
-                    />
-                    {errors.name && <span className={styles.errorText}>{errors.name}</span>}
-                  </div>
-                  
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>Email Address *</label>
-                    <input
-                      type="email"
-                      value={profileData.email}
-                      onChange={(e) => handleProfileChange('email', e.target.value)}
-                      disabled={!isEditing}
-                      className={`${styles.input} ${errors.email ? styles.errorInput : ''}`}
-                    />
-                    {errors.email && <span className={styles.errorText}>{errors.email}</span>}
-                  </div>
-                </div>
-
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>Phone Number</label>
-                    <input
-                      type="tel"
-                      value={profileData.phone}
-                      onChange={(e) => handleProfileChange('phone', e.target.value)}
-                      disabled={!isEditing}
-                      className={`${styles.input} ${errors.phone ? styles.errorInput : ''}`}
-                      placeholder="10-digit phone number"
-                    />
-                    {errors.phone && <span className={styles.errorText}>{errors.phone}</span>}
-                  </div>
-                  
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>School Name *</label>
-                    <input
-                      type="text"
-                      value={profileData.school}
-                      onChange={(e) => handleProfileChange('school', e.target.value)}
-                      disabled={!isEditing}
-                      className={`${styles.input} ${errors.school ? styles.errorInput : ''}`}
-                    />
-                    {errors.school && <span className={styles.errorText}>{errors.school}</span>}
-                  </div>
-                </div>
-
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>Primary Subject</label>
-                    <select
-                      value={profileData.subject}
-                      onChange={(e) => handleProfileChange('subject', e.target.value)}
-                      disabled={!isEditing}
-                      className={styles.input}
+    <Modal open onClose={onClose} title="Teacher Profile" size="lg">
+      <Tabs
+        label="Teacher profile sections"
+        activeId={activeTab}
+        onChange={setActiveTab}
+        items={[
+          {
+            id: 'profile',
+            label: 'My Profile',
+            content: (
+              <div className="space-y-5">
+                <Card tone="muted" padding="sm" className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-bold text-on-primary"
                     >
-                      <option value="">Select Subject</option>
-                      <option value="Environmental Science">Environmental Science</option>
-                      <option value="Biology">Biology</option>
-                      <option value="Chemistry">Chemistry</option>
-                      <option value="Physics">Physics</option>
-                      <option value="Geography">Geography</option>
-                      <option value="General Science">General Science</option>
-                      <option value="Other">Other</option>
-                    </select>
+                      {(profileData.name || 'T').charAt(0).toUpperCase()}
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="m-0 text-lg font-bold text-text">
+                        {profileData.name || 'Teacher Name'}
+                      </h3>
+                      <p className="m-0 text-sm text-text-muted">{profileData.email}</p>
+                      <Badge tone="primary">{profileData.school}</Badge>
+                    </div>
                   </div>
-                  
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>Years of Experience</label>
-                    <input
-                      type="number"
-                      value={profileData.experience}
-                      onChange={(e) => handleProfileChange('experience', e.target.value)}
-                      disabled={!isEditing}
-                      className={styles.input}
-                      min="0"
-                      max="50"
-                    />
-                  </div>
-                </div>
+                  <Button
+                    variant={isEditing ? 'secondary' : 'primary'}
+                    size="sm"
+                    onClick={() => setIsEditing(!isEditing)}
+                  >
+                    {isEditing ? 'Cancel' : 'Edit Profile'}
+                  </Button>
+                </Card>
 
-                <div className={styles.formGroup}>
-                  <label className={styles.label}>Bio</label>
-                  <textarea
-                    value={profileData.bio}
-                    onChange={(e) => handleProfileChange('bio', e.target.value)}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Input
+                    id="tp-name"
+                    type="text"
+                    label="Full Name"
+                    required
+                    value={profileData.name}
+                    onChange={(e) => handleProfileChange('name', e.target.value)}
                     disabled={!isEditing}
-                    className={styles.textarea}
-                    rows={3}
-                    placeholder="Tell us about yourself and your teaching philosophy..."
+                    error={errors.name}
+                  />
+
+                  <Input
+                    id="tp-email"
+                    type="email"
+                    label="Email Address"
+                    required
+                    value={profileData.email}
+                    onChange={(e) => handleProfileChange('email', e.target.value)}
+                    disabled={!isEditing}
+                    error={errors.email}
+                  />
+
+                  <Input
+                    id="tp-phone"
+                    type="tel"
+                    label="Phone Number"
+                    inputMode="tel"
+                    value={profileData.phone}
+                    onChange={(e) => handleProfileChange('phone', e.target.value)}
+                    disabled={!isEditing}
+                    error={errors.phone}
+                    placeholder="10-digit phone number"
+                  />
+
+                  <Input
+                    id="tp-school"
+                    type="text"
+                    label="School Name"
+                    required
+                    value={profileData.school}
+                    onChange={(e) => handleProfileChange('school', e.target.value)}
+                    disabled={!isEditing}
+                    error={errors.school}
+                  />
+
+                  <Input
+                    as="select"
+                    id="tp-subject"
+                    label="Primary Subject"
+                    value={profileData.subject}
+                    onChange={(e) => handleProfileChange('subject', e.target.value)}
+                    disabled={!isEditing}
+                  >
+                    <option value="">Select Subject</option>
+                    <option value="Environmental Science">Environmental Science</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Geography">Geography</option>
+                    <option value="General Science">General Science</option>
+                    <option value="Other">Other</option>
+                  </Input>
+
+                  <Input
+                    id="tp-experience"
+                    type="number"
+                    label="Years of Experience"
+                    inputMode="numeric"
+                    value={profileData.experience}
+                    onChange={(e) => handleProfileChange('experience', e.target.value)}
+                    disabled={!isEditing}
+                    min={0}
+                    max={50}
                   />
                 </div>
 
+                <Input
+                  as="textarea"
+                  id="tp-bio"
+                  label="Bio"
+                  value={profileData.bio}
+                  onChange={(e) => handleProfileChange('bio', e.target.value)}
+                  disabled={!isEditing}
+                  rows={3}
+                  placeholder="Tell us about yourself and your teaching philosophy..."
+                />
+
                 {isEditing && (
-                  <div className={styles.formActions}>
-                    <button
-                      className={styles.saveBtn}
-                      onClick={handleSaveProfile}
-                    >
+                  <div className="flex justify-end">
+                    <Button variant="primary" onClick={handleSaveProfile}>
                       Save Changes
-                    </button>
+                    </Button>
                   </div>
                 )}
               </div>
-            </div>
-          )}
-
-          {activeTab === 'classes' && (
-            <div className={styles.classSection}>
-              <h3>Add New Class</h3>
-              <p className={styles.sectionDescription}>
-                Create a new class to manage students and assignments for environmental education.
-              </p>
-
-              <div className={styles.classForm}>
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>Class Name *</label>
-                    <input
-                      type="text"
-                      value={newClass.name}
-                      onChange={(e) => handleClassChange('name', e.target.value)}
-                      className={`${styles.input} ${errors.name ? styles.errorInput : ''}`}
-                      placeholder="e.g., Class 10A, Grade 9 Science"
-                    />
-                    {errors.name && <span className={styles.errorText}>{errors.name}</span>}
-                  </div>
-                  
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>Academic Year</label>
-                    <select
-                      value={newClass.academicYear}
-                      onChange={(e) => handleClassChange('academicYear', e.target.value)}
-                      className={styles.input}
-                    >
-                      {academicYears.map(year => (
-                        <option key={year} value={year}>{year}</option>
-                      ))}
-                    </select>
-                  </div>
+            ),
+          },
+          {
+            id: 'classes',
+            label: 'Add New Class',
+            content: (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="m-0 text-lg font-bold text-text">Add New Class</h3>
+                  <p className="m-0 mt-1 text-sm text-text-muted">
+                    Create a new class to manage students and assignments for environmental education.
+                  </p>
                 </div>
 
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>Grade *</label>
-                    <select
-                      value={newClass.grade}
-                      onChange={(e) => handleClassChange('grade', e.target.value)}
-                      className={`${styles.input} ${errors.grade ? styles.errorInput : ''}`}
-                    >
-                      <option value="">Select Grade</option>
-                      {[6, 7, 8, 9, 10, 11, 12].map(grade => (
-                        <option key={grade} value={grade}>Grade {grade}</option>
-                      ))}
-                    </select>
-                    {errors.grade && <span className={styles.errorText}>{errors.grade}</span>}
-                  </div>
-                  
-                  <div className={styles.formGroup}>
-                    <label className={styles.label}>Section *</label>
-                    <input
-                      type="text"
-                      value={newClass.section}
-                      onChange={(e) => handleClassChange('section', e.target.value)}
-                      className={`${styles.input} ${errors.section ? styles.errorInput : ''}`}
-                      placeholder="e.g., A, B, C"
-                      maxLength="2"
-                    />
-                    {errors.section && <span className={styles.errorText}>{errors.section}</span>}
-                  </div>
-                </div>
-
-                <div className={styles.formGroup}>
-                  <label className={styles.label}>Maximum Students</label>
-                  <input
-                    type="number"
-                    value={newClass.maxStudents}
-                    onChange={(e) => handleClassChange('maxStudents', parseInt(e.target.value))}
-                    className={`${styles.input} ${errors.maxStudents ? styles.errorInput : ''}`}
-                    min="1"
-                    max="100"
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Input
+                    id="tc-name"
+                    type="text"
+                    label="Class Name"
+                    required
+                    value={newClass.name}
+                    onChange={(e) => handleClassChange('name', e.target.value)}
+                    error={errors.name}
+                    placeholder="e.g., Class 10A, Grade 9 Science"
                   />
-                  {errors.maxStudents && <span className={styles.errorText}>{errors.maxStudents}</span>}
+
+                  <Input
+                    as="select"
+                    id="tc-year"
+                    label="Academic Year"
+                    value={newClass.academicYear}
+                    onChange={(e) => handleClassChange('academicYear', e.target.value)}
+                  >
+                    {academicYears.map((year) => (
+                      <option key={year} value={year}>
+                        {year}
+                      </option>
+                    ))}
+                  </Input>
+
+                  <Input
+                    as="select"
+                    id="tc-grade"
+                    label="Grade"
+                    required
+                    value={newClass.grade}
+                    onChange={(e) => handleClassChange('grade', e.target.value)}
+                    error={errors.grade}
+                  >
+                    <option value="">Select Grade</option>
+                    {[6, 7, 8, 9, 10, 11, 12].map((grade) => (
+                      <option key={grade} value={grade}>
+                        Grade {grade}
+                      </option>
+                    ))}
+                  </Input>
+
+                  <Input
+                    id="tc-section"
+                    type="text"
+                    label="Section"
+                    required
+                    value={newClass.section}
+                    onChange={(e) => handleClassChange('section', e.target.value)}
+                    error={errors.section}
+                    placeholder="e.g., A, B, C"
+                    maxLength={2}
+                  />
                 </div>
 
-                <div className={styles.formActions}>
-                  <button
-                    className={styles.addClassBtn}
-                    onClick={handleAddClass}
-                  >
+                <Input
+                  id="tc-max"
+                  type="number"
+                  label="Maximum Students"
+                  inputMode="numeric"
+                  value={newClass.maxStudents}
+                  onChange={(e) => handleClassChange('maxStudents', parseInt(e.target.value, 10))}
+                  error={errors.maxStudents}
+                  min={1}
+                  max={100}
+                />
+
+                <div className="flex justify-end">
+                  <Button variant="primary" onClick={handleAddClass}>
                     Add Class
-                  </button>
+                  </Button>
                 </div>
               </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+            ),
+          },
+        ]}
+      />
+    </Modal>
   );
 };
 

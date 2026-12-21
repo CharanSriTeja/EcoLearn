@@ -3,26 +3,40 @@ const router = express.Router();
 const auth = require('../middleware/authMiddleware');
 const Teacher = require('../models/Teacher');
 const Class = require('../models/Class');
+const Student = require('../models/Student');
 
 // --- YOUR EXISTING DASHBOARD ROUTE (No changes needed) ---
 router.get('/dashboard', auth, async (req, res) => {
   try {
+    if (!req.user || req.user.role !== 'teacher') {
+      return res.status(403).json({ message: 'Teacher access required.' });
+    }
     const teacher = await Teacher.findById(req.user.id).select('-password');
     if (!teacher) {
       return res.status(404).json({ message: 'Teacher not found.' });
     }
-    // This route uses 'schoolName' which is correct if your Teacher model has that field.
-    // If your Teacher model uses 'school', you should change this line as well.
-    const schoolName = teacher.schoolName || teacher.school; 
-    const classes = await Class.find({ schoolName: schoolName }).populate('students', 'name');
-    
-    res.json({
+    const classes = await Class.find({ teacher: req.user.id }).lean();
+    const classIds = classes.map((c) => c._id);
+    const students = classIds.length
+      ? await Student.find({ classId: { $in: classIds } }).select('_id name classId').lean()
+      : [];
+    const byClass = new Map();
+    for (const s of students) {
+      const cid = String(s.classId);
+      if (!byClass.has(cid)) byClass.set(cid, []);
+      byClass.get(cid).push(s);
+    }
+
+    return res.json({
       teacherData: teacher,
-      classData: classes,
+      classData: classes.map((c) => ({
+        ...c,
+        students: byClass.get(String(c._id)) || [],
+      })),
     });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server Error');
+    return res.status(500).send('Server Error');
   }
 });
 

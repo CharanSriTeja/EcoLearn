@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "innovator",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: Applied Concepts",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "10 easy and medium questions across everyday topics.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      1,
+      2
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": true,
+    "requireMixedTopics": false,
+    "scenarioMode": false
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-innovator-l2-q1",
+      "text": {
+        "en": "Why does high Biochemical Oxygen Demand (BOD) threaten downstream river fish?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Decomposing microbes consume dissolved oxygen rapidly"
+        },
+        {
+          "en": "BOD raises river salinity above seawater"
+        },
+        {
+          "en": "BOD turns sunlight blue"
+        },
+        {
+          "en": "BOD increases dissolved oxygen too high"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Microbial breakdown of organic load depletes dissolved oxygen needed by aquatic fauna."
+      },
+      "topic": "water",
+      "bands": [
+        "innovator"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    }
+  ]
+}

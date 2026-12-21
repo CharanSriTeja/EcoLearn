@@ -1,0 +1,23 @@
+{
+  "gameId": "carbon-xray",
+  "band": "innovator",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Lower-Carbon Redesign",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Audit all 3 products focusing on process & material substitutions.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "productIds": [
+      "cx-cement-bag",
+      "cx-smartphone",
+      "cx-steel-bottle"
+    ]
+  }
+}

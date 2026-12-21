@@ -1,0 +1,22 @@
+{
+  "gameId": "monsoon-aquifer",
+  "band": "innovator",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: 15-Year Climate Shift",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Endure late-stage erratic monsoons and high competing demand over 15 years!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 15,
+    "midGamePredictYear": 7,
+    "monsoonOffset": -0.15,
+    "extraDraw": 3
+  }
+}

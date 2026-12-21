@@ -1,169 +1,212 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, Send, X, Minimize2, Maximize2 } from 'lucide-react'; // 1. Import Maximize2
-import styles from './ChatBot.module.css';
-import axios from 'axios';
-import ReactMarkdown from 'react-markdown'; // <-- 1. Import ReactMarkdown
-import remarkGfm from 'remark-gfm'; // <-- 2. Import remarkGfm
-const FloatingChatbot = () => {
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  ChevronUp,
+  Leaf,
+  Maximize2,
+  MessageCircle,
+  Minimize2,
+  RotateCcw,
+  X,
+} from 'lucide-react';
+import { ChatPanel } from './ChatPanel.jsx';
+import {
+  createConversation,
+  fetchConversationMessages,
+  fetchConversations,
+} from './chatApi.js';
+
+const ChatBot = () => {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      text: "Hello! I'm EcoGuide, your sustainable living assistant. How can I help you today?",
-      sender: 'bot'
-    }
-  ]);
-  const [inputMessage, setInputMessage] = useState('');
+  const [conversationId, setConversationId] = useState(null);
+  const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const chatEndRef = useRef(null);
+  const [isLoadingHistory, setIsLoadingHistory] = useState(false);
+  const [historyError, setHistoryError] = useState('');
+  const hasHydratedRef = useRef(false);
+
+  const hydrateLatestConversation = useCallback(async () => {
+    setIsLoadingHistory(true);
+    setHistoryError('');
+    try {
+      const list = await fetchConversations();
+      if (list.length > 0) {
+        const latestId = list[0].id;
+        setConversationId(latestId);
+        const data = await fetchConversationMessages(latestId);
+        setMessages(data.messages);
+      } else {
+        setConversationId(null);
+        setMessages([]);
+      }
+      hasHydratedRef.current = true;
+    } catch (err) {
+      setHistoryError(
+        err?.response?.data?.error || err?.message || 'Could not load recent chat history.'
+      );
+    } finally {
+      setIsLoadingHistory(false);
+    }
+  }, []);
 
   useEffect(() => {
-    if (isOpen && !isMinimized) {
-      chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [messages, isOpen, isMinimized]);
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
 
-  // web-garage-frontend/src/components/ChatBot/ChatBot.jsx
+  const handleToggleOpen = () => {
+    setIsOpen((prev) => {
+      const next = !prev;
+      if (next && !hasHydratedRef.current) {
+        hydrateLatestConversation();
+      }
+      return next;
+    });
+    setIsMinimized(false);
+  };
 
-// ... (keep the rest of your component the same)
+  const handleEnsureConversation = async () => {
+    if (conversationId) return conversationId;
+    const created = await createConversation();
+    setConversationId(created.id);
+    hasHydratedRef.current = true;
+    return created.id;
+  };
 
-  const sendMessage = async () => {
-    if (!inputMessage.trim() || isLoading) return;
-    
-    const userMessage = { id: Date.now(), text: inputMessage.trim(), sender: 'user' };
-    setMessages(prev => [...prev, userMessage]);
-    const currentInput = inputMessage.trim(); // Store the message before clearing the input
-    setInputMessage('');
-    setIsLoading(true);
-
+  const handleResetChat = async () => {
+    if (isLoading || isLoadingHistory) return;
+    setHistoryError('');
     try {
-      // Get the JWT from local storage for authorization
-      const token = localStorage.getItem('token');
-
-      // Make a POST request to YOUR backend endpoint
-      const response = await axios.post(
-        `${import.meta.env.VITE_API_BASE_URL}/chat`,
-        { message: currentInput }, // Send the user's message in the request body
-        {
-          headers: {
-            'x-auth-token': token // Pass the token in the headers
-          }
-        }
+      const created = await createConversation();
+      setConversationId(created.id);
+      setMessages([]);
+      hasHydratedRef.current = true;
+    } catch (err) {
+      setHistoryError(
+        err?.response?.data?.error || err?.message || 'Could not start a new chat.'
       );
-
-      // Create a bot message with the reply from the Gemini API
-      const botMessage = { id: Date.now() + 1, text: response.data.reply, sender: 'bot' };
-      setMessages(prev => [...prev, botMessage]);
-
-    } catch (error) {
-      console.error('Error sending message:', error);
-      const errorMessage = { id: Date.now() + 1, text: "Sorry, I'm having a little trouble connecting right now. Please try again later.", sender: 'bot' };
-      setMessages(prev => [...prev, errorMessage]);
-    } finally {
-      setIsLoading(false);
     }
   };
 
-// ... (keep the rest of your component the same)
-
-
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      sendMessage();
-    }
+  const handleEnlarge = () => {
+    setIsOpen(false);
+    navigate('/chat', {
+      state: conversationId ? { conversationId } : undefined,
+    });
   };
 
-  const handleToggleChat = () => {
-    // If opening for the first time or from a closed state, ensure it's not minimized.
-    if (!isOpen) {
-      setIsOpen(true);
-      setIsMinimized(false);
-    } else {
-      // If already open, just close it.
-      setIsOpen(false);
-    }
-  };
-
-  const handleMinimizeToggle = () => {
-    setIsMinimized(!isMinimized);
-  };
+  if (!isOpen) {
+    return (
+      <div className="fixed bottom-4 right-4 z-modal sm:bottom-6 sm:right-6">
+        <button
+          type="button"
+          onClick={handleToggleOpen}
+          aria-label="Open EcoGuide AI assistant"
+          className="group inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-surface bg-primary text-on-primary shadow-eco-lg transition-transform duration-150 hover:scale-105 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:scale-100"
+        >
+          <MessageCircle className="h-6 w-6" aria-hidden="true" />
+        </button>
+      </div>
+    );
+  }
 
   return (
-    <div className={styles.floatingContainer}>
-      {isOpen && (
-        <div className={`${styles.chatContainer} ${isMinimized ? styles.minimized : ''}`}>
-          <div className={styles.chatHeader}>
-            <div className={styles.headerInfo}>
-              <div className={styles.botIcon}>🌱</div>
-              <div className={styles.headerText}>
-                <h3>EcoGuide</h3>
-                <p>{isLoading ? 'Typing...' : 'Online'}</p>
-              </div>
-            </div>
-            <div className={styles.headerActions}>
-              {/* --- 2. THIS IS THE FIX for the icon --- */}
-              <button className={styles.headerBtn} onClick={handleMinimizeToggle}>
-                {isMinimized ? <Maximize2 size={14} /> : <Minimize2 size={14} />}
-              </button>
-              <button className={styles.headerBtn} onClick={handleToggleChat}>
-                <X size={14} />
-              </button>
-            </div>
-          </div>
-          
-          <div className={styles.messagesContainer}>
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`${styles.message} ${msg.sender === 'user' ? styles.messageUser : styles.messageBot}`}
-              >
-                <div
-                  className={`${styles.messageBubble} ${msg.sender === 'user' ? styles.messageBubbleUser : styles.messageBubbleBot}`}
-                >
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                    {msg.text}
-                  </ReactMarkdown>
-                </div>
-              </div>
-            ))}
-            {isLoading && (
-              <div className={`${styles.message} ${styles.messageBot}`}>
-                <div className={`${styles.messageBubble} ${styles.messageBubbleBot}`}>
-                  <div className={styles.loadingMessage}>
-                    <div className={styles.loadingDot}></div>
-                    <div className={styles.loadingDot}></div>
-                    <div className={styles.loadingDot}></div>
-                  </div>
-                </div>
-              </div>
-            )}
-            <div ref={chatEndRef} />
-          </div>
-
-          <div className={styles.inputContainer}>
-            <textarea
-              className={styles.chatInput}
-              value={inputMessage}
-              onChange={(e) => setInputMessage(e.target.value)}
-              onKeyPress={handleKeyPress}
-              placeholder="Ask EcoGuide anything..."
-              disabled={isLoading}
-              rows={1}
-            />
-            <button className={styles.sendBtn} onClick={sendMessage} disabled={isLoading || !inputMessage.trim()}>
-              <Send size={16} />
-            </button>
+    <aside
+      aria-label="EcoGuide AI Assistant"
+      className={
+        isMinimized
+          ? 'fixed bottom-4 right-4 z-modal flex w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-eco-lg sm:bottom-6 sm:right-6'
+          : 'fixed bottom-3 right-3 z-modal flex h-[min(36rem,calc(100dvh-1.5rem))] w-[calc(100vw-1.5rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-eco-lg sm:bottom-6 sm:right-6 sm:w-[24rem]'
+      }
+    >
+      <header className="flex shrink-0 items-center justify-between gap-2 bg-primary px-3 py-2 text-on-primary">
+        <div className="flex min-w-0 items-center gap-2.5 pl-1">
+          <span
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface/20 text-on-primary"
+            aria-hidden="true"
+          >
+            <Leaf className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="truncate font-display text-sm font-bold leading-tight text-on-primary">
+              EcoGuide
+            </h2>
+            <p className="truncate text-xs text-on-primary/85">
+              Environmental Tutor
+            </p>
           </div>
         </div>
+
+        <div className="flex shrink-0 items-center">
+          <button
+            type="button"
+            onClick={handleResetChat}
+            title="Start a new chat"
+            aria-label="Start a new chat"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-on-primary/90 transition-colors hover:bg-surface/15 hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary motion-reduce:transition-none"
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={handleEnlarge}
+            title="Open full-page chat"
+            aria-label="Open full-page chat"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-on-primary/90 transition-colors hover:bg-surface/15 hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary motion-reduce:transition-none"
+          >
+            <Maximize2 className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsMinimized((prev) => !prev)}
+            title={isMinimized ? 'Expand chat panel' : 'Minimize chat panel'}
+            aria-label={isMinimized ? 'Expand chat panel' : 'Minimize chat panel'}
+            aria-expanded={!isMinimized}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-on-primary/90 transition-colors hover:bg-surface/15 hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary motion-reduce:transition-none"
+          >
+            {isMinimized ? (
+              <ChevronUp className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Minimize2 className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            title="Close chat"
+            aria-label="Close chat"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-on-primary/90 transition-colors hover:bg-surface/15 hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary motion-reduce:transition-none"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+
+      {!isMinimized && (
+        <ChatPanel
+          conversationId={conversationId}
+          onEnsureConversation={handleEnsureConversation}
+          messages={messages}
+          setMessages={setMessages}
+          isLoading={isLoading}
+          setIsLoading={setIsLoading}
+          isLoadingHistory={isLoadingHistory}
+          historyError={historyError}
+          onRetryHistory={hydrateLatestConversation}
+          variant="widget"
+          autoFocusInput
+        />
       )}
-      <button className={styles.floatingButton} onClick={handleToggleChat}>
-        {!isOpen && <div className={styles.pulse}></div>}
-        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
-      </button>
-    </div>
+    </aside>
   );
 };
 
-export default FloatingChatbot;
+export default ChatBot;

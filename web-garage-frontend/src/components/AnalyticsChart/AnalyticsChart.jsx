@@ -1,49 +1,60 @@
 import React from 'react';
-import styles from './AnalyticsChart.module.css';
+import { Badge, Card, Meter } from '../ui';
+
+const BAR_TONE_CLASSES = {
+  Pending: 'bg-warning',
+  Reviewed: 'bg-success',
+  'Not Submitted': 'bg-border',
+};
 
 const AnalyticsChart = ({ submissions, students, tasks }) => {
-  // Calculate statistics
+  const isSubmitted = (s) => s.status === 'submitted' || s.status === 'pending';
+  const isApproved = (s) => s.status === 'approved' || s.status === 'reviewed';
   const totalStudents = students.length;
   const totalSubmissions = submissions.length;
-  const pendingSubmissions = submissions.filter(s => s.status === 'pending').length;
-  const reviewedSubmissions = submissions.filter(s => s.status === 'reviewed').length;
-  const averageScore = reviewedSubmissions.length > 0 
-    ? Math.round(submissions
-        .filter(s => s.status === 'reviewed' && s.score)
-        .reduce((sum, s) => sum + s.score, 0) / reviewedSubmissions.length)
-    : 0;
-  
-  const submissionRate = totalStudents > 0 ? Math.round((totalSubmissions / totalStudents) * 100) : 0;
+  const pendingSubmissions = submissions.filter(isSubmitted).length;
+  const reviewedSubmissions = submissions.filter(isApproved).length;
+  const averageScore =
+    reviewedSubmissions > 0
+      ? Math.round(
+          submissions
+            .filter((s) => isApproved(s) && (s.pointsAwarded ?? s.score))
+            .reduce((sum, s) => sum + (s.pointsAwarded ?? s.score ?? 0), 0) / reviewedSubmissions
+        )
+      : 0;
 
-  // Data for simple bar chart
+  const submissionRate =
+    totalStudents > 0 ? Math.round((totalSubmissions / totalStudents) * 100) : 0;
+
   const chartData = [
-    { label: 'Pending', value: pendingSubmissions, color: '#fbbf24' },
-    { label: 'Reviewed', value: reviewedSubmissions, color: '#10b981' },
-    { label: 'Not Submitted', value: totalStudents - totalSubmissions, color: '#6b7280' }
+    { label: 'Pending', value: pendingSubmissions },
+    { label: 'Reviewed', value: reviewedSubmissions },
+    { label: 'Not Submitted', value: Math.max(0, totalStudents - totalSubmissions) },
   ];
 
-  const maxValue = Math.max(...chartData.map(d => d.value), 1);
+  const maxValue = Math.max(...chartData.map((d) => d.value), 1);
 
-  // Task completion data
-  const taskStats = tasks.map(task => {
-    const taskSubmissions = submissions.filter(s => s.taskId === task.id);
-    const taskReviewed = taskSubmissions.filter(s => s.status === 'reviewed');
+  const taskStats = tasks.map((task) => {
+    const tid = String(task._id || task.id || '');
+    const taskSubmissions = submissions.filter(
+      (s) => String(s.task?._id || s.task || s.taskId || '') === tid
+    );
+    const taskReviewed = taskSubmissions.filter(isApproved);
     return {
       taskTitle: task.title,
       submitted: taskSubmissions.length,
       reviewed: taskReviewed.length,
-      pending: taskSubmissions.filter(s => s.status === 'pending').length,
-      notSubmitted: totalStudents - taskSubmissions.length
+      pending: taskSubmissions.filter(isSubmitted).length,
+      notSubmitted: Math.max(0, totalStudents - taskSubmissions.length),
     };
   });
 
-  // Recent activity (last 7 days)
   const getRecentActivity = () => {
     const lastWeek = new Date();
     lastWeek.setDate(lastWeek.getDate() - 7);
-    
+
     return submissions
-      .filter(s => new Date(s.submittedDate) >= lastWeek)
+      .filter((s) => new Date(s.submittedDate) >= lastWeek)
       .sort((a, b) => new Date(b.submittedDate) - new Date(a.submittedDate))
       .slice(0, 5);
   };
@@ -51,169 +62,177 @@ const AnalyticsChart = ({ submissions, students, tasks }) => {
   const recentActivity = getRecentActivity();
 
   return (
-    <div className={styles.analyticsContainer}>
+    <div className="space-y-6">
       {/* Summary Stats */}
-      <div className={styles.statsGrid}>
-        <div className={styles.statCard}>
-          <div className={styles.statValue}>{totalStudents}</div>
-          <div className={styles.statLabel}>Total Students</div>
-        </div>
-        <div className={styles.statCard}>
-          <div className={styles.statValue}>{totalSubmissions}</div>
-          <div className={styles.statLabel}>Total Submissions</div>
-        </div>
-        <div className={styles.statCard}>
-          <div className={styles.statValue}>{submissionRate}%</div>
-          <div className={styles.statLabel}>Submission Rate</div>
-        </div>
-        <div className={styles.statCard}>
-          <div className={styles.statValue}>{averageScore}</div>
-          <div className={styles.statLabel}>Average Score</div>
-        </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card padding="sm" className="text-center">
+          <div className="text-2xl font-extrabold text-primary">{totalStudents}</div>
+          <div className="text-sm font-medium text-text-muted">Total Students</div>
+        </Card>
+        <Card padding="sm" className="text-center">
+          <div className="text-2xl font-extrabold text-text">{totalSubmissions}</div>
+          <div className="text-sm font-medium text-text-muted">Total Submissions</div>
+        </Card>
+        <Card padding="sm" className="text-center">
+          <div className="text-2xl font-extrabold text-accent">{submissionRate}%</div>
+          <div className="text-sm font-medium text-text-muted">Submission Rate</div>
+        </Card>
+        <Card padding="sm" className="text-center">
+          <div className="text-2xl font-extrabold text-text">{averageScore}</div>
+          <div className="text-sm font-medium text-text-muted">Average Score</div>
+        </Card>
       </div>
 
-      <div className={styles.chartsGrid}>
+      <div className="grid gap-6 lg:grid-cols-2">
         {/* Submission Status Chart */}
-        <div className={styles.chartCard}>
-          <h3>Submission Status Overview</h3>
-          <div className={styles.barChart}>
-            {chartData.map((item, index) => (
-              <div key={index} className={styles.barGroup}>
-                <div className={styles.barLabel}>{item.label}</div>
-                <div className={styles.barContainer}>
-                  <div
-                    className={styles.bar}
-                    style={{
-                      height: `${(item.value / maxValue) * 100}%`,
-                      backgroundColor: item.color
-                    }}
-                  ></div>
+        <Card className="space-y-4">
+          <h3 className="m-0 text-lg font-bold text-text">Submission Status Overview</h3>
+          <div
+            className="grid h-44 grid-cols-3 items-end gap-4 rounded-control border border-border-subtle bg-surface-muted p-4"
+            role="img"
+            aria-label={`Submission status overview: Pending ${pendingSubmissions}, Reviewed ${reviewedSubmissions}, Not Submitted ${Math.max(0, totalStudents - totalSubmissions)}`}
+          >
+            {chartData.map((item) => {
+              const pct = Math.round((item.value / maxValue) * 100);
+              const barClass = BAR_TONE_CLASSES[item.label] || 'bg-primary';
+              return (
+                <div key={item.label} className="flex h-full flex-col items-center justify-end gap-1.5">
+                  <span className="text-xs font-bold text-text">{item.value}</span>
+                  <div className="flex w-full flex-1 items-end justify-center">
+                    <div
+                      style={{ '--bar-h': `${pct}%` }}
+                      className={`w-10 max-w-full h-[var(--bar-h)] rounded-t-control transition-[height] duration-200 motion-reduce:transition-none forced-colors:bg-Highlight ${barClass}`}
+                    />
+                  </div>
+                  <span className="text-center text-xs font-semibold text-text-muted">
+                    {item.label}
+                  </span>
                 </div>
-                <div className={styles.barValue}>{item.value}</div>
-              </div>
-            ))}
+              );
+            })}
           </div>
-          
-          {/* Legend */}
-          <div className={styles.legend}>
-            {chartData.map((item, index) => (
-              <div key={index} className={styles.legendItem}>
-                <div 
-                  className={styles.legendColor} 
-                  style={{ backgroundColor: item.color }}
-                ></div>
-                <span>{item.label}: {item.value} students ({totalStudents > 0 ? Math.round((item.value / totalStudents) * 100) : 0}%)</span>
-              </div>
-            ))}
-          </div>
-        </div>
+
+          <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
+            {chartData.map((item) => {
+              const dotClass = BAR_TONE_CLASSES[item.label] || 'bg-primary';
+              const share = totalStudents > 0 ? Math.round((item.value / totalStudents) * 100) : 0;
+              return (
+                <li key={item.label} className="flex items-center gap-2 text-text">
+                  <span aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-sm ${dotClass}`} />
+                  <span>
+                    <strong>{item.label}:</strong> {item.value} students ({share}%)
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
 
         {/* Task Performance */}
-        <div className={styles.chartCard}>
-          <h3>Task Performance</h3>
+        <Card className="space-y-4">
+          <h3 className="m-0 text-lg font-bold text-text">Task Performance</h3>
           {taskStats.length === 0 ? (
-            <p className={styles.noData}>No tasks assigned yet.</p>
+            <p className="m-0 text-sm text-text-muted">No tasks assigned yet.</p>
           ) : (
-            <div className={styles.taskPerformance}>
+            <div className="space-y-4">
               {taskStats.map((task, index) => (
-                <div key={index} className={styles.taskRow}>
-                  <div className={styles.taskTitle}>{task.taskTitle}</div>
-                  <div className={styles.taskStats}>
-                    <div className={styles.taskStat}>
-                      <span className={styles.taskStatValue}>{task.reviewed}</span>
-                      <span className={styles.taskStatLabel}>Reviewed</span>
-                    </div>
-                    <div className={styles.taskStat}>
-                      <span className={styles.taskStatValue}>{task.pending}</span>
-                      <span className={styles.taskStatLabel}>Pending</span>
-                    </div>
-                    <div className={styles.taskStat}>
-                      <span className={styles.taskStatValue}>{task.notSubmitted}</span>
-                      <span className={styles.taskStatLabel}>Not Submitted</span>
-                    </div>
+                <div
+                  key={index}
+                  className="space-y-2 rounded-control border border-border-subtle bg-surface-muted p-3.5"
+                >
+                  <div className="font-semibold text-text">{task.taskTitle}</div>
+                  <div className="flex flex-wrap gap-3 text-xs font-medium text-text-muted">
+                    <span>Reviewed: {task.reviewed}</span>
+                    <span>Pending: {task.pending}</span>
+                    <span>Not Submitted: {task.notSubmitted}</span>
                   </div>
-                  <div className={styles.progressBar}>
-                    <div 
-                      className={styles.progressFill}
-                      style={{ 
-                        width: `${totalStudents > 0 ? (task.submitted / totalStudents) * 100 : 0}%` 
-                      }}
-                    ></div>
-                  </div>
+                  <Meter
+                    label="Submitted"
+                    value={task.submitted}
+                    max={Math.max(1, totalStudents)}
+                    valueText={`${task.submitted} / ${totalStudents}`}
+                  />
                 </div>
               ))}
             </div>
           )}
-        </div>
+        </Card>
       </div>
 
       {/* Recent Activity */}
-      <div className={styles.chartCard}>
-        <h3>Recent Activity (Last 7 Days)</h3>
+      <Card className="space-y-4">
+        <h3 className="m-0 text-lg font-bold text-text">Recent Activity (Last 7 Days)</h3>
         {recentActivity.length === 0 ? (
-          <p className={styles.noData}>No recent submissions.</p>
+          <p className="m-0 text-sm text-text-muted">No recent submissions.</p>
         ) : (
-          <div className={styles.activityList}>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {recentActivity.map((activity, index) => (
-              <div key={index} className={styles.activityItem}>
-                <div className={styles.activityInfo}>
-                  <strong>{activity.studentName}</strong>
-                  <span className={styles.activityAction}>submitted a task</span>
-                  <span className={styles.activityDate}>
+              <li
+                key={index}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-border-subtle bg-surface-muted px-4 py-3"
+              >
+                <div className="text-sm text-text">
+                  <strong>{activity.studentName}</strong>{' '}
+                  <span className="text-text-muted">submitted a task · </span>
+                  <span className="text-text-muted">
                     {new Date(activity.submittedDate).toLocaleDateString()}
                   </span>
                 </div>
-                <div className={`${styles.activityStatus} ${styles[activity.status]}`}>
+                <Badge tone={activity.status === 'pending' ? 'warning' : 'success'}>
                   {activity.status === 'pending' ? 'Needs Review' : 'Reviewed'}
-                </div>
-              </div>
+                </Badge>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
-      </div>
+      </Card>
 
       {/* Performance Insights */}
-      <div className={styles.chartCard}>
-        <h3>Performance Insights</h3>
-        <div className={styles.insights}>
-          <div className={styles.insight}>
-            <div className={styles.insightIcon}>📊</div>
-            <div className={styles.insightContent}>
-              <div className={styles.insightTitle}>Class Participation</div>
-              <div className={styles.insightDescription}>
-                {submissionRate >= 80 ? 'Excellent participation rate!' : 
-                 submissionRate >= 60 ? 'Good participation, room for improvement' :
-                 'Low participation - consider sending reminders'}
-              </div>
+      <Card className="space-y-4">
+        <h3 className="m-0 text-lg font-bold text-text">Performance Insights</h3>
+        <div className="grid gap-4 md:grid-cols-3">
+          <div className="rounded-control border border-border-subtle bg-surface-muted p-4 space-y-1">
+            <div className="text-sm font-bold text-text">
+              <span aria-hidden="true">📊 </span>Class Participation
             </div>
-          </div>
-          
-          <div className={styles.insight}>
-            <div className={styles.insightIcon}>🎯</div>
-            <div className={styles.insightContent}>
-              <div className={styles.insightTitle}>Average Performance</div>
-              <div className={styles.insightDescription}>
-                {averageScore >= 90 ? 'Outstanding work quality!' :
-                 averageScore >= 75 ? 'Good quality submissions' :
-                 averageScore >= 60 ? 'Average work, provide more guidance' :
-                 'Consider providing additional resources'}
-              </div>
-            </div>
+            <p className="m-0 text-sm text-text-muted">
+              {submissionRate >= 80
+                ? 'Excellent participation rate!'
+                : submissionRate >= 60
+                  ? 'Good participation, room for improvement'
+                  : 'Low participation - consider sending reminders'}
+            </p>
           </div>
 
-          <div className={styles.insight}>
-            <div className={styles.insightIcon}>⚡</div>
-            <div className={styles.insightContent}>
-              <div className={styles.insightTitle}>Review Status</div>
-              <div className={styles.insightDescription}>
-                {pendingSubmissions === 0 ? 'All submissions reviewed!' :
-                 pendingSubmissions <= 3 ? 'Only a few submissions pending review' :
-                 'Multiple submissions need attention'}
-              </div>
+          <div className="rounded-control border border-border-subtle bg-surface-muted p-4 space-y-1">
+            <div className="text-sm font-bold text-text">
+              <span aria-hidden="true">🎯 </span>Average Performance
             </div>
+            <p className="m-0 text-sm text-text-muted">
+              {averageScore >= 90
+                ? 'Outstanding work quality!'
+                : averageScore >= 75
+                  ? 'Good quality submissions'
+                  : averageScore >= 60
+                    ? 'Average work, provide more guidance'
+                    : 'Consider providing additional resources'}
+            </p>
+          </div>
+
+          <div className="rounded-control border border-border-subtle bg-surface-muted p-4 space-y-1">
+            <div className="text-sm font-bold text-text">
+              <span aria-hidden="true">⚡ </span>Review Status
+            </div>
+            <p className="m-0 text-sm text-text-muted">
+              {pendingSubmissions === 0
+                ? 'All submissions reviewed!'
+                : pendingSubmissions <= 3
+                  ? 'Only a few submissions pending review'
+                  : 'Multiple submissions need attention'}
+            </p>
           </div>
         </div>
-      </div>
+      </Card>
     </div>
   );
 };

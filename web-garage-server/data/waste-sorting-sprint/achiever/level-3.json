@@ -1,0 +1,34 @@
+{
+  "gameId": "waste-sorting-sprint",
+  "band": "achiever",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Tricky Items",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Watch out for tetra packs, batteries, CFLs, multi-layer sachets, and small e-waste.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "binMode": "expanded",
+    "checkCondition": false,
+    "roundSize": 10,
+    "localRules": false
+  },
+  "itemIds": [
+    "tetra-pak-rinsed",
+    "used-aa-battery",
+    "cfl-bulb",
+    "old-phone-charger",
+    "broken-smartphone",
+    "broken-earphones",
+    "shampoo-sachet",
+    "medicine-blister-strip",
+    "chips-biscuit-wrapper",
+    "coconut-shell"
+  ]
+}

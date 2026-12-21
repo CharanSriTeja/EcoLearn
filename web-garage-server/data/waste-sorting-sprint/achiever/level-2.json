@@ -1,0 +1,34 @@
+{
+  "gameId": "waste-sorting-sprint",
+  "band": "achiever",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: Expanded Streams",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Sort across dedicated paper, plastic, glass, metal, compost, e-waste, hazardous, and trash bins.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "binMode": "expanded",
+    "checkCondition": false,
+    "roundSize": 10,
+    "localRules": false
+  },
+  "itemIds": [
+    "plastic-bottle-clean",
+    "banana-peel",
+    "glass-jar-clean",
+    "aluminum-can",
+    "styrofoam-cup",
+    "cardboard-box-clean",
+    "newspaper",
+    "glass-sauce-bottle",
+    "tin-food-can",
+    "paper-grocery-bag"
+  ]
+}

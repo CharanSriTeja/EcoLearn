@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
-import styles from './StudentSignUp.module.css';
+import { useTranslation } from 'react-i18next';
+import api from '../../utils/api';
+import { AppShell } from '../layout/AppShell';
+import { Alert, Button, Card, Input } from '../ui';
 
 const StudentSignUp = () => {
+  const { t } = useTranslation('auth');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -13,7 +16,7 @@ const StudentSignUp = () => {
     educationType: 'school',
     school: '',
     mentor: '',
-    classId: '', 
+    classId: '',
   });
 
   // State for each dropdown's options
@@ -24,211 +27,310 @@ const StudentSignUp = () => {
   // Separate loading states for clarity
   const [mentorLoading, setMentorLoading] = useState(false);
   const [classLoading, setClassLoading] = useState(false);
-  
+
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
   const handleSchoolChange = (e) => {
     const schoolName = e.target.value;
     // Update the form data and CLEAR the dependent fields
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       school: schoolName,
       mentor: '',
-      classId: ''
-    });
+      classId: '',
+    }));
     setAvailableMentors([]);
     setAvailableClasses([]);
-
-    // Now, fetch the mentors for the new school
-    if (schoolName) {
-      setMentorLoading(true);
-      axios.get(`${import.meta.env.VITE_API_BASE_URL}/teacher?schoolName=${encodeURIComponent(schoolName)}`)
-        .then(res => setAvailableMentors(res.data))
-        .catch(() => setError('Could not load teachers.'))
-        .finally(() => setMentorLoading(false));
-    }
   };
 
   const handleMentorChange = (e) => {
     const mentorId = e.target.value;
     // Update the form data and CLEAR the class field
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       mentor: mentorId,
-      classId: ''
-    });
+      classId: '',
+    }));
     setAvailableClasses([]);
-
-    // Now, fetch the classes for the new mentor
-    if (mentorId) {
-      setClassLoading(true);
-      axios.get(`${import.meta.env.VITE_API_BASE_URL}/classes/teacher/${mentorId}`)
-        .then(res => setAvailableClasses(res.data))
-        .catch(() => setError('Could not load classes.'))
-        .finally(() => setClassLoading(false));
-    }
   };
-  
 
   // 1. Fetch schools on initial component load
   useEffect(() => {
-    axios.get(`${import.meta.env.VITE_API_BASE_URL}/schools`)
-      .then(response => {
-        setAvailableSchools(response.data);
+    api
+      .get('/schools')
+      .then((response) => {
+        if (Array.isArray(response.data)) {
+          setAvailableSchools(response.data);
+          setError('');
+        } else {
+          console.error('Unexpected schools response:', response.data);
+          setAvailableSchools([]);
+          setError(t('signup.student.errors.loadSchools'));
+        }
       })
-      .catch(error => {
+      .catch((error) => {
         console.error('Failed to fetch schools:', error);
-        setError('Could not load institution list.');
+        setAvailableSchools([]);
+        setError(t('signup.student.errors.loadSchools'));
       });
-  }, []);
+  }, [t]);
 
   // 2. Fetch teachers when a school is selected
   useEffect(() => {
     if (!formData.school) {
       setAvailableMentors([]);
       setAvailableClasses([]);
-      setFormData(prev => ({ ...prev, mentor: '', classId: '' }));
+      setFormData((prev) => ({ ...prev, mentor: '', classId: '' }));
       return;
     }
-    
+
     setMentorLoading(true);
-    axios.get(`${import.meta.env.VITE_API_BASE_URL}/teacher?schoolName=${encodeURIComponent(formData.school)}`)
-      .then(response => {
-        setAvailableMentors(response.data);
+    api
+      .get(`/teacher?schoolName=${encodeURIComponent(formData.school)}`)
+      .then((response) => {
+        if (Array.isArray(response.data)) {
+          setAvailableMentors(response.data);
+        } else {
+          console.error('Unexpected mentors response:', response.data);
+          setAvailableMentors([]);
+          setError(t('signup.student.errors.loadMentors'));
+        }
       })
-      .catch(error => {
+      .catch((error) => {
         console.error('Failed to fetch mentors:', error);
-        setError('Could not load teachers for this institution.');
+        setError(t('signup.student.errors.loadMentors'));
         setAvailableMentors([]);
       })
       .finally(() => {
         setMentorLoading(false);
       });
-  }, [formData.school]);
+  }, [formData.school, t]);
 
   // 3. Fetch classes when a teacher is selected
   useEffect(() => {
     if (!formData.mentor) {
       setAvailableClasses([]);
-      setFormData(prev => ({ ...prev, classId: '' }));
+      setFormData((prev) => ({ ...prev, classId: '' }));
       return;
     }
-    
+
     setClassLoading(true);
-    axios.get(`${import.meta.env.VITE_API_BASE_URL}/classes/teacher/${formData.mentor}`)
-      .then(response => {
-        setAvailableClasses(response.data);
+    api
+      .get(`/classes/teacher/${formData.mentor}`)
+      .then((response) => {
+        if (Array.isArray(response.data)) {
+          setAvailableClasses(response.data);
+        } else {
+          console.error('Unexpected classes response:', response.data);
+          setAvailableClasses([]);
+          setError(t('signup.student.errors.loadClasses'));
+        }
       })
-      .catch(error => {
+      .catch((error) => {
         console.error('Failed to fetch classes:', error);
-        setError('Could not load classes for this teacher.');
+        setError(t('signup.student.errors.loadClasses'));
         setAvailableClasses([]);
       })
       .finally(() => {
         setClassLoading(false);
       });
-  }, [formData.mentor]);
+  }, [formData.mentor, t]);
 
   const handleInputChange = (e) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setError('');
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  
-  // --- THIS IS THE FIX ---
-  // Add '!formData.classId' to the validation check.
-  if (!formData.school || !formData.mentor || !formData.classId) {
-    alert('Please select your institution, mentor, and class before creating an account.');
-    return;
-  }
-  console.log('Submitting form with this data:', formData);
-  try {
-    // The formData now correctly includes school, mentor, and classId
-    await axios.post(`${import.meta.env.VITE_API_BASE_URL}/auth/register/student`, formData);
-    alert('Student account created successfully!');
-    navigate('/login?role=student');
-  } catch (error) {
-    const errorMessage = error.response?.data?.message || 'Registration failed. Please try again.';
-    alert('Registration failed: ' + errorMessage);
-  }
-};
+    e.preventDefault();
+    setError('');
 
+    if (!formData.school || !formData.mentor || !formData.classId) {
+      setError(t('signup.student.errors.missingSelections'));
+      return;
+    }
+    setSubmitting(true);
+    try {
+      await api.post('/auth/register/student', formData);
+      navigate('/login?role=student');
+    } catch (err) {
+      const errorMessage = err.response?.data?.message || t('signup.registrationFailed');
+      setError(errorMessage);
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
-    <div className={styles.pageContainer}>
-      <div className={styles.formContainer}>
-        <h2 className={styles.title}>Student Sign Up</h2>
-        <p className={styles.subtitle}>Create your EcoQuest Student Account</p>
-        <form onSubmit={handleSubmit} className={styles.form}>
-          {/* All input fields */}
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="name">Full Name</label>
-            <input type="text" id="name" name="name" className={styles.formInput} value={formData.name} onChange={handleInputChange} required />
-          </div>
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="email">Email Address</label>
-            <input type="email" id="email" name="email" className={styles.formInput} value={formData.email} onChange={handleInputChange} required />
-          </div>
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="password">Password</label>
-            <input type="password" id="password" name="password" className={styles.formInput} value={formData.password} onChange={handleInputChange} required />
-          </div>
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="age">Age</label>
-            <input type="number" id="age" name="age" className={styles.formInput} value={formData.age} onChange={handleInputChange} required />
-          </div>
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="address">Address</label>
-            <input type="text" id="address" name="address" className={styles.formInput} value={formData.address} onChange={handleInputChange} required />
-          </div>
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="educationType">Education Level</label>
-            <select id="educationType" name="educationType" className={styles.formSelect} value={formData.educationType} onChange={handleInputChange}>
-              <option value="school">School (K-12)</option>
-              <option value="college">College</option>
-              <option value="ug">Undergraduate (UG)</option>
-              <option value="pg">Postgraduate (PG)</option>
-            </select>
-          </div>
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="school">Select Institution</label>
-            <select id="school" name="school" className={styles.formSelect} value={formData.school} onChange={handleSchoolChange} required>
-              <option value="" disabled>-- Select your institution --</option>
-              {availableSchools.map(schoolName => (
-                <option key={schoolName} value={schoolName}>{schoolName}</option>
-              ))}
-            </select>
-          </div>
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="mentor">Teacher / Mentor Name</label>
-            <select id="mentor" name="mentor" className={styles.formSelect} value={formData.mentor} onChange={handleMentorChange} required disabled={!formData.school || mentorLoading}>
-              <option value="">{mentorLoading ? 'Loading teachers...' : 'Select a Teacher / Mentor'}</option>
-              {availableMentors.map(mentor => (
-                <option key={mentor._id} value={mentor._id}>{mentor.name}</option>
-              ))}
-            </select>
-          </div>
-          
-          <div className={styles.formGroup}>
-            <label className={styles.formLabel} htmlFor="classId">Select Class</label>
-            <select id="classId" name="classId" className={styles.formSelect} value={formData.classId} onChange={handleInputChange} required disabled={!formData.mentor || classLoading}>
-                            <option value="">{classLoading ? 'Loading classes...' : 'Select a Class'}</option>
-              {availableClasses.map(c => (
-                <option key={c._id} value={c._id}>{c.name}</option>
-              ))}
-            </select>
+    <AppShell pageTitle={t('signup.student.pageTitle')}>
+      <div className="mx-auto max-w-lg px-4 py-10 sm:px-6 sm:py-12">
+        <Card tone="elevated" className="space-y-6">
+          <div className="space-y-1 text-center">
+            <h1 className="m-0 text-2xl font-bold text-text sm:text-3xl">
+              {t('signup.student.heading')}
+            </h1>
+            <p className="m-0 text-sm sm:text-base text-text-muted">
+              {t('signup.student.subtitle')}
+            </p>
           </div>
 
-          {error && <p className={styles.error}>{error}</p>}
-          <button type="submit" className={styles.submitButton}>Create Account</button>
-        </form>
-        <p className={styles.switchLink}>
-          Already have an account? <Link to="/login?role=student">Log In</Link>
-        </p>
+          {error && <Alert tone="danger">{error}</Alert>}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              type="text"
+              id="name"
+              name="name"
+              label={t('fields.fullName')}
+              autoComplete="name"
+              value={formData.name}
+              onChange={handleInputChange}
+              required
+            />
+
+            <Input
+              type="email"
+              id="email"
+              name="email"
+              label={t('fields.email')}
+              autoComplete="email"
+              inputMode="email"
+              value={formData.email}
+              onChange={handleInputChange}
+              required
+            />
+
+            <Input
+              type="password"
+              id="password"
+              name="password"
+              label={t('fields.password')}
+              autoComplete="new-password"
+              value={formData.password}
+              onChange={handleInputChange}
+              required
+            />
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input
+                type="number"
+                id="age"
+                name="age"
+                label={t('fields.age')}
+                inputMode="numeric"
+                value={formData.age}
+                onChange={handleInputChange}
+                required
+              />
+
+              <Input
+                as="select"
+                id="educationType"
+                name="educationType"
+                label={t('fields.educationLevel')}
+                value={formData.educationType}
+                onChange={handleInputChange}
+              >
+                <option value="school">{t('educationLevels.school')}</option>
+                <option value="intermediate">{t('educationLevels.intermediate')}</option>
+                <option value="ug">{t('educationLevels.ug')}</option>
+                <option value="pg">{t('educationLevels.pg')}</option>
+              </Input>
+            </div>
+
+            <Input
+              type="text"
+              id="address"
+              name="address"
+              label={t('fields.address')}
+              autoComplete="street-address"
+              value={formData.address}
+              onChange={handleInputChange}
+              required
+            />
+
+            <Input
+              as="select"
+              id="school"
+              name="school"
+              label={t('fields.institutionSelect')}
+              value={formData.school}
+              onChange={handleSchoolChange}
+              required
+            >
+              <option value="" disabled>
+                {t('signup.student.selectInstitutionPlaceholder')}
+              </option>
+              {availableSchools.map((schoolName) => (
+                <option key={schoolName} value={schoolName}>
+                  {schoolName}
+                </option>
+              ))}
+            </Input>
+
+            <Input
+              as="select"
+              id="mentor"
+              name="mentor"
+              label={t('fields.mentor')}
+              value={formData.mentor}
+              onChange={handleMentorChange}
+              required
+              disabled={!formData.school || mentorLoading}
+            >
+              <option value="">
+                {mentorLoading
+                  ? t('signup.student.loadingMentors')
+                  : t('signup.student.selectMentorPlaceholder')}
+              </option>
+              {availableMentors.map((mentor) => (
+                <option key={mentor._id} value={mentor._id}>
+                  {mentor.name}
+                </option>
+              ))}
+            </Input>
+
+            <Input
+              as="select"
+              id="classId"
+              name="classId"
+              label={t('fields.classSelect')}
+              value={formData.classId}
+              onChange={handleInputChange}
+              required
+              disabled={!formData.mentor || classLoading}
+            >
+              <option value="">
+                {classLoading
+                  ? t('signup.student.loadingClasses')
+                  : t('signup.student.selectClassPlaceholder')}
+              </option>
+              {availableClasses.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </Input>
+
+            <Button type="submit" variant="primary" size="lg" loading={submitting} className="w-full">
+              {t('signup.createAccount')}
+            </Button>
+          </form>
+
+          <p className="m-0 text-center text-sm sm:text-base text-text-muted">
+            {t('signup.alreadyHaveAccount')}{' '}
+            <Link
+              to="/login?role=student"
+              className="font-semibold text-primary hover:text-primary-hover"
+            >
+              {t('signup.logIn')}
+            </Link>
+          </p>
+        </Card>
       </div>
-    </div>
+    </AppShell>
   );
 };
 

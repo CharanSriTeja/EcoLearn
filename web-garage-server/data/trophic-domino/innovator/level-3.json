@@ -1,0 +1,21 @@
+{
+  "gameId": "trophic-domino",
+  "band": "innovator",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Invasive Pressure",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Anticipate how unchecked blooms or invaders destabilize multiple links.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "webId": "td-deccan-achiever",
+    "nodeLimit": 8,
+    "maxInterventions": 2
+  }
+}

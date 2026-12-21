@@ -1,0 +1,22 @@
+{
+  "gameId": "hidden-water",
+  "band": "innovator",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Income + Nutrition Goals",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Meet higher nutrition and farmer income targets simultaneously.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "itemCount": 4,
+    "rainfallMultiplier": 0.9,
+    "calorieMultiplier": 1.04,
+    "incomeMultiplier": 1.05
+  }
+}

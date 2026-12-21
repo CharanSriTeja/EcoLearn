@@ -1,0 +1,23 @@
+{
+  "gameId": "smog-sleuth",
+  "band": "achiever",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Wind Transport",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Account for pre-monsoon dust advection and wind direction notes.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseCount": 2
+  },
+  "scenarioIds": [
+    "smog-dust-storm",
+    "smog-traffic-ozone"
+  ]
+}

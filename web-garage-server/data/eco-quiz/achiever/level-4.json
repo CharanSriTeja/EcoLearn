@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "achiever",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Scenario Reasoning",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "10 scenario-focused questions requiring system cause-and-effect thinking.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      2,
+      3
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": true,
+    "requireMixedTopics": true,
+    "scenarioMode": true
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-achiever-l4-q1",
+      "text": {
+        "en": "Scenario: Peak afternoon ozone rises in a sunny city corridor. Which pollutants reacted in sunlight?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Nitrogen oxides and volatile organic compounds from exhaust"
+        },
+        {
+          "en": "Pure nitrogen gas and water vapor"
+        },
+        {
+          "en": "Oxygen and noble gases"
+        },
+        {
+          "en": "Soil sand and gravel dust"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Ground-level ozone is a secondary pollutant formed when NOx and VOCs react under sunlight."
+      },
+      "topic": "pollution",
+      "bands": [
+        "achiever"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    }
+  ]
+}

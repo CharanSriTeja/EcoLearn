@@ -1,0 +1,30 @@
+{
+  "gameId": "eco-match",
+  "band": "explorer",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: 6 Core Pairs",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Match 6 pairs cleanly without extra distractors.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "pairLimit": 6,
+    "allowPackSelect": true,
+    "distractors": 0
+  },
+  "pairIds": [
+    "ah-tiger",
+    "ah-ridley",
+    "ah-snow-leopard",
+    "ah-dolphin",
+    "ah-bustard",
+    "ah-elephant"
+  ],
+  "distractorPairIds": []
+}

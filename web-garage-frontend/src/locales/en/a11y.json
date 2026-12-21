@@ -1,0 +1,42 @@
+{
+  "skipToMain": "Skip to main content",
+  "accountLoading": "Loading your account",
+  "nav": {
+    "primary": "Primary",
+    "mobile": "Mobile navigation",
+    "footer": "Footer",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "alert": {
+    "dismiss": "Dismiss alert"
+  },
+  "button": {
+    "working": "Working"
+  },
+  "meter": {
+    "progress": "Progress"
+  },
+  "dialog": {
+    "close": "Close dialog"
+  },
+  "spinner": {
+    "loading": "Loading"
+  },
+  "tabs": {
+    "sections": "Sections"
+  },
+  "games": {
+    "meters": "Meters",
+    "ecoMatchItems": "Items",
+    "ecoMatchMatches": "Matches",
+    "gardenSeasons": "Select season",
+    "gardenCrops": "Select crop to plant",
+    "gardenBeds": "3 by 3 garden beds",
+    "oceanSector": "Ocean cleanup sector",
+    "riverNodes": "River Nodes",
+    "smogToggleCurves": "Toggle pollutant curves",
+    "smogChartLabel": "Illustrative 24 hour pollutant concentrations",
+    "foodWebGraph": "Ecosystem food web graph"
+  }
+}

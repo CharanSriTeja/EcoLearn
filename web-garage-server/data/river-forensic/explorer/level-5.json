@@ -1,0 +1,26 @@
+{
+  "gameId": "river-forensic",
+  "band": "explorer",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Seasonal Dilution & Strict Budget",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Account for seasonal flow dilution with only 3 diagnostic tests!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseIds": [
+      "rf-distillery-organic",
+      "rf-plating-acid-metals",
+      "rf-fertilizer-algal"
+    ],
+    "maxBudget": 3,
+    "forceDilution": true,
+    "suspectLimit": 3
+  }
+}

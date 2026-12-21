@@ -1,0 +1,21 @@
+{
+  "gameId": "mangrove-shield",
+  "band": "achiever",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: 3 Core Steps",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Sequence the 3 foundational hydrological steps for mangrove establishment.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "stepCount": 3,
+    "waveHeightBefore": 2.4
+  },
+  "scenarioId": "ms-godavari-delta"
+}

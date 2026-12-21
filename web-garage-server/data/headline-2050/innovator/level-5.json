@@ -1,0 +1,54 @@
+{
+  "gameId": "headline-2050",
+  "band": "innovator",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: National Horizon",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "25 national-scale cards with a tighter healthy meter target (40-70).",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "cardCount": 25,
+    "delayedBoost": 1,
+    "healthyMin": 40,
+    "healthyMax": 70
+  },
+  "cardIds": [
+    "inn-01",
+    "inn-02",
+    "inn-03",
+    "inn-04",
+    "inn-05",
+    "inn-06",
+    "inn-07",
+    "inn-08",
+    "inn-09",
+    "inn-10",
+    "inn-11",
+    "inn-12",
+    "inn-13",
+    "inn-14",
+    "inn-15",
+    "inn-16",
+    "inn-17",
+    "inn-18",
+    "inn-19",
+    "inn-20",
+    "inn-21",
+    "inn-22",
+    "inn-23",
+    "inn-24",
+    "inn-25",
+    "inn-26",
+    "inn-27",
+    "inn-28",
+    "inn-29",
+    "inn-30"
+  ]
+}

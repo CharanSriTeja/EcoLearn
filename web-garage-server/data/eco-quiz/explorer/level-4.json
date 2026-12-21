@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "explorer",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Scenario Reasoning",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "10 scenario-focused questions requiring system cause-and-effect thinking.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      2,
+      3
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": true,
+    "requireMixedTopics": true,
+    "scenarioMode": true
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-explorer-l4-q1",
+      "text": {
+        "en": "Scenario: Your town pond turns bright green after fertilizer washes off nearby lawns. What caused this?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Excess nutrients triggered rapid algae growth"
+        },
+        {
+          "en": "The pond froze overnight"
+        },
+        {
+          "en": "Clean rainwater diluted the pond"
+        },
+        {
+          "en": "Fish planted underwater grass"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Fertilizer runoff adds nutrients that spark algal blooms and lower dissolved oxygen."
+      },
+      "topic": "water",
+      "bands": [
+        "explorer"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "smog-traffic-ozone",
+    "illustrative": true,
+    "reviewed": false,
+    "disclaimer": {
+      "en": "Illustrative synthetic 24-hour curve — not live CPCB monitoring data.",
+      "te": "నమూనా 24-గంటల డేటా — లైవ్ CPCB డేటా కాదు.",
+      "hi": "उदाहरण के लिए कृत्रिम 24 घंटे का डेटा — लाइव CPCB डेटा नहीं।"
+    },
+    "title": {
+      "en": "Ring Road Corridor (Winter Weekday)",
+      "te": "రింగ్ రోడ్ కారిడార్ (శీతాకాలం)",
+      "hi": "रिंग रोड कॉरिडोर (शीतकालीन सप्ताह दिवस)"
+    },
+    "season": "Winter",
+    "windNote": "Light morning breeze (1.2 m/s), calm evening inversion",
+    "series": {
+      "PM25": [72, 65, 60, 58, 64, 88, 128, 165, 178, 152, 118, 95, 86, 82, 85, 96, 118, 154, 188, 195, 176, 145, 110, 88],
+      "PM10": [110, 102, 95, 92, 104, 138, 190, 240, 255, 220, 175, 150, 140, 135, 140, 155, 185, 225, 265, 272, 245, 205, 162, 130],
+      "NO2":  [34, 28, 24, 22, 28, 48, 82, 112, 122, 98, 72, 54, 48, 46, 52, 65, 88, 118, 135, 130, 108, 82, 58, 42],
+      "SO2":  [12, 11, 11, 10, 11, 13, 16, 18, 19, 17, 15, 14, 14, 13, 14, 15, 16, 18, 19, 18, 16, 14, 13, 12],
+      "O3":   [18, 20, 22, 24, 20, 14, 12, 18, 32, 54, 78, 96, 112, 124, 128, 118, 92, 52, 22, 16, 16, 17, 18, 18]
+    },
+    "sources": [
+      { "id": "rush-hour-traffic", "label": { "en": "Bimodal Urban Vehicle Traffic", "te": "ఉదయం-సాయంత్రం ట్రాఫిక్", "hi": "सुबह-शाम का शहरी यातायात" } },
+      { "id": "coal-smelter", "label": { "en": "Continuous High-Sulfur Coal Smelter", "te": "బొగ్గు స్మెల్టర్ ప్లాంట్", "hi": "निरंतर कोयला स्मेल्टर संयंत्र" } },
+      { "id": "desert-dust", "label": { "en": "Afternoon Arid Dust Storm", "te": "మధ్యాహ్న ఇసుక తుఫాను", "hi": "दोपहर की धूल भरी आंधी" } }
+    ],
+    "interventions": [
+      { "id": "bus-lanes-ev", "label": { "en": "Frequent Electric Buses & Freight Timing", "te": "ఎలక్ట్రిక్ బస్సులు & ట్రక్కుల సమయ నియంత్రణ", "hi": "इलेक्ट्रिक बसें और ट्रक समय नियंत्रण" } },
+      { "id": "road-sweeping-only", "label": { "en": "Midday Water Sprinkling Only", "te": "మధ్యాహ్నం నీటి చిలకరింపు మాత్రమే", "hi": "केवल दोपहर में पानी का छिड़काव" } },
+      { "id": "ban-daytime-power", "label": { "en": "Shut Daytime Solar Feeders", "te": "పగటి సౌర విద్యుత్ ఆపివేయడం", "hi": "दिन के सौर ऊर्जा फीडर बंद करना" } }
+    ],
+    "correctSourceId": "rush-hour-traffic",
+    "correctInterventionId": "bus-lanes-ev",
+    "explanation": {
+      "en": "Sharp peaks at 7–9 AM and 6–8 PM in NO2 and PM2.5 (plus afternoon ozone titration/formation) point to commuter and freight traffic rather than sulfur industry or coarse dust.",
+      "te": "ఉదయం 7–9, సాయంత్రం 6–8 గంటల్లో NO2 & PM2.5 శిఖరాలు వాహనాల ట్రాఫిక్‌ను సూచిస్తున్నాయి.",
+      "hi": "सुबह 7–9 और शाम 6–8 बजे NO2 और PM2.5 के दोहरे शिखर वाहन यातायात का स्पष्ट संकेत हैं।"
+    }
+  },
+  {
+    "id": "smog-winter-biomass",
+    "illustrative": true,
+    "reviewed": false,
+    "disclaimer": {
+      "en": "Illustrative synthetic 24-hour curve — not live CPCB monitoring data.",
+      "te": "నమూనా 24-గంటల డేటా — లైవ్ CPCB డేటా కాదు.",
+      "hi": "उदाहरण के लिए कृत्रिम 24 घंटे का डेटा — लाइव CPCB डेटा नहीं।"
+    },
+    "title": {
+      "en": "Peri-Urban Basin (Post-Harvest November Night)",
+      "te": "పట్టణ పరిసర ప్రాంతం (నవంబర్ రాత్రి)",
+      "hi": "उपनगरीय बेसिन (नवंबर की रात)"
+    },
+    "season": "Post-Monsoon / Early Winter",
+    "windNote": "Stagnant 0.6 m/s night inversion trapping smoke low near ground",
+    "series": {
+      "PM25": [210, 235, 245, 230, 195, 155, 118, 95, 82, 74, 68, 62, 60, 62, 68, 80, 108, 155, 205, 240, 265, 278, 260, 230],
+      "PM10": [250, 275, 285, 268, 230, 185, 145, 122, 108, 100, 94, 88, 85, 88, 95, 110, 142, 195, 248, 285, 310, 322, 302, 270],
+      "NO2":  [42, 44, 42, 38, 34, 32, 35, 42, 46, 40, 34, 30, 28, 28, 30, 34, 42, 54, 62, 64, 58, 52, 46, 44],
+      "SO2":  [14, 14, 13, 13, 12, 12, 13, 14, 14, 13, 12, 11, 11, 11, 12, 13, 14, 15, 16, 16, 15, 14, 14, 14],
+      "O3":   [12, 11, 10, 12, 15, 18, 24, 36, 52, 68, 82, 92, 98, 96, 86, 68, 44, 24, 14, 12, 11, 10, 11, 12]
+    },
+    "sources": [
+      { "id": "biomass-inversion", "label": { "en": "Nocturnal Waste/Stubble Burning + Inversion", "te": "రాత్రిపూట పంట/చెత్త దహనం + శీతాకాల ఉచ్చు", "hi": "रात में कचरा/पराली जलाना + ठंडी परत" } },
+      { "id": "rush-hour-traffic", "label": { "en": "Midday Highway Diesel Only", "te": "మధ్యాహ్న హైవే ట్రాఫిక్", "hi": "दोपहर का हाईवे ट्रैफ़िक" } },
+      { "id": "coal-smelter", "label": { "en": "Sulfur-Rich Refinery Flare", "te": "రిఫైనరీ సల్ఫర్ పొగ", "hi": "रिफाइनरी सल्फर धुआं" } }
+    ],
+    "interventions": [
+      { "id": "mulchers-collection", "label": { "en": "Happy Seeder / Biomass Collection & Fire Ban", "te": "చెత్త సేకరణ & దహన నిషేధం", "hi": "पराली/कचरा संग्रह और जलाने पर रोक" } },
+      { "id": "smog-tower-only", "label": { "en": "One Static Filter Pole in City Center", "te": "నగర మధ్యలో ఒక స్మోగ్ టవర్", "hi": "केवल एक स्मॉग टॉवर लगाना" } },
+      { "id": "odd-even-noon", "label": { "en": "Restrict Cars Only Between 12–2 PM", "te": "మధ్యాహ్నం 12–2 కార్ల నిషేధం", "hi": "दोपहर 12–2 कारों पर रोक" } }
+    ],
+    "correctSourceId": "biomass-inversion",
+    "correctInterventionId": "mulchers-collection",
+    "explanation": {
+      "en": "PM2.5 makes up most of PM10 and surges between 7 PM and 3 AM under calm wind inversion while SO2 stays flat—characteristic of nocturnal biomass/trash burning.",
+      "te": "రాత్రి 7 నుండి తెల్లవారుజాము 3 వరకు PM2.5 పెరిగి SO2 తక్కువగా ఉండటం రాత్రి దహనాలను సూచిస్తుంది.",
+      "hi": "रात 7 से 3 बजे तक PM2.5 में उछाल और स्थिर SO2 शांत हवा में रात के बायोमास/कचरा जलाने का संकेत है।"
+    }
+  },
+  {
+    "id": "smog-dust-storm",
+    "illustrative": true,
+    "reviewed": false,
+    "disclaimer": {
+      "en": "Illustrative synthetic 24-hour curve — not live CPCB monitoring data.",
+      "te": "నమూనా 24-గంటల డేటా — లైవ్ CPCB డేటా కాదు.",
+      "hi": "उदाहरण के लिए कृत्रिम 24 घंटे का डेटा — लाइव CPCB डेटा नहीं।"
+    },
+    "title": {
+      "en": "Dry Quarry Town (Pre-Monsoon Afternoon)",
+      "te": "క్వారీ పట్టణం (వేసవి మధ్యాహ్నం)",
+      "hi": "शुष्क खदान कस्बा (ग्रीष्म दोपहर)"
+    },
+    "season": "Pre-Monsoon Summer",
+    "windNote": "Strong gusty NW winds (6.5 m/s) peaking between 12 PM and 5 PM",
+    "series": {
+      "PM25": [34, 32, 30, 29, 32, 38, 44, 48, 52, 58, 66, 78, 92, 98, 95, 86, 74, 62, 52, 46, 42, 38, 36, 35],
+      "PM10": [85, 78, 72, 70, 78, 96, 120, 145, 170, 215, 290, 380, 445, 470, 455, 395, 310, 230, 165, 130, 110, 98, 90, 88],
+      "NO2":  [18, 16, 15, 15, 17, 22, 28, 32, 30, 26, 22, 20, 19, 19, 20, 22, 26, 32, 34, 30, 25, 22, 20, 19],
+      "SO2":  [9, 9, 8, 8, 9, 10, 10, 11, 11, 10, 10, 10, 9, 9, 10, 10, 11, 11, 10, 10, 9, 9, 9, 9],
+      "O3":   [35, 34, 32, 31, 33, 38, 48, 60, 74, 88, 100, 110, 116, 118, 114, 105, 90, 74, 58, 48, 42, 40, 38, 36]
+    },
+    "sources": [
+      { "id": "windblown-dust", "label": { "en": "Coarse Windblown Construction & Soil Dust", "te": "గాలికి లేచే మట్టి & నిర్మాణ ధూళి", "hi": "हवा से उड़ती निर्माण और मिट्टी की धूल" } },
+      { "id": "biomass-inversion", "label": { "en": "Midnight Crop Burning", "te": "అర్ధరాత్రి పంట దహనం", "hi": "आधी रात पराली जलाना" } },
+      { "id": "coal-smelter", "label": { "en": "High-Sulfur Smelter Plume", "te": "సల్ఫర్ పారిశ్రామిక పొగ", "hi": "उच्च सल्फर धुआं" } }
+    ],
+    "interventions": [
+      { "id": "cover-haul-roads", "label": { "en": "Cover Quarry Loads, Stabilize Verges & Windbreaks", "te": "లారీలపై కవర్లు, రోడ్ల అంచున గడ్డి & చెట్ల వరుసలు", "hi": "ढकी हुई ढुलाई, कच्चे किनारों पर घास व हरित पट्टी" } },
+      { "id": "ban-cookstoves", "label": { "en": "Ban Midnight Firewood Only", "te": "రాత్రి కట్టెల పొయ్యి నిషేధం మాత్రమే", "hi": "केवल आधी रात चूल्हा रोक" } },
+      { "id": "cut-so2-scrubber", "label": { "en": "Install SO2 Scrubbers on Water Pumps", "te": "నీటి పంపులకు SO2 ఫిల్టర్", "hi": "पानी के पंप पर SO2 स्क्रबर" } }
+    ],
+    "correctSourceId": "windblown-dust",
+    "correctInterventionId": "cover-haul-roads",
+    "explanation": {
+      "en": "PM10 jumps past 450 during windy afternoons while PM2.5 stays under 100 and NO2/SO2 remain low—classic coarse mineral dust rather than combustion smoke.",
+      "te": "మధ్యాహ్న గాలుల్లో PM2.5 కంటే PM10 నాలుగైదు రెట్లు పెరగడం మట్టి/నిర్మాణ ధూళిని చూపుతుంది.",
+      "hi": "तेज दोपहर की हवा में PM10 का 450 पार जाना और PM2.5/NO2/SO2 का अपेक्षाकृत कम रहना मोटी धूल का प्रमाण है।"
+    }
+  },
+  {
+    "id": "smog-so2-industrial",
+    "illustrative": true,
+    "reviewed": false,
+    "disclaimer": {
+      "en": "Illustrative synthetic 24-hour curve — not live CPCB monitoring data.",
+      "te": "నమూనా 24-గంటల డేటా — లైవ్ CPCB డేటా కాదు.",
+      "hi": "उदाहरण के लिए कृत्रिम 24 घंटे का डेटा — लाइव CPCB डेटा नहीं।"
+    },
+    "title": {
+      "en": "Downwind Thermal & Brick Cluster",
+      "te": "థర్మల్ & బట్టీల పారిశ్రామిక ప్రాంతం",
+      "hi": "थर्मल और ईंट भट्ठा क्लस्टर"
+    },
+    "season": "Dry Season",
+    "windNote": "Wind swings from industrial estate toward town between 10 AM and 4 PM",
+    "series": {
+      "PM25": [48, 45, 44, 42, 45, 52, 62, 74, 88, 108, 134, 152, 160, 154, 138, 114, 88, 70, 62, 56, 52, 50, 48, 48],
+      "PM10": [78, 74, 72, 70, 74, 84, 98, 114, 134, 162, 198, 224, 235, 226, 204, 170, 134, 108, 96, 88, 82, 80, 78, 78],
+      "NO2":  [28, 26, 25, 24, 26, 30, 36, 42, 48, 55, 62, 66, 68, 64, 58, 50, 44, 40, 36, 34, 32, 30, 29, 28],
+      "SO2":  [18, 16, 15, 15, 18, 22, 30, 45, 72, 118, 168, 195, 208, 196, 164, 112, 64, 38, 26, 22, 20, 19, 18, 18],
+      "O3":   [30, 30, 29, 28, 29, 32, 38, 46, 54, 62, 70, 76, 80, 82, 78, 70, 58, 46, 38, 34, 32, 31, 30, 30]
+    },
+    "sources": [
+      { "id": "coal-smelter", "label": { "en": "Downwind Coal / High-Sulfur Stack Plume", "te": "గాలి దిశలో ఉన్న బొగ్గు/పరిశ్రమ పొగ", "hi": "हवा की दिशा में कोयला/सल्फर चिमनी धुआं" } },
+      { "id": "rush-hour-traffic", "label": { "en": "Evening Two-Wheeler Rush", "te": "సాయంత్రం టూ-వీలర్ ట్రాఫిక్", "hi": "शाम का दोपहिया यातायात" } },
+      { "id": "windblown-dust", "label": { "en": "Agricultural Soil Plowing", "te": "వ్యవసాయ దుక్కి ధూళి", "hi": "खेत की जुताई से उठी धूल" } }
+    ],
+    "interventions": [
+      { "id": "flue-desulfurization", "label": { "en": "Enforce Flue-Gas Desulfurization & Clean Kilns", "te": "సల్ఫర్ స్క్రబ్బర్లు & జిగ్-జాగ్ బట్టీలు", "hi": "फ्लू-गैस डीसल्फराइजेशन और स्वच्छ भट्ठे" } },
+      { "id": "cycle-tracks-only", "label": { "en": "Paint Cycle Lanes Only", "te": "సైకిల్ లేన్లు మాత్రమే వేయడం", "hi": "केवल साइकिल लेन बनाना" } },
+      { "id": "water-trees", "label": { "en": "Wash Park Leaves Weekly", "te": "చెట్ల ఆకులను కడగడం", "hi": "पार्क के पत्तों की धुलाई" } }
+    ],
+    "correctSourceId": "coal-smelter",
+    "correctInterventionId": "flue-desulfurization",
+    "explanation": {
+      "en": "SO2 spikes more than 10x right when daytime wind blows from the industrial estate toward the monitor—signaling sulfur-rich coal combustion.",
+      "te": "పారిశ్రామిక ప్రాంతం వైపు నుండి గాలి వీచినప్పుడు SO2 పది రెట్లు పెరగడం బొగ్గు/సల్ఫర్ దహనాన్ని చూపుతుంది.",
+      "hi": "औद्योगिक क्षेत्र से हवा चलते ही SO2 का 10 गुना से अधिक बढ़ना कोयला/उच्च-सल्फर दहन का स्पष्ट संकेत है।"
+    }
+  }
+]

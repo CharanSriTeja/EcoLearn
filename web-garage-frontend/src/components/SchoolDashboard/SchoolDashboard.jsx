@@ -1,591 +1,86 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Users, Award, LogOut, Menu, X, Mail, Lock, School, MapPin, Eye, EyeOff, Settings, Edit2, Save, UserCircle } from 'lucide-react';
-import axios from 'axios';
-// Enhanced CSS Styles
-const styles = {
-  container: {
-    minHeight: '100vh',
-    backgroundColor: '#f8fafc',
-    fontFamily: 'system-ui, -apple-system, sans-serif'
-  },
-  
-  formContainer: {
-    minHeight: '100vh',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '1rem',
-    background: 'linear-gradient(135deg, #16a34a 0%, #059669 100%)'
-  },
-  
-  formCard: {
-    backgroundColor: 'white',
-    borderRadius: '1rem',
-    padding: '2rem',
-    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-    width: '100%',
-    maxWidth: '28rem'
-  },
-  
-  formHeader: {
-    textAlign: 'center',
-    marginBottom: '2rem'
-  },
-  
-  formTitle: {
-    fontSize: '1.875rem',
-    fontWeight: 'bold',
-    color: '#1f2937',
-    marginBottom: '0.5rem'
-  },
-  
-  formSubtitle: {
-    color: '#6b7280'
-  },
-  
-  inputGroup: {
-    marginBottom: '1rem'
-  },
-  
-  inputWrapper: {
-    position: 'relative'
-  },
-  
-  inputIcon: {
-    position: 'absolute',
-    left: '0.75rem',
-    top: '50%',
-    transform: 'translateY(-50%)',
-    color: '#9ca3af',
-    zIndex: 10
-  },
-  
-  input: {
-    width: '100%',
-    paddingLeft: '2.5rem',
-    paddingRight: '1rem',
-    paddingTop: '0.75rem',
-    paddingBottom: '0.75rem',
-    border: '2px solid #e5e7eb',
-    borderRadius: '0.5rem',
-    fontSize: '1rem',
-    transition: 'border-color 0.2s',
-    outline: 'none',
-    boxSizing: 'border-box'
-  },
-  
-  inputFocus: {
-    borderColor: '#16a34a'
-  },
-  
-  inputError: {
-    borderColor: '#ef4444'
-  },
-  
-  errorText: {
-    color: '#ef4444',
-    fontSize: '0.875rem',
-    marginTop: '0.25rem'
-  },
-  
-  button: {
-    width: '100%',
-    backgroundColor: '#16a34a',
-    color: 'white',
-    padding: '0.75rem',
-    borderRadius: '0.5rem',
-    border: 'none',
-    fontSize: '1rem',
-    fontWeight: '600',
-    cursor: 'pointer',
-    transition: 'background-color 0.2s',
-    marginTop: '1rem'
-  },
-  
-  buttonHover: {
-    backgroundColor: '#15803d'
-  },
-  
-  link: {
-    color: '#16a34a',
-    textDecoration: 'none',
-    fontWeight: '500'
-  },
-  
-  dashboardContainer: {
-    display: 'flex',
-    minHeight: '100vh',
-    backgroundColor: '#f8fafc'
-  },
-  
-  sidebar: {
-    width: '280px',
-    backgroundColor: '#1e293b',
-    color: 'white',
-    transition: 'all 0.3s ease-in-out',
-    position: 'fixed',
-    height: '100vh',
-    zIndex: 50,
-    boxShadow: '4px 0 10px rgba(0, 0, 0, 0.1)',
-    overflowY: 'auto'
-  },
-  
-  sidebarMobile: {
-    transform: 'translateX(-100%)'
-  },
-  
-  sidebarOpen: {
-    transform: 'translateX(0)'
-  },
-  
-  sidebarHeader: {
-    padding: '2rem 1.5rem',
-    borderBottom: '1px solid #334155',
-    background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)'
-  },
-  
-  sidebarTitle: {
-    fontSize: '1.25rem',
-    fontWeight: 'bold',
-    color: '#22c55e',
-    marginBottom: '0.5rem',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.75rem'
-  },
-  
-  sidebarSubtitle: {
-    fontSize: '0.875rem',
-    color: '#94a3b8',
-    fontWeight: '400'
-  },
-  
-  sidebarNav: {
-    padding: '1.5rem 0'
-  },
-  
-  navItem: {
-    display: 'flex',
-    alignItems: 'center',
-    padding: '1rem 1.5rem',
-    color: '#cbd5e1',
-    cursor: 'pointer',
-    transition: 'all 0.2s ease-in-out',
-    borderLeftWidth: '4px',
-    borderLeftStyle: 'solid',
-    borderLeftColor: 'transparent',
-    fontSize: '0.95rem',
-    fontWeight: '500'
-  },
-  
-  navItemActive: {
-    backgroundColor: '#334155',
-    borderLeftColor: '#22c55e',
-    color: 'white',
-    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.1)'
-  },
-  
-  navItemHover: {
-    backgroundColor: '#334155',
-    color: 'white',
-    transform: 'translateX(4px)'
-  },
-  
-  navIcon: {
-    marginRight: '1rem',
-    width: '1.25rem',
-    height: '1.25rem',
-    flexShrink: 0
-  },
-  
-  mainContent: {
-    marginLeft: '280px',
-    flex: 1,
-    padding: '0',
-    width: 'calc(100% - 280px)',
-    minHeight: '100vh',
-    backgroundColor: '#f8fafc'
-  },
-  
-  mainContentMobile: {
-    marginLeft: 0,
-    width: '100%'
-  },
-  
-  topBar: {
-    backgroundColor: 'white',
-    borderBottom: '1px solid #e2e8f0',
-    padding: '1rem 2rem',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    position: 'sticky',
-    top: 0,
-    zIndex: 30,
-    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)'
-  },
-  
-  topBarLeft: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '1rem'
-  },
-  
-  topBarRight: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '1rem'
-  },
-  
-  headerTitle: {
-    fontSize: '1.75rem',
-    fontWeight: '700',
-    color: '#1e293b',
-    margin: 0
-  },
-  
-  menuButton: {
-    display: 'none',
-    padding: '0.75rem',
-    backgroundColor: '#16a34a',
-    color: 'white',
-    border: 'none',
-    borderRadius: '0.5rem',
-    cursor: 'pointer',
-    transition: 'all 0.2s',
-    boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
-  },
-  
-  profileDropdown: {
-    position: 'relative'
-  },
-  
-  profileButton: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.5rem',
-    padding: '0.75rem 1rem',
-    backgroundColor: 'transparent',
-    border: '1px solid #e2e8f0',
-    borderRadius: '0.5rem',
-    cursor: 'pointer',
-    transition: 'all 0.2s',
-    color: '#64748b'
-  },
-  
-  profileButtonHover: {
-    backgroundColor: '#f1f5f9',
-    borderColor: '#cbd5e1'
-  },
-  
-  dropdownMenu: {
-    position: 'absolute',
-    right: 0,
-    top: '100%',
-    marginTop: '0.5rem',
-    backgroundColor: 'white',
-    border: '1px solid #e2e8f0',
-    borderRadius: '0.5rem',
-    boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-    minWidth: '200px',
-    zIndex: 50
-  },
-  
-  dropdownItem: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.75rem',
-    padding: '0.75rem 1rem',
-    color: '#374151',
-    cursor: 'pointer',
-    transition: 'all 0.2s',
-    fontSize: '0.875rem'
-  },
-  
-  dropdownItemHover: {
-    backgroundColor: '#f9fafb',
-    color: '#16a34a'
-  },
-  
-  contentArea: {
-    padding: '2rem',
-    maxWidth: '100%',
-    overflow: 'hidden'
-  },
-  
-  welcomeCard: {
-    background: 'linear-gradient(135deg, #16a34a 0%, #059669 100%)',
-    borderRadius: '1rem',
-    padding: '2.5rem',
-    color: 'white',
-    marginBottom: '2rem',
-    boxShadow: '0 10px 25px rgba(22, 163, 74, 0.2)',
-    position: 'relative',
-    overflow: 'hidden'
-  },
-  
-  welcomeCardOverlay: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    width: '200px',
-    height: '200px',
-    background: 'radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%)',
-    borderRadius: '50%',
-    transform: 'translate(50%, -50%)'
-  },
-  
-  statsGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-    gap: '1.5rem',
-    marginBottom: '2rem'
-  },
-  
-  statCard: {
-    backgroundColor: 'white',
-    borderRadius: '1rem',
-    padding: '2rem',
-    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-    textAlign: 'center',
-    transition: 'all 0.3s ease',
-    border: '1px solid #f1f5f9',
-    position: 'relative',
-    overflow: 'hidden'
-  },
-  
-  statCardHover: {
-    transform: 'translateY(-2px)',
-    boxShadow: '0 8px 25px rgba(0, 0, 0, 0.15)'
-  },
-  
-  statNumber: {
-    fontSize: '2.5rem',
-    fontWeight: '800',
-    color: '#1e293b',
-    marginBottom: '0.5rem',
-    lineHeight: 1
-  },
-  
-  statLabel: {
-    color: '#64748b',
-    fontSize: '0.875rem',
-    textTransform: 'uppercase',
-    letterSpacing: '0.1em',
-    fontWeight: '600'
-  },
-  
-  section: {
-    backgroundColor: 'white',
-    borderRadius: '1rem',
-    padding: '2rem',
-    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-    marginBottom: '2rem',
-    border: '1px solid #f1f5f9'
-  },
-  
-  sectionTitle: {
-    fontSize: '1.5rem',
-    fontWeight: '700',
-    color: '#1e293b',
-    marginBottom: '1.5rem',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.75rem'
-  },
-  
-  profileForm: {
-    display: 'grid',
-    gap: '1.5rem',
-    maxWidth: '600px'
-  },
-  
-  table: {
-    width: '100%',
-    borderCollapse: 'separate',
-    borderSpacing: 0,
-    borderRadius: '0.5rem',
-    overflow: 'hidden',
-    border: '1px solid #e2e8f0'
-  },
-  
-  tableHeader: {
-    backgroundColor: '#f8fafc'
-  },
-  
-  tableHeaderCell: {
-    padding: '1rem',
-    textAlign: 'left',
-    fontWeight: '600',
-    color: '#475569',
-    fontSize: '0.875rem',
-    textTransform: 'uppercase',
-    letterSpacing: '0.05em'
-  },
-  
-  tableCell: {
-    padding: '1rem',
-    borderTop: '1px solid #e2e8f0',
-    color: '#374151'
-  },
-  
-  addButton: {
-    backgroundColor: '#22c55e',
-    color: 'white',
-    padding: '0.75rem 1.5rem',
-    borderRadius: '0.5rem',
-    border: 'none',
-    cursor: 'pointer',
-    fontWeight: '600',
-    marginBottom: '1.5rem',
-    transition: 'all 0.2s',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '0.5rem'
-  },
-  
-  actionButton: {
-    padding: '0.5rem 1rem',
-    borderRadius: '0.375rem',
-    border: 'none',
-    cursor: 'pointer',
-    fontWeight: '500',
-    fontSize: '0.875rem',
-    marginRight: '0.5rem',
-    transition: 'all 0.2s'
-  },
-  
-  editButton: {
-    backgroundColor: '#3b82f6',
-    color: 'white'
-  },
-  
-  deleteButton: {
-    backgroundColor: '#ef4444',
-    color: 'white'
-  },
-  
-  saveButton: {
-    backgroundColor: '#16a34a',
-    color: 'white'
-  },
-  
-  cancelButton: {
-    backgroundColor: '#6b7280',
-    color: 'white'
-  }
-};
+import {
+  User, Users, Award, LogOut, Menu, X, Mail, Lock, School, MapPin,
+  Eye, EyeOff, Settings, Edit2, Save, UserCircle, ChevronDown, Leaf
+} from 'lucide-react';
+import api from '../../utils/api';
+import UserContext from '../../context/UserContext';
+import { Alert, Badge, Button, Card, Input as UiInput, Spinner, Table, ThemeToggle } from '../ui';
 
-// Enhanced Input Component
-const Input = ({ 
-  type = 'text', 
-  placeholder, 
-  value, 
-  onChange, 
-  icon: Icon, 
-  error, 
+const SchoolFieldInput = ({
+  type = 'text',
+  placeholder,
+  value,
+  onChange,
+  icon: Icon,
+  error,
   showPasswordToggle = false,
   onTogglePassword,
   disabled = false,
-  label
+  label,
+  name,
 }) => {
-  const [focused, setFocused] = useState(false);
+  const inputId = name || label?.toLowerCase().replace(/\s+/g, '-');
 
   return (
-    <div style={styles.inputGroup}>
+    <div className="space-y-1.5">
       {label && (
-        <label style={{ 
-          display: 'block', 
-          fontSize: '0.875rem', 
-          fontWeight: '600', 
-          color: '#374151',
-          marginBottom: '0.5rem'
-        }}>
+        <label htmlFor={inputId} className="block text-sm font-semibold text-text">
           {label}
         </label>
       )}
-      <div style={styles.inputWrapper}>
-        {Icon && <Icon style={styles.inputIcon} size={20} />}
+      <div className="relative flex items-center">
+        {Icon && (
+          <Icon
+            size={18}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 text-text-muted"
+          />
+        )}
         <input
+          id={inputId}
+          name={name}
           type={type}
           placeholder={placeholder}
           value={value}
           onChange={onChange}
           disabled={disabled}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          style={{
-            ...styles.input,
-            ...(focused ? styles.inputFocus : {}),
-            ...(error ? styles.inputError : {}),
-            ...(disabled ? { backgroundColor: '#f9fafb', cursor: 'not-allowed' } : {})
-          }}
+          aria-label={!label ? placeholder : undefined}
+          aria-invalid={Boolean(error) || undefined}
+          className={[
+            'w-full min-h-11 rounded-control border bg-surface py-2.5 text-base text-text transition-colors duration-150 motion-reduce:transition-none',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'disabled:bg-surface-muted disabled:opacity-70 disabled:cursor-not-allowed',
+            Icon ? 'pl-10' : 'pl-3.5',
+            showPasswordToggle ? 'pr-12' : 'pr-3.5',
+            error ? 'border-danger' : 'border-border',
+          ].join(' ')}
         />
         {showPasswordToggle && (
           <button
             type="button"
             onClick={onTogglePassword}
-            style={{
-              position: 'absolute',
-              right: '0.75rem',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              border: 'none',
-              background: 'none',
-              cursor: 'pointer',
-              color: '#9ca3af'
-            }}
+            aria-label={type === 'password' ? 'Show password' : 'Hide password'}
+            className="absolute right-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-control text-text-muted hover:text-text"
           >
-            {type === 'password' ? <Eye size={20} /> : <EyeOff size={20} />}
+            {type === 'password' ? (
+              <Eye size={18} aria-hidden="true" />
+            ) : (
+              <EyeOff size={18} aria-hidden="true" />
+            )}
           </button>
         )}
       </div>
-      {error && <p style={styles.errorText}>{error}</p>}
+      {error && (
+        <p role="alert" className="m-0 text-sm font-medium text-danger">
+          {error}
+        </p>
+      )}
     </div>
   );
 };
 
-// Enhanced Button Component
-const Button = ({ children, onClick, type = 'button', disabled = false, variant = 'primary' }) => {
-  const [hovered, setHovered] = useState(false);
-  
-  const getButtonStyles = () => {
-    const baseStyles = {
-      ...styles.button,
-      opacity: disabled ? 0.6 : 1,
-      cursor: disabled ? 'not-allowed' : 'pointer'
-    };
-    
-    if (variant === 'secondary') {
-      return {
-        ...baseStyles,
-        backgroundColor: '#6b7280',
-        ...(hovered && !disabled ? { backgroundColor: '#4b5563' } : {})
-      };
-    }
-    
-    return {
-      ...baseStyles,
-      ...(hovered && !disabled ? styles.buttonHover : {})
-    };
-  };
-
-  return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={getButtonStyles()}
-    >
-      {children}
-    </button>
-  );
-};
-
-// Profile Component
 const ProfileSection = ({ schoolData, onUpdate }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(schoolData);
@@ -601,7 +96,7 @@ const ProfileSection = ({ schoolData, onUpdate }) => {
 
   const validateForm = () => {
     const newErrors = {};
-    
+
     if (!formData.schoolName.trim()) {
       newErrors.schoolName = 'School name is required';
     }
@@ -616,7 +111,7 @@ const ProfileSection = ({ schoolData, onUpdate }) => {
     if (formData.password && formData.password.length < 6) {
       newErrors.password = 'Password must be at least 6 characters';
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -635,56 +130,33 @@ const ProfileSection = ({ schoolData, onUpdate }) => {
   };
 
   return (
-    <div style={styles.section}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-        <h3 style={styles.sectionTitle}>
-          <UserCircle size={24} />
-          School Profile
-        </h3>
+    <Card className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="m-0 flex items-center gap-2 text-xl font-bold text-text">
+          <UserCircle size={22} aria-hidden="true" className="text-primary" />
+          <span>School Profile</span>
+        </h2>
         {!isEditing ? (
-          <button
-            onClick={() => setIsEditing(true)}
-            style={{
-              ...styles.actionButton,
-              ...styles.editButton,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem'
-            }}
-          >
-            <Edit2 size={16} />
-            Edit Profile
-          </button>
+          <Button variant="primary" size="sm" onClick={() => setIsEditing(true)}>
+            <Edit2 size={16} aria-hidden="true" />
+            <span>Edit Profile</span>
+          </Button>
         ) : (
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
-            <button
-              onClick={handleSave}
-              style={{
-                ...styles.actionButton,
-                ...styles.saveButton,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem'
-              }}
-            >
-              <Save size={16} />
-              Save
-            </button>
-            <button
-              onClick={handleCancel}
-              style={{
-                ...styles.actionButton,
-                ...styles.cancelButton
-              }}
-            >
+          <div className="flex flex-wrap gap-2">
+            <Button variant="primary" size="sm" onClick={handleSave}>
+              <Save size={16} aria-hidden="true" />
+              <span>Save</span>
+            </Button>
+            <Button variant="secondary" size="sm" onClick={handleCancel}>
               Cancel
-            </button>
+            </Button>
           </div>
         )}
       </div>
 
-      <div style={styles.profileForm}>
-        <Input
+      <div className="space-y-4">
+        <SchoolFieldInput
+          name="school-profile-name"
           label="School Name"
           placeholder="School Name"
           value={formData.schoolName}
@@ -694,7 +166,8 @@ const ProfileSection = ({ schoolData, onUpdate }) => {
           error={errors.schoolName}
         />
 
-        <Input
+        <SchoolFieldInput
+          name="school-profile-address"
           label="School Address"
           placeholder="School Address"
           value={formData.address}
@@ -704,7 +177,8 @@ const ProfileSection = ({ schoolData, onUpdate }) => {
           error={errors.address}
         />
 
-        <Input
+        <SchoolFieldInput
+          name="school-profile-email"
           label="Admin Email"
           type="email"
           placeholder="Admin Email"
@@ -716,7 +190,8 @@ const ProfileSection = ({ schoolData, onUpdate }) => {
         />
 
         {isEditing && (
-          <Input
+          <SchoolFieldInput
+            name="school-profile-password"
             label="New Password (optional)"
             type={showPassword ? 'text' : 'password'}
             placeholder="Leave blank to keep current password"
@@ -724,210 +199,183 @@ const ProfileSection = ({ schoolData, onUpdate }) => {
             onChange={(e) => handleChange('password', e.target.value)}
             icon={Lock}
             error={errors.password}
-            showPasswordToggle={true}
+            showPasswordToggle
             onTogglePassword={() => setShowPassword(!showPassword)}
           />
         )}
       </div>
-    </div>
+    </Card>
   );
 };
 
-// Enhanced Sidebar Component
 const Sidebar = ({ isOpen, currentPage, onPageChange, onLogout, onClose, schoolName }) => {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: School },
     { id: 'teachers', label: 'Teachers', icon: Users },
     { id: 'students', label: 'Students', icon: User },
     { id: 'leaderboard', label: 'Leaderboard', icon: Award },
-    { id: 'profile', label: 'Profile', icon: Settings }
+    { id: 'profile', label: 'Profile', icon: Settings },
   ];
 
   return (
-    <div 
-      style={{
-        ...styles.sidebar,
-        ...(window.innerWidth <= 768 && !isOpen ? styles.sidebarMobile : {}),
-        ...(window.innerWidth <= 768 && isOpen ? styles.sidebarOpen : {})
-      }}
+    <aside
+      aria-label="School navigation"
+      className={[
+        'fixed inset-y-0 left-0 z-modal flex w-72 flex-col border-r border-border-subtle bg-surface text-text shadow-eco-lg transition-transform duration-200 motion-reduce:transition-none lg:static lg:translate-x-0 lg:shadow-none',
+        isOpen ? 'translate-x-0' : '-translate-x-full',
+      ].join(' ')}
     >
-      <div style={styles.sidebarHeader}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <div style={{ flex: 1 }}>
-            <h2 style={styles.sidebarTitle}>
-              <School size={24} />
-              {schoolName}
-            </h2>
-            <p style={styles.sidebarSubtitle}>Environmental Education Platform</p>
+      <div className="flex items-start justify-between gap-2 border-b border-border-subtle p-5">
+        <div className="min-w-0 space-y-1">
+          <div className="flex items-center gap-2 text-lg font-bold text-primary">
+            <Leaf size={22} aria-hidden="true" />
+            <span className="truncate">{schoolName}</span>
           </div>
-          {window.innerWidth <= 768 && (
-            <button
-              onClick={onClose}
-              style={{
-                border: 'none',
-                background: 'none',
-                color: 'white',
-                cursor: 'pointer',
-                padding: '0.25rem',
-                borderRadius: '0.25rem',
-                marginLeft: '0.5rem'
-              }}
-            >
-              <X size={20} />
-            </button>
-          )}
+          <p className="m-0 text-xs font-medium text-text-muted">
+            Environmental Education Platform
+          </p>
         </div>
-      </div>
-      <nav style={styles.sidebarNav}>
-        {navItems.map((item) => (
-          <div
-            key={item.id}
-            onClick={() => onPageChange(item.id)}
-            style={{
-              ...styles.navItem,
-              ...(currentPage === item.id ? styles.navItemActive : {})
-            }}
-            onMouseEnter={(e) => {
-              if (currentPage !== item.id) {
-                Object.assign(e.target.style, styles.navItemHover);
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (currentPage !== item.id) {
-                e.target.style.backgroundColor = 'transparent';
-                e.target.style.color = '#cbd5e1';
-                e.target.style.transform = 'translateX(0)';
-              }
-            }}
-          >
-            <item.icon style={styles.navIcon} />
-            {item.label}
-          </div>
-        ))}
-        <div
-          onClick={onLogout}
-          style={{
-            ...styles.navItem,
-            marginTop: '2rem',
-            borderTop: '1px solid #334155',
-            paddingTop: '1.5rem'
-          }}
-          onMouseEnter={(e) => {
-            Object.assign(e.target.style, styles.navItemHover);
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.backgroundColor = 'transparent';
-            e.target.style.color = '#cbd5e1';
-            e.target.style.transform = 'translateX(0)';
-          }}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close navigation menu"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control text-text-muted hover:bg-surface-muted lg:hidden"
         >
-          <LogOut style={styles.navIcon} />
-          Logout
+          <X size={20} aria-hidden="true" />
+        </button>
+      </div>
+
+      <nav className="flex flex-1 flex-col gap-1.5 p-4">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = currentPage === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onPageChange(item.id)}
+              aria-current={active ? 'page' : undefined}
+              className={[
+                'flex min-h-11 w-full items-center gap-3 rounded-control px-3.5 py-2.5 text-left text-base font-semibold transition-colors duration-150 motion-reduce:transition-none',
+                active
+                  ? 'bg-primary text-on-primary shadow-eco-sm'
+                  : 'text-text hover:bg-surface-muted',
+              ].join(' ')}
+            >
+              <Icon size={18} aria-hidden="true" />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+
+        <div className="mt-auto space-y-3 border-t border-border-subtle pt-4">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={onLogout}
+            className="flex min-h-11 w-full items-center gap-3 rounded-control px-3.5 py-2.5 text-left text-base font-semibold text-danger hover:bg-danger-soft"
+          >
+            <LogOut size={18} aria-hidden="true" />
+            <span>Logout</span>
+          </button>
         </div>
       </nav>
-    </div>
+    </aside>
   );
 };
 
-// Enhanced Dashboard Content Component
+const TEACHER_COLUMNS = [
+  { key: 'name', label: 'Name' },
+  { key: 'email', label: 'Email' },
+  { key: 'subject', label: 'Subject', render: (t) => t.subject || 'N/A' },
+];
+
+const LEADERBOARD_COLUMNS = [
+  { key: 'rank', label: 'Rank', render: (_s, idx) => `#${idx + 1}` },
+  { key: 'name', label: 'Student' },
+  {
+    key: 'ecoPoints',
+    label: 'Eco Points',
+    align: 'right',
+    render: (s) => (s.ecoPoints || 0).toLocaleString(),
+  },
+];
+
+const STUDENT_COLUMNS = [
+  { key: 'name', label: 'Name' },
+  { key: 'email', label: 'Email' },
+  {
+    key: 'ecoPoints',
+    label: 'Total Points',
+    align: 'right',
+    render: (s) => (s.ecoPoints || 0).toLocaleString(),
+  },
+];
+
 const DashboardContent = ({ schoolName, stats, teachers, leaderboard }) => {
   return (
-    <div>
-      {/* Welcome Card */}
-      <div style={styles.welcomeCard}>
-        <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
-          Welcome to {schoolName}
-        </h2>
-        <p style={{ opacity: 0.9 }}>Environmental Education Dashboard</p>
+    <div className="space-y-6">
+      <Card className="bg-primary text-on-primary border-primary/20">
+        <h2 className="m-0 text-2xl font-bold">Welcome to {schoolName}</h2>
+        <p className="m-0 mt-1 text-base opacity-90">Environmental Education Dashboard</p>
+      </Card>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Card className="text-center">
+          <div className="text-3xl font-extrabold text-primary">{stats.teachers}</div>
+          <div className="text-sm font-medium text-text-muted">Teachers</div>
+        </Card>
+        <Card className="text-center">
+          <div className="text-3xl font-extrabold text-text">{stats.students}</div>
+          <div className="text-sm font-medium text-text-muted">Students</div>
+        </Card>
+        <Card className="text-center">
+          <div className="text-3xl font-extrabold text-accent">
+            {stats.ecoPoints.toLocaleString()}
+          </div>
+          <div className="text-sm font-medium text-text-muted">Total Eco Points</div>
+        </Card>
       </div>
 
-      {/* Stats Grid (now uses live data) */}
-      <div style={styles.statsGrid}>
-        <div style={styles.statCard}>
-          <div style={styles.statNumber}>{stats.teachers}</div>
-          <div style={styles.statLabel}>Teachers</div>
-        </div>
-        <div style={styles.statCard}>
-          <div style={styles.statNumber}>{stats.students}</div>
-          <div style={styles.statLabel}>Students</div>
-        </div>
-        <div style={styles.statCard}>
-          <div style={styles.statNumber}>{stats.ecoPoints.toLocaleString()}</div>
-          <div style={styles.statLabel}>Total Eco Points</div>
-        </div>
-      </div>
+      <Card className="space-y-4">
+        <h2 className="m-0 text-lg font-bold text-text">Teachers</h2>
+        <Table
+          caption="School teachers"
+          captionHidden
+          columns={TEACHER_COLUMNS}
+          rows={teachers}
+          rowKey={(t, idx) => t._id || idx}
+        />
+      </Card>
 
-      {/* Teachers Section (now uses live data) */}
-      <div style={styles.section}>
-        <h3 style={styles.sectionTitle}>Teachers</h3>
-        <table style={styles.table}>
-          <thead>
-            <tr>
-              <th style={styles.tableHeaderCell}>Name</th>
-              <th style={styles.tableHeaderCell}>Email</th>
-              <th style={styles.tableHeaderCell}>Subject</th>
-            </tr>
-          </thead>
-          <tbody>
-            {teachers.map((teacher) => (
-              <tr key={teacher._id}>
-                <td style={styles.tableCell}>{teacher.name}</td>
-                <td style={styles.tableCell}>{teacher.email}</td>
-                <td style={styles.tableCell}>{teacher.subject}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Leaderboard Section (now uses live data) */}
-      <div style={styles.section}>
-        <h3 style={styles.sectionTitle}>Top Students - Eco Points</h3>
-        <table style={styles.table}>
-          <thead>
-            <tr>
-              <th style={styles.tableHeaderCell}>Rank</th>
-              <th style={styles.tableHeaderCell}>Student</th>
-              <th style={styles.tableHeaderCell}>Eco Points</th>
-            </tr>
-          </thead>
-          <tbody>
-            {leaderboard.map((student, index) => (
-              <tr key={student._id}>
-                <td style={styles.tableCell}>
-                  <span>#{index + 1}</span>
-                </td>
-                <td style={styles.tableCell}>{student.name}</td>
-                <td style={styles.tableCell}>{(student.ecoPoints || 0).toLocaleString()}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <Card className="space-y-4">
+        <h2 className="m-0 text-lg font-bold text-text">Top Students - Eco Points</h2>
+        <Table
+          caption="Top students by Eco Points"
+          captionHidden
+          columns={LEADERBOARD_COLUMNS}
+          rows={leaderboard}
+          rowKey={(s, idx) => s._id || idx}
+        />
+      </Card>
     </div>
   );
 };
 
-
-// School Sign Up Component
-const SchoolSignUp = ({ onSuccess }) => {
-  // 1. Initialize state with ALL required fields for registration.
+// Preserved internal helper components (unrendered unless wired in future)
+export const SchoolSignUpInline = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
     schoolName: '',
     address: '',
     adminEmail: '',
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
   });
-  
   const [errors, setErrors] = useState({});
 
-  // 2. A single, robust handleChange function to update state.
   const handleChange = (field, value) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: null }));
-    }
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: null }));
   };
 
   const validateForm = () => {
@@ -936,208 +384,138 @@ const SchoolSignUp = ({ onSuccess }) => {
     if (!formData.address) newErrors.address = 'Address is required.';
     if (!formData.adminEmail) newErrors.adminEmail = 'Admin email is required.';
     if (formData.password.length < 6) newErrors.password = 'Password must be at least 6 characters.';
-    if (formData.password !== formData.confirmPassword) newErrors.confirmPassword = 'Passwords do not match.';
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  // 3. The corrected handleSubmit function.
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (validateForm()) {
-        try {
-            // --- THE FIX IS HERE ---
-            // Create a payload that excludes 'confirmPassword'
-            const payload = {
-                schoolName: formData.schoolName,
-                address: formData.address,
-                adminEmail: formData.adminEmail,
-                password: formData.password,
-            };
-
-            // Post the COMPLETE payload to the CORRECT /register/school endpoint.
-            const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/auth/register/school`, payload);
-            
-            alert('School registration successful! Please log in.');
-            onSuccess('login'); // Switch to the login view
-
-        } catch (error) {
-            const errorMessage = error.response?.data?.message || 'An unknown registration error occurred.';
-            console.error('Registration failed:', error);
-            alert(`Registration failed: ${errorMessage}`);
-        }
-    }
-  };
-
-  // 4. Ensure all your input fields are correctly linked.
-  return (
-    <div style={styles.formCard}>
-        <div style={styles.formHeader}>
-            <h1 style={styles.formTitle}>Register Your School</h1>
-            <p style={styles.formSubtitle}>Create an admin account to manage teachers and students.</p>
-        </div>
-        <form onSubmit={handleSubmit} noValidate>
-            <Input name="schoolName" placeholder="School Name" value={formData.schoolName} onChange={(e) => handleChange('schoolName', e.target.value)} error={errors.schoolName} icon={School} />
-            <Input name="address" placeholder="School Address" value={formData.address} onChange={(e) => handleChange('address', e.target.value)} error={errors.address} icon={MapPin} />
-            <Input name="adminEmail" type="email" placeholder="Administrator Email" value={formData.adminEmail} onChange={(e) => handleChange('adminEmail', e.target.value)} error={errors.adminEmail} icon={Mail} />
-            <Input name="password" type="password" placeholder="Password" value={formData.password} onChange={(e) => handleChange('password', e.target.value)} error={errors.password} icon={Lock} />
-            <Input name="confirmPassword" type="password" placeholder="Confirm Password" value={formData.confirmPassword} onChange={(e) => handleChange('confirmPassword', e.target.value)} error={errors.confirmPassword} icon={Lock} />
-            <Button type="submit">Create Account</Button>
-        </form>
-    </div>
-  );
-};
-
-// School Login Component
-// --- CORRECTED SchoolLogin Component ---
-// Replace your existing SchoolLogin component with this one.
-
-const SchoolLogin = ({ onSuccess, onSignUp }) => {
-  const [formData, setFormData] = useState({
-    adminEmail: '',
-    password: ''
-  });
-  const [errors, setErrors] = useState({});
-  const [showPassword, setShowPassword] = useState(false);
-
-  const handleChange = (field, value) => {
-    setFormData({ ...formData, [field]: value });
-    if (errors[field]) {
-      setErrors({ ...errors, [field]: '' });
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors = {};
-    if (!formData.adminEmail.trim()) {
-      newErrors.adminEmail = 'Email is required';
-    }
-    if (!formData.password) {
-      newErrors.password = 'Password is required';
+    if (formData.password !== formData.confirmPassword) {
+      newErrors.confirmPassword = 'Passwords do not match.';
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  // --- THIS IS THE CORRECT LOGIN LOGIC ---
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (validateForm()) {
       try {
-         const payload = {
-                adminEmail: formData.adminEmail, // Ensure this matches your state name
-                password: formData.password
-          };
-        // 1. Make the actual login request to the backend
-        const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/auth/login/school`, payload);
-        
-        console.log('Server Login Response:', response.data); // You will now see this in the console
-
-        // 2. Check if the response contains the token
-        if (response.data && response.data.token) {
-          // 3. Save the token and school name to localStorage
-          localStorage.setItem('token', response.data.token);
-          localStorage.setItem('schoolName', response.data.schoolName);
-          
-          alert('Login successful!');
-          
-          // 4. Navigate to the dashboard only AFTER the token is saved
-          onSuccess('dashboard', response.data.schoolName);
-        } else {
-          alert('Login failed: No token was received from the server.');
-        }
-
+        const payload = {
+          schoolName: formData.schoolName,
+          address: formData.address,
+          adminEmail: formData.adminEmail,
+          password: formData.password,
+        };
+        await api.post('/auth/register/school', payload);
+        alert('School registration successful! Please log in.');
+        onSuccess('login');
       } catch (error) {
-        const errorMessage = error.response ? error.response.data.message : 'An unknown error occurred.';
-        console.error('Login failed:', error);
-        alert(`Login failed: ${errorMessage}`);
+        const errorMessage =
+          error.response?.data?.message || 'An unknown registration error occurred.';
+        console.error('Registration failed:', error);
+        alert(`Registration failed: ${errorMessage}`);
       }
     }
   };
 
-  // The JSX of the form remains the same
   return (
-    <div style={styles.formContainer}>
-      <div style={styles.formCard}>
-        <div style={styles.formHeader}>
-          <h2 style={styles.formTitle}>School Login</h2>
-          <p style={styles.formSubtitle}>Access your environmental education dashboard</p>
-        </div>
-        <form onSubmit={handleSubmit}>
-          <Input
-            type="email"
-            placeholder="Admin Email"
-            value={formData.adminEmail}
-            onChange={(e) => handleChange('adminEmail', e.target.value)}
-            icon={Mail}
-            error={errors.adminEmail}
-          />
-          <Input
-            type={showPassword ? 'text' : 'password'}
-            placeholder="Password"
-            value={formData.password}
-            onChange={(e) => handleChange('password', e.target.value)}
-            icon={Lock}
-            error={errors.password}
-            showPasswordToggle={true}
-            onTogglePassword={() => setShowPassword(!showPassword)}
-          />
-          <Button type="submit">
-            Sign In
-          </Button>
-        </form>
-        <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-          <span style={{ color: '#6b7280' }}>Don't have an account? </span>
-          <a href="#" onClick={(e) => { e.preventDefault(); onSignUp(); }} style={styles.link}>
-            Register School
-          </a>
-        </div>
+    <Card className="mx-auto max-w-md space-y-4">
+      <div className="text-center">
+        <h2 className="m-0 text-2xl font-bold text-text">Register Your School</h2>
+        <p className="m-0 mt-1 text-sm text-text-muted">
+          Create an admin account to manage teachers and students.
+        </p>
       </div>
-    </div>
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <UiInput
+          name="schoolName"
+          label="School Name"
+          placeholder="School Name"
+          value={formData.schoolName}
+          onChange={(e) => handleChange('schoolName', e.target.value)}
+          error={errors.schoolName}
+        />
+        <UiInput
+          name="address"
+          label="School Address"
+          placeholder="School Address"
+          value={formData.address}
+          onChange={(e) => handleChange('address', e.target.value)}
+          error={errors.address}
+        />
+        <UiInput
+          name="adminEmail"
+          type="email"
+          label="Administrator Email"
+          placeholder="Administrator Email"
+          value={formData.adminEmail}
+          onChange={(e) => handleChange('adminEmail', e.target.value)}
+          error={errors.adminEmail}
+        />
+        <UiInput
+          name="password"
+          type="password"
+          label="Password"
+          placeholder="Password"
+          value={formData.password}
+          onChange={(e) => handleChange('password', e.target.value)}
+          error={errors.password}
+        />
+        <UiInput
+          name="confirmPassword"
+          type="password"
+          label="Confirm Password"
+          placeholder="Confirm Password"
+          value={formData.confirmPassword}
+          onChange={(e) => handleChange('confirmPassword', e.target.value)}
+          error={errors.confirmPassword}
+        />
+        <Button type="submit" variant="primary" className="w-full">
+          Create Account
+        </Button>
+      </form>
+    </Card>
   );
 };
 
-// Enhanced School Dashboard Component
 const SchoolDashboard = () => {
   const navigate = useNavigate();
+  const { studentData: authUser, refreshStudentData } = useContext(UserContext) || {};
 
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('schoolName');
     navigate('/login');
   };
+
   const [currentPage, setCurrentPage] = useState('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [schoolData, setSchoolData] = useState({
-    schoolName: localStorage.getItem('schoolName') || 'School Admin',
-    address: '123 Education Street, Learning City, LC 12345',
-    adminEmail: 'admin@greenvalleyhigh.edu',
-    password: ''
+    schoolName: authUser?.schoolName || localStorage.getItem('schoolName') || 'School Admin',
+    address: authUser?.address || '',
+    adminEmail: authUser?.adminEmail || '',
+    password: '',
   });
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  
-  // Handle window resize
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+  useEffect(() => {
+    if (authUser?.schoolName || authUser?.adminEmail || authUser?.address) {
+      setSchoolData((prev) => ({
+        ...prev,
+        schoolName: authUser.schoolName || prev.schoolName,
+        address: authUser.address || prev.address,
+        adminEmail: authUser.adminEmail || prev.adminEmail,
+      }));
+    }
+  }, [authUser]);
+
+  useEffect(() => {
+    document.title = 'School Dashboard | EcoLearn';
   }, []);
 
-// Inside the SchoolDashboard component in SchoolModule.jsx
-
-useEffect(() => {
+  useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       setError('');
       try {
-        // 1. Get the token from localStorage
         const token = localStorage.getItem('token');
 
         if (!token) {
@@ -1146,22 +524,11 @@ useEffect(() => {
           return;
         }
 
-        // --- THIS IS THE CHANGE ---
-        // We are now sending the token in the 'x-auth-token' header
-        // to match your existing student authentication middleware.
-        const config = {
-          headers: {
-            'x-auth-token': token // The header key is now 'x-auth-token'
-          }
-        };
-
-        // 3. Make the API call with the correct header
-        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/dashboard/school-data`, config);
+        const res = await api.get('/dashboard/school-data');
         setDashboardData(res.data);
-
       } catch (err) {
         console.error('Dashboard fetch error:', err);
-        const errorMessage = err.response ? err.response.data.msg : 'Failed to fetch dashboard data.';
+        const errorMessage = err.response?.data?.msg || err.response?.data?.error || 'Failed to fetch dashboard data.';
         setError(`${errorMessage} Please try logging in again.`);
       } finally {
         setLoading(false);
@@ -1169,11 +536,8 @@ useEffect(() => {
     };
 
     fetchData();
-  }, []); // This hook runs once when the dashboard loads
+  }, []);
 
-
-
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = () => {
       setProfileDropdownOpen(false);
@@ -1185,258 +549,229 @@ useEffect(() => {
 
     return () => document.removeEventListener('click', handleClickOutside);
   }, [profileDropdownOpen]);
-  
-  const handleProfileUpdate = (updatedData) => {
-    setSchoolData(updatedData);
-    alert('Profile updated successfully!');
+
+  const handleProfileUpdate = async (updatedData) => {
+    try {
+      const payload = {
+        schoolName: updatedData.schoolName,
+        address: updatedData.address,
+        adminEmail: updatedData.adminEmail,
+      };
+      const res = await api.put('/profile', payload);
+      setSchoolData({
+        schoolName: res.data.schoolName || updatedData.schoolName,
+        address: res.data.address || updatedData.address,
+        adminEmail: res.data.adminEmail || updatedData.adminEmail,
+        password: '',
+      });
+      await refreshStudentData?.();
+    } catch (err) {
+      console.error('Failed to update school profile:', err);
+      setError(err.response?.data?.msg || 'Failed to update school profile.');
+    }
   };
 
   const renderContent = () => {
     if (loading) {
-      return <p>Loading dashboard...</p>;
+      return (
+        <Card className="flex items-center gap-3" aria-busy="true">
+          <Spinner size="md" label="Loading dashboard" />
+          <p className="m-0 text-base font-semibold text-text">Loading dashboard...</p>
+        </Card>
+      );
     }
     if (error) {
-      return <p style={{ color: 'red' }}>{error}</p>;
+      return (
+        <Alert tone="danger" title="Dashboard error">
+          {error}
+        </Alert>
+      );
     }
     if (!dashboardData) {
-      return <p>No data available.</p>;
+      return <Alert tone="info">No data available.</Alert>;
     }
 
     switch (currentPage) {
       case 'dashboard':
-        return <DashboardContent 
-                  schoolName={schoolName} 
-                  stats={dashboardData.stats}
-                  teachers={dashboardData.teachers}
-                  leaderboard={dashboardData.leaderboard}
-
-        />;
+        return (
+          <DashboardContent
+            schoolName={schoolData.schoolName}
+            stats={dashboardData.stats}
+            teachers={dashboardData.teachers}
+            leaderboard={dashboardData.leaderboard}
+          />
+        );
       case 'teachers':
         return (
-          <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <Users size={24} />
-              Teachers Management
-            </h3>
-            <table style={styles.table}>
-              <thead>
-                <tr>
-                  <th style={styles.tableHeaderCell}>Name</th>
-                  <th style={styles.tableHeaderCell}>Email</th>
-                  <th style={styles.tableHeaderCell}>Subject</th>
-                </tr>
-              </thead>
-              <tbody>
-                {dashboardData.teachers && dashboardData.teachers.map((teacher) => (
-                  <tr key={teacher._id}>
-                    <td style={styles.tableCell}>{teacher.name}</td>
-                    <td style={styles.tableCell}>{teacher.email}</td>
-                    <td style={styles.tableCell}>{teacher.subject || 'N/A'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Card className="space-y-4">
+            <h2 className="m-0 flex items-center gap-2 text-xl font-bold text-text">
+              <Users size={22} aria-hidden="true" className="text-primary" />
+              <span>Teachers Management</span>
+            </h2>
+            <Table
+              caption="Teachers management"
+              captionHidden
+              columns={TEACHER_COLUMNS}
+              rows={dashboardData.teachers || []}
+              rowKey={(t, idx) => t._id || idx}
+            />
+          </Card>
         );
       case 'students':
         return (
-          <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <User size={24} />
-              Students Management
-            </h3>
-            <table style={styles.table}>
-              <thead>
-                <tr>
-                  <th style={styles.tableHeaderCell}>Name</th>
-                  <th style={styles.tableHeaderCell}>Email</th>
-                  <th style={styles.tableHeaderCell}>Total Points</th>
-                </tr>
-              </thead>
-              <tbody>
-                {dashboardData.students && dashboardData.students.map((student) => (
-                  <tr key={student._id}>
-                    <td style={styles.tableCell}>{student.name}</td>
-                    <td style={styles.tableCell}>{student.email}</td>
-                    <td style={styles.tableCell}>{(student.ecoPoints || 0).toLocaleString()}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Card className="space-y-4">
+            <h2 className="m-0 flex items-center gap-2 text-xl font-bold text-text">
+              <User size={22} aria-hidden="true" className="text-primary" />
+              <span>Students Management</span>
+            </h2>
+            <Table
+              caption="Students management"
+              captionHidden
+              columns={STUDENT_COLUMNS}
+              rows={dashboardData.students || []}
+              rowKey={(s, idx) => s._id || idx}
+            />
+          </Card>
         );
       case 'leaderboard':
         return (
-          <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <Award size={24} />
-              School Leaderboard
-            </h3>
-            <table style={styles.table}>
-              <thead>
-                <tr>
-                  <th style={styles.tableHeaderCell}>Rank</th>
-                  <th style={styles.tableHeaderCell}>Student</th>
-                  <th style={styles.tableHeaderCell}>Eco Points</th>
-                </tr>
-              </thead>
-              <tbody>
-                {dashboardData.leaderboard && dashboardData.leaderboard.map((student, index) => (
-                  <tr key={student._id}>
-                    <td style={styles.tableCell}>
-                      <span>#{index + 1}</span>
-                    </td>
-                    <td style={styles.tableCell}>{student.name}</td>
-                    <td style={styles.tableCell}>{(student.ecoPoints || 0).toLocaleString()}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Card className="space-y-4">
+            <h2 className="m-0 flex items-center gap-2 text-xl font-bold text-text">
+              <Award size={22} aria-hidden="true" className="text-primary" />
+              <span>School Leaderboard</span>
+            </h2>
+            <Table
+              caption="School leaderboard"
+              captionHidden
+              columns={LEADERBOARD_COLUMNS}
+              rows={dashboardData.leaderboard || []}
+              rowKey={(s, idx) => s._id || idx}
+            />
+          </Card>
         );
       case 'profile':
         return <ProfileSection schoolData={schoolData} onUpdate={handleProfileUpdate} />;
       default:
-        return <DashboardContent 
-                  schoolName={schoolName} 
-                  stats={dashboardData.stats}
-                  teachers={dashboardData.teachers}
-                  leaderboard={dashboardData.leaderboard}
-            />;
+        return (
+          <DashboardContent
+            schoolName={schoolData.schoolName}
+            stats={dashboardData.stats}
+            teachers={dashboardData.teachers}
+            leaderboard={dashboardData.leaderboard}
+          />
+        );
     }
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.dashboardContainer}>
-        <Sidebar
-          isOpen={sidebarOpen}
-          currentPage={currentPage}
-          onPageChange={(page) => {
-            setCurrentPage(page);
-            if (isMobile) setSidebarOpen(false);
-          }}
-          onLogout={handleLogout}
-          onClose={() => setSidebarOpen(false)}
-          schoolName={schoolData.schoolName}
-        />
-        
-        <div style={{
-          ...styles.mainContent,
-          ...(isMobile ? styles.mainContentMobile : {})
-        }}>
-          {/* Top Bar */}
-          <div style={{
-            ...styles.topBar,
-            ...(isMobile ? { padding: '1rem' } : {})
-          }}>
-            <div style={styles.topBarLeft}>
-              {isMobile && (
-                <button
-                  onClick={() => setSidebarOpen(!sidebarOpen)}
-                  style={{
-                    ...styles.menuButton,
-                    display: 'flex'
-                  }}
-                >
-                  <Menu size={20} />
-                </button>
-              )}
-              <h1 style={{
-                ...styles.headerTitle,
-                ...(isMobile ? { fontSize: '1.25rem' } : {})
-              }}>
-                {currentPage.charAt(0).toUpperCase() + currentPage.slice(1)}
-              </h1>
-            </div>
-            
-            <div style={styles.topBarRight}>
-              <div style={styles.profileDropdown}>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setProfileDropdownOpen(!profileDropdownOpen);
-                  }}
-                  style={{
-                    ...styles.profileButton,
-                    ...(profileDropdownOpen ? styles.profileButtonHover : {})
-                  }}
-                >
-                  <UserCircle size={20} />
-                  <span style={{ fontWeight: '600' }}>Admin</span>
-                  <div style={{
-                    width: 0,
-                    height: 0,
-                    borderLeft: '4px solid transparent',
-                    borderRight: '4px solid transparent',
-                    borderTop: '4px solid currentColor',
-                    transform: profileDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                    transition: 'transform 0.2s'
-                  }} />
-                </button>
-                
-                {profileDropdownOpen && (
-                  <div style={styles.dropdownMenu}>
-                    <div
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCurrentPage('profile');
-                        setProfileDropdownOpen(false);
-                        if (isMobile) setSidebarOpen(false);
-                      }}
-                      style={styles.dropdownItem}
-                      onMouseEnter={(e) => Object.assign(e.target.style, styles.dropdownItemHover)}
-                      onMouseLeave={(e) => {
-                        e.target.style.backgroundColor = 'transparent';
-                        e.target.style.color = '#374151';
-                      }}
-                    >
-                      <Settings size={16} />
-                      Edit Profile
-                    </div>
-                    <div
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleLogout();
-                      }}
-                      style={styles.dropdownItem}
-                      onMouseEnter={(e) => Object.assign(e.target.style, styles.dropdownItemHover)}
-                      onMouseLeave={(e) => {
-                        e.target.style.backgroundColor = 'transparent';
-                        e.target.style.color = '#374151';
-                      }}
-                    >
-                      <LogOut size={16} />
-                      Logout
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-          
-          {/* Content Area */}
-          <div style={{
-            ...styles.contentArea,
-            ...(isMobile ? { padding: '1rem' } : {})
-          }}>
-            {renderContent()}
-          </div>
-        </div>
-      </div>
-      
-      {/* Mobile overlay */}
-      {isMobile && sidebarOpen && (
+    <div className="flex min-h-dvh bg-bg text-text overflow-x-clip">
+      <a
+        href="#school-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-toast focus:rounded-control focus:bg-primary focus:px-4 focus:py-2.5 focus:font-semibold focus:text-on-primary"
+      >
+        Skip to main content
+      </a>
+
+      <Sidebar
+        isOpen={sidebarOpen}
+        currentPage={currentPage}
+        onPageChange={(page) => {
+          setCurrentPage(page);
+          setSidebarOpen(false);
+        }}
+        onLogout={handleLogout}
+        onClose={() => setSidebarOpen(false)}
+        schoolName={schoolData.schoolName}
+      />
+
+      {sidebarOpen && (
         <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            zIndex: 40
-          }}
+          aria-hidden="true"
+          className="fixed inset-0 z-dropdown bg-scrim/55 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-sticky flex items-center justify-between gap-3 border-b border-border-subtle bg-surface px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              aria-label="Open navigation menu"
+              aria-expanded={sidebarOpen}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control border border-border-subtle bg-surface text-text hover:bg-surface-muted lg:hidden"
+            >
+              <Menu size={20} aria-hidden="true" />
+            </button>
+            <h1 className="m-0 text-xl font-bold capitalize text-text sm:text-2xl">
+              {currentPage}
+            </h1>
+          </div>
+
+          <div className="relative flex items-center gap-2">
+            <Badge tone="primary" className="hidden sm:inline-flex">
+              {schoolData.schoolName}
+            </Badge>
+            <button
+              type="button"
+              aria-expanded={profileDropdownOpen}
+              aria-haspopup="menu"
+              onClick={(e) => {
+                e.stopPropagation();
+                setProfileDropdownOpen(!profileDropdownOpen);
+              }}
+              className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border-subtle bg-surface px-3 py-2 text-sm font-semibold text-text hover:bg-surface-muted"
+            >
+              <UserCircle size={20} aria-hidden="true" />
+              <span>Admin</span>
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+                className={profileDropdownOpen ? 'rotate-180 transition-transform' : 'transition-transform'}
+              />
+            </button>
+
+            {profileDropdownOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 top-full z-dropdown mt-2 w-48 rounded-card border border-border-subtle bg-surface p-1.5 shadow-eco-lg"
+              >
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setCurrentPage('profile');
+                    setProfileDropdownOpen(false);
+                    setSidebarOpen(false);
+                  }}
+                  className="flex min-h-11 w-full items-center gap-2 rounded-control px-3 py-2 text-left text-sm font-medium text-text hover:bg-surface-muted"
+                >
+                  <Settings size={16} aria-hidden="true" />
+                  <span>Edit Profile</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleLogout();
+                  }}
+                  className="flex min-h-11 w-full items-center gap-2 rounded-control px-3 py-2 text-left text-sm font-medium text-danger hover:bg-danger-soft"
+                >
+                  <LogOut size={16} aria-hidden="true" />
+                  <span>Logout</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </header>
+
+        <main id="school-main" tabIndex={-1} className="flex-1 p-4 focus:outline-none sm:p-6">
+          <div className="mx-auto max-w-6xl">{renderContent()}</div>
+        </main>
+      </div>
     </div>
   );
 };

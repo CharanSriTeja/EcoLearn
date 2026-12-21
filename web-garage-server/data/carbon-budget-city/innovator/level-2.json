@@ -1,0 +1,22 @@
+{
+  "gameId": "carbon-budget-city",
+  "band": "innovator",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: City Horizon (10 Years)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Guide a 10-year urban energy transition under a 420 Mt budget.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 10,
+    "initialBudgetMt": 420,
+    "industrialLoadMt": 0,
+    "delayBoost": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "gameId": "river-forensic",
+  "band": "innovator",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Compounding Outfalls",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Evaluate upstream baseline vs downstream industrial/agricultural loads.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseIds": [
+      "rf-plating-acid-metals",
+      "rf-fertilizer-algal"
+    ],
+    "maxBudget": 4,
+    "forceDilution": false,
+    "suspectLimit": 3
+  }
+}

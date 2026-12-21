@@ -1,0 +1,23 @@
+{
+  "gameId": "ocean-cleanup",
+  "band": "explorer",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Skimmer Capacity (Max 8)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Your cleanup boat holds at most 8 trash items—prioritize debris near wildlife!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "trashCount": 10,
+    "lifeCount": 6,
+    "driftEnabled": true,
+    "capacityLimit": 8,
+    "oilSpillFocus": false
+  }
+}

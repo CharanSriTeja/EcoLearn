@@ -1,0 +1,32 @@
+{
+  "gameId": "eco-match",
+  "band": "explorer",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Causes to Solutions",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Connect 8 pollution causes directly to practical remedies.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "pairLimit": 8,
+    "allowPackSelect": false,
+    "distractors": 0
+  },
+  "pairIds": [
+    "ps-coal-smoke",
+    "ps-exhaust",
+    "ps-plastic",
+    "ps-runoff",
+    "ps-deforest",
+    "ps-ewaste",
+    "td-carbon",
+    "td-renewable"
+  ],
+  "distractorPairIds": []
+}

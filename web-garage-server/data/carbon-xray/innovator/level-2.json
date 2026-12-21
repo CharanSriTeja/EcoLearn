@@ -1,0 +1,22 @@
+{
+  "gameId": "carbon-xray",
+  "band": "innovator",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: Compare Two Products",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Contrast consumer packaging and electronics lifecycles across 2 products.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "productIds": [
+      "cx-steel-bottle",
+      "cx-smartphone"
+    ]
+  }
+}

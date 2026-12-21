@@ -1,0 +1,42 @@
+{
+  "gameId": "headline-2050",
+  "band": "innovator",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Town Scale",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "15 town/local-scale cards with standard meter balance (35-75).",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "cardCount": 15,
+    "delayedBoost": 0,
+    "healthyMin": 35,
+    "healthyMax": 75
+  },
+  "cardIds": [
+    "inn-01",
+    "inn-02",
+    "inn-03",
+    "inn-04",
+    "inn-05",
+    "inn-06",
+    "inn-07",
+    "inn-08",
+    "inn-09",
+    "inn-10",
+    "inn-11",
+    "inn-12",
+    "inn-13",
+    "inn-14",
+    "inn-15",
+    "inn-16",
+    "inn-17",
+    "inn-18"
+  ]
+}

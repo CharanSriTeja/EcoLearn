@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // 1. Create a centralized Axios instance
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -27,29 +27,10 @@ api.interceptors.response.use(
     if (err.response && err.response.status === 401) {
       console.error('Unauthorized! Logging out.');
       localStorage.removeItem('token');
-      window.location.href = '/login'; 
+      window.location.href = '/login';
     }
     return Promise.reject(err);
   }
 );
-
-/**
- * Sends a request to the backend to award points to the logged-in user.
- * @param {number} points - The number of points to award.
- * @returns {Promise<object|undefined>} A promise that resolves with the server's response.
- */
-export async function awardPoints(points) {
-  try {
-    const response = await api.patch('/profile/points', { points }); 
-    
-    // --- THE FIX IS HERE ---
-    // Change 'response.data.totalPoints' to 'response.data.newTotalPoints'
-    console.log(`Successfully awarded ${points} points. New total:`, response.data.newTotalPoints);
-    
-    return response.data;
-  } catch (error) {
-    console.error('Failed to award points:', error.response?.data?.msg || error.message);
-  }
-}
 
 export default api;

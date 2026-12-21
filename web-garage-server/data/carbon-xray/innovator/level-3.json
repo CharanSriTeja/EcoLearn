@@ -1,0 +1,23 @@
+{
+  "gameId": "carbon-xray",
+  "band": "innovator",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Scope 3 Deep Dive",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Track upstream raw-material and transport Scope 3 shares across all 3 products.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "productIds": [
+      "cx-steel-bottle",
+      "cx-smartphone",
+      "cx-cement-bag"
+    ]
+  }
+}

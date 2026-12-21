@@ -6,6 +6,7 @@ const TeacherSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   school: { type: String, required: true }, // <-- ADD THIS LINE
+  profilePicture: { type: String, default: '' },
   // Add any other fields you need, like 'classes', 'subject', etc.
 }, { timestamps: true });
 

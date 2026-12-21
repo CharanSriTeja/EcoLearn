@@ -1,0 +1,42 @@
+{
+  "skipToMain": "ప్రధాన విషయానికి వెళ్ళండి",
+  "accountLoading": "మీ ఖాతా లోడ్ అవుతోంది",
+  "nav": {
+    "primary": "ప్రధాన",
+    "mobile": "మొబైల్ నావిగేషన్",
+    "footer": "ఫుటర్",
+    "openMenu": "నావిగేషన్ మెనూ తెరవండి",
+    "closeMenu": "నావిగేషన్ మెనూ మూసివేయండి"
+  },
+  "alert": {
+    "dismiss": "సూచనను మూసివేయండి"
+  },
+  "button": {
+    "working": "పని చేస్తోంది"
+  },
+  "meter": {
+    "progress": "పురోగతి"
+  },
+  "dialog": {
+    "close": "డైలాగ్ మూసివేయండి"
+  },
+  "spinner": {
+    "loading": "లోడ్ అవుతోంది"
+  },
+  "tabs": {
+    "sections": "విభాగాలు"
+  },
+  "games": {
+    "meters": "మీటర్లు",
+    "ecoMatchItems": "అంశాలు",
+    "ecoMatchMatches": "జతలు",
+    "gardenSeasons": "రుతువును ఎంచుకోండి",
+    "gardenCrops": "నాటాల్సిన పంటను ఎంచుకోండి",
+    "gardenBeds": "3 బై 3 తోట మడులు",
+    "oceanSector": "సముద్ర శుభ్రత విభాగం",
+    "riverNodes": "నది కేంద్రాలు",
+    "smogToggleCurves": "కాలుష్య రేఖలను మార్చండి",
+    "smogChartLabel": "24 గంటల నమూనా కాలుష్య కారకాల గాఢత",
+    "foodWebGraph": "పర్యావరణ వ్యవస్థ ఆహార జాలం గ్రాఫ్"
+  }
+}

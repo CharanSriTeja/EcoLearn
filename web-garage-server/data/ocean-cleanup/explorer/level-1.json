@@ -1,0 +1,23 @@
+{
+  "gameId": "ocean-cleanup",
+  "band": "explorer",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Calm Coastal Cove",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Clear 6 floating items and check 4 coastal animals safely.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "trashCount": 6,
+    "lifeCount": 4,
+    "driftEnabled": false,
+    "capacityLimit": 0,
+    "oilSpillFocus": false
+  }
+}

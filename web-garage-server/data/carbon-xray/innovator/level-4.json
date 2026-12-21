@@ -1,0 +1,23 @@
+{
+  "gameId": "carbon-xray",
+  "band": "innovator",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Audit a Green Claim",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Verify which lifecycle hotspot dominates despite low downstream use.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "productIds": [
+      "cx-smartphone",
+      "cx-cement-bag",
+      "cx-steel-bottle"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "gameId": "ocean-cleanup",
+  "band": "explorer",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Moving Currents",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Ocean currents gently drift trash and marine life across the reef.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "trashCount": 8,
+    "lifeCount": 6,
+    "driftEnabled": true,
+    "capacityLimit": 0,
+    "oilSpillFocus": false
+  }
+}

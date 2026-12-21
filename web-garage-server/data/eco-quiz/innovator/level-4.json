@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "innovator",
+  "level": 4,
+  "reviewed": false,
+  "title": {
+    "en": "Level 4: Scenario Reasoning",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "10 scenario-focused questions requiring system cause-and-effect thinking.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      2,
+      3
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": true,
+    "requireMixedTopics": true,
+    "scenarioMode": true
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-innovator-l4-q1",
+      "text": {
+        "en": "Scenario: An electronics brand highlights 100% recycled outer cardboard while ignoring high cobalt mining emissions. What fallacy is this?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "Hidden trade-off emphasizing minor packaging over core lifecycle impact"
+        },
+        {
+          "en": "Certified Scope 3 completeness"
+        },
+        {
+          "en": "Full circular closed-loop auditing"
+        },
+        {
+          "en": "Grid decarbonization accounting"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Highlighting a minor attribute while concealing major upstream impacts is the hidden trade-off trap."
+      },
+      "topic": "sustainable-living",
+      "bands": [
+        "innovator"
+      ],
+      "difficulty": 3,
+      "reviewed": false
+    }
+  ]
+}

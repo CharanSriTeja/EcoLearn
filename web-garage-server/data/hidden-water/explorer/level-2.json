@@ -1,0 +1,22 @@
+{
+  "gameId": "hidden-water",
+  "band": "explorer",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: Crop Swaps",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Compare thirsty flooded paddy against low-water millets and pulses.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "itemCount": 3,
+    "rainfallMultiplier": 1,
+    "calorieMultiplier": 1,
+    "incomeMultiplier": 1
+  }
+}

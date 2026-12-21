@@ -1,0 +1,61 @@
+{
+  "gameId": "eco-quiz",
+  "band": "explorer",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: Applied Concepts",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "10 easy and medium questions across everyday topics.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "difficulties": [
+      1,
+      2
+    ],
+    "questionCount": 10,
+    "lives": 0,
+    "hintsAllowed": true,
+    "requireMixedTopics": false,
+    "scenarioMode": false
+  },
+  "draftQuestions": [
+    {
+      "id": "eq-explorer-l2-q1",
+      "text": {
+        "en": "Why should kitchen vegetable peels go into a compost bin instead of burning?",
+        "te": "TODO te",
+        "hi": "TODO hi"
+      },
+      "options": [
+        {
+          "en": "They turn into rich soil nutrients without smoke"
+        },
+        {
+          "en": "They become plastic"
+        },
+        {
+          "en": "They create acid rain"
+        },
+        {
+          "en": "They stop rainfall"
+        }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "en": "Composting recycles nutrients safely into soil and avoids air pollution."
+      },
+      "topic": "waste",
+      "bands": [
+        "explorer"
+      ],
+      "difficulty": 2,
+      "reviewed": false
+    }
+  ]
+}

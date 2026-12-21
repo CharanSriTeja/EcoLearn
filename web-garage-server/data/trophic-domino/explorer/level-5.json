@@ -1,0 +1,21 @@
+{
+  "gameId": "trophic-domino",
+  "band": "explorer",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Full Estuary (Single Intervention)",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Stabilize the complex web using ONLY 1 intervention!",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "webId": "td-estuary-innovator",
+    "nodeLimit": 10,
+    "maxInterventions": 1
+  }
+}

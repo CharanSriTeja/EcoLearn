@@ -1,0 +1,22 @@
+{
+  "gameId": "monsoon-aquifer",
+  "band": "innovator",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Dry Monsoon Years",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Weaker seasonal monsoons test groundwater reserves over 12 years.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "totalYears": 12,
+    "midGamePredictYear": 6,
+    "monsoonOffset": -0.1,
+    "extraDraw": 0
+  }
+}

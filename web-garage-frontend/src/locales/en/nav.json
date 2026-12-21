@@ -1,0 +1,36 @@
+{
+  "pageTitle": "{{title}} | EcoLearn",
+  "public": {
+    "login": "Login",
+    "logIn": "Log In",
+    "getStarted": "Get Started",
+    "backToDashboard": "Back to Dashboard"
+  },
+  "student": {
+    "dashboard": "Dashboard",
+    "tasks": "Tasks",
+    "study": "Study",
+    "challenges": "Challenges",
+    "leaderboard": "Leaderboard",
+    "ecoGuide": "EcoGuide",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "logout": "Logout"
+  },
+  "footer": {
+    "aboutUs": "About Us",
+    "contact": "Contact",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "copyright": "© {{year}} EcoLearn Platform. All rights reserved."
+  },
+  "language": {
+    "label": "Language",
+    "en": "EN",
+    "te": "TE",
+    "hi": "HI",
+    "enName": "English",
+    "teName": "Telugu",
+    "hiName": "Hindi"
+  }
+}

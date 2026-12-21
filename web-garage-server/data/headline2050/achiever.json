@@ -1,0 +1,752 @@
+[
+  {
+    "id": "ach-01",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🌾",
+    "reviewed": false,
+    "tags": ["water", "livelihoods"],
+    "text": { "en": "Borewells in a dry Telangana district are falling while water-heavy summer paddy keeps expanding." },
+    "choices": [
+      {
+        "id": "millet-procurement",
+        "label": { "en": "Support millets and pulses with guaranteed buying" },
+        "effects": { "carbon": 4, "livelihoods": 6, "water": 12, "trust": 5 },
+        "delayed": [{ "afterCards": 3, "effects": { "water": 6 } }],
+        "insight": { "en": "Millets need far less water than summer paddy while keeping farm incomes stable." }
+      },
+      {
+        "id": "extra-borewell-subsidy",
+        "label": { "en": "Subsidize deeper borewells for extra paddy" },
+        "effects": { "carbon": -5, "livelihoods": 8, "water": -14, "trust": 4 },
+        "delayed": [{ "afterCards": 3, "effects": { "water": -12, "livelihoods": -10, "trust": -6 } }],
+        "insight": { "en": "Short-term paddy expansion often collapses aquifers a few seasons later." }
+      }
+    ]
+  },
+  {
+    "id": "ach-02",
+    "band": "achiever",
+    "scale": "state",
+    "icon": "⚡",
+    "reviewed": false,
+    "tags": ["energy", "water"],
+    "text": { "en": "Free unmetered daytime farm power encourages pumps to run even after tanks overflow." },
+    "choices": [
+      {
+        "id": "solar-pump-feeders",
+        "label": { "en": "Deploy solar feeders and reward water saving" },
+        "effects": { "carbon": 8, "livelihoods": 6, "water": 10, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Solarized feeders plus buyback incentives protect both farmer income and groundwater." }
+      },
+      {
+        "id": "cut-power-abruptly",
+        "label": { "en": "Meter and charge full tariffs overnight" },
+        "effects": { "carbon": 4, "livelihoods": -12, "water": 8, "trust": -14 },
+        "delayed": [],
+        "insight": { "en": "Abrupt tariff hikes without support cause distress and public backlash." }
+      }
+    ]
+  },
+  {
+    "id": "ach-03",
+    "band": "achiever",
+    "scale": "state",
+    "icon": "☀️",
+    "reviewed": false,
+    "tags": ["energy", "biodiversity"],
+    "text": { "en": "A utility plans a huge solar park in Rayalaseema on shared village grazing land." },
+    "choices": [
+      {
+        "id": "agrivoltaic-lease",
+        "label": { "en": "Raise panels for sheep grazing and revenue" },
+        "effects": { "carbon": 10, "livelihoods": 7, "water": 2, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Agrivoltaics pair clean electricity with local grazing and fair land rent." }
+      },
+      {
+        "id": "fence-all-commons",
+        "label": { "en": "Fence off all commons without local jobs" },
+        "effects": { "carbon": 10, "livelihoods": -10, "water": -2, "trust": -12 },
+        "delayed": [],
+        "insight": { "en": "Taking grazing commons without sharing benefits erodes rural trust." }
+      }
+    ]
+  },
+  {
+    "id": "ach-04",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🦆",
+    "reviewed": false,
+    "tags": ["water", "biodiversity"],
+    "text": { "en": "Lake-bed wetlands near a growing city face encroachment from apartment layouts." },
+    "choices": [
+      {
+        "id": "demarcate-buffer",
+        "label": { "en": "Protect full tank level and buffer parks" },
+        "effects": { "carbon": 4, "livelihoods": 2, "water": 12, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Protecting lake buffers preserves natural flood sponges and bird habitats." }
+      },
+      {
+        "id": "regularize-encroachment",
+        "label": { "en": "Allow lake-bed building for quick fees" },
+        "effects": { "carbon": -5, "livelihoods": 6, "water": -14, "trust": -6 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -10, "livelihoods": -8, "trust": -10 } }],
+        "insight": { "en": "Building on lake beds triggers severe urban floods during cloudbursts." }
+      }
+    ]
+  },
+  {
+    "id": "ach-05",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "💧",
+    "reviewed": false,
+    "tags": ["water"],
+    "text": { "en": "Horticulture farmers in coastal Andhra lose water to evaporation in open flood channels." },
+    "choices": [
+      {
+        "id": "drip-subsidy",
+        "label": { "en": "Fund micro-drip kits with local service centers" },
+        "effects": { "carbon": 4, "livelihoods": 8, "water": 12, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Drip irrigation paired with repair access saves water and raises crop yields." }
+      },
+      {
+        "id": "open-flood-canals",
+        "label": { "en": "Keep unlined flood irrigation as usual" },
+        "effects": { "carbon": -3, "livelihoods": 0, "water": -10, "trust": -3 },
+        "delayed": [],
+        "insight": { "en": "Unlined flood watering loses large shares of water to seepage and heat." }
+      }
+    ]
+  },
+  {
+    "id": "ach-06",
+    "band": "achiever",
+    "scale": "state",
+    "icon": "⛏️",
+    "reviewed": false,
+    "tags": ["energy", "livelihoods"],
+    "text": { "en": "Older coal mines in northern Telangana face falling demand as solar grows cheaper." },
+    "choices": [
+      {
+        "id": "just-transition",
+        "label": { "en": "Retrain workers for solar and mine restoration" },
+        "effects": { "carbon": 9, "livelihoods": 6, "water": 5, "trust": 9 },
+        "delayed": [],
+        "insight": { "en": "Planned retraining protects mining families as power shifts to renewables." }
+      },
+      {
+        "id": "extend-old-mines",
+        "label": { "en": "Subsidize loss-making mines and delay transition" },
+        "effects": { "carbon": -10, "livelihoods": 4, "water": -6, "trust": -4 },
+        "delayed": [{ "afterCards": 3, "effects": { "livelihoods": -8, "trust": -6 } }],
+        "insight": { "en": "Delaying transition leaves workers unprepared when uneconomic plants shut." }
+      }
+    ]
+  },
+  {
+    "id": "ach-07",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🏭",
+    "reviewed": false,
+    "tags": ["pollution", "water"],
+    "text": { "en": "Pharma and dyeing units near a river discharge poorly treated effluent at night." },
+    "choices": [
+      {
+        "id": "cetp-sensors",
+        "label": { "en": "Mandate zero-liquid discharge and live sensors" },
+        "effects": { "carbon": 2, "livelihoods": 2, "water": 13, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Continuous effluent monitoring and water recycling protect rivers without closing factories." }
+      },
+      {
+        "id": "weak-fines",
+        "label": { "en": "Charge tiny fines and skip inspections" },
+        "effects": { "carbon": -2, "livelihoods": 5, "water": -14, "trust": -10 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -8, "trust": -8 } }],
+        "insight": { "en": "Token fines let factories treat pollution as a cheap business fee." }
+      }
+    ]
+  },
+  {
+    "id": "ach-08",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🔥",
+    "reviewed": false,
+    "tags": ["waste", "pollution"],
+    "text": { "en": "After harvest, farmers burn crop residue because hiring balers costs extra." },
+    "choices": [
+      {
+        "id": "biomass-balers",
+        "label": { "en": "Provide village balers to sell straw pellets" },
+        "effects": { "carbon": 8, "livelihoods": 7, "water": 2, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Paying for baled crop residue turns smoke into extra rural income." }
+      },
+      {
+        "id": "police-fines-only",
+        "label": { "en": "Fine farmers without supplying baling machines" },
+        "effects": { "carbon": 2, "livelihoods": -8, "water": 0, "trust": -12 },
+        "delayed": [],
+        "insight": { "en": "Punishing farmers without affordable machinery breeds resentment." }
+      }
+    ]
+  },
+  {
+    "id": "ach-09",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🌴",
+    "reviewed": false,
+    "tags": ["biodiversity", "climate"],
+    "text": { "en": "Coastal Andhra aquaculture ponds are expanding into mangrove mudflats." },
+    "choices": [
+      {
+        "id": "mangrove-buffer",
+        "label": { "en": "Restore coastal mangroves as cyclone shields" },
+        "effects": { "carbon": 8, "livelihoods": 4, "water": 10, "trust": 7 },
+        "delayed": [{ "afterCards": 3, "effects": { "livelihoods": 6, "water": 6 } }],
+        "insight": { "en": "Mangroves buffer storm surges and act as nurseries for coastal fisheries." }
+      },
+      {
+        "id": "clear-mangroves",
+        "label": { "en": "Clear mangroves for high-density shrimp ponds" },
+        "effects": { "carbon": -8, "livelihoods": 8, "water": -10, "trust": -4 },
+        "delayed": [{ "afterCards": 3, "effects": { "livelihoods": -10, "water": -10, "trust": -6 } }],
+        "insight": { "en": "Removing mangroves leaves coasts exposed to cyclones and salinity." }
+      }
+    ]
+  },
+  {
+    "id": "ach-10",
+    "band": "achiever",
+    "scale": "city",
+    "icon": "🚇",
+    "reviewed": false,
+    "tags": ["transport", "climate"],
+    "text": { "en": "IT corridor traffic in a metro city crawls for hours. Commuters demand relief." },
+    "choices": [
+      {
+        "id": "feeder-buses-metro",
+        "label": { "en": "Expand metro feeder buses and bus lanes" },
+        "effects": { "carbon": 10, "livelihoods": 6, "water": 0, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Reliable last-mile feeders shift thousands of solo riders onto public transit." }
+      },
+      {
+        "id": "build-flyovers",
+        "label": { "en": "Build multi-tier car flyovers over junctions" },
+        "effects": { "carbon": -9, "livelihoods": 3, "water": -4, "trust": -2 },
+        "delayed": [{ "afterCards": 2, "effects": { "carbon": -6, "trust": -6 } }],
+        "insight": { "en": "Flyovers often just move bottlenecks to the next signal while adding cars." }
+      }
+    ]
+  },
+  {
+    "id": "ach-11",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🧱",
+    "reviewed": false,
+    "tags": ["climate", "pollution"],
+    "text": { "en": "Local brick kilns use fertile topsoil and coal, leaving smoky pits across villages." },
+    "choices": [
+      {
+        "id": "flyash-blocks",
+        "label": { "en": "Shift kilns to fly-ash and zigzag tech" },
+        "effects": { "carbon": 7, "livelihoods": 5, "water": 4, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Fly-ash blocks save fertile topsoil and reuse thermal plant waste." }
+      },
+      {
+        "id": "unregulated-kilns",
+        "label": { "en": "Allow open topsoil digging without upgrades" },
+        "effects": { "carbon": -8, "livelihoods": 4, "water": -6, "trust": -6 },
+        "delayed": [{ "afterCards": 2, "effects": { "livelihoods": -5, "water": -4 } }],
+        "insight": { "en": "Stripping topsoil ruins farmland and worsens rural air pollution." }
+      }
+    ]
+  },
+  {
+    "id": "ach-12",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "☀️",
+    "reviewed": false,
+    "tags": ["climate", "energy"],
+    "text": { "en": "Extreme May heatwaves hit outdoor construction and gig workers across the district." },
+    "choices": [
+      {
+        "id": "heat-action-plan",
+        "label": { "en": "Shift work hours and fund cool shelters" },
+        "effects": { "carbon": 2, "livelihoods": 7, "water": 4, "trust": 10 },
+        "delayed": [],
+        "insight": { "en": "Heat action plans with shaded rest and shifted hours save lives and earnings." }
+      },
+      {
+        "id": "midday-quotas",
+        "label": { "en": "Keep strict midday deadlines to finish fast" },
+        "effects": { "carbon": -2, "livelihoods": -8, "water": -3, "trust": -12 },
+        "delayed": [],
+        "insight": { "en": "Forcing midday labor in heatwaves causes heatstroke and lost workdays." }
+      }
+    ]
+  },
+  {
+    "id": "ach-13",
+    "band": "achiever",
+    "scale": "state",
+    "icon": "🌊",
+    "reviewed": false,
+    "tags": ["water"],
+    "text": { "en": "Old irrigation tanks across Telangana need desilting before monsoon rains arrive." },
+    "choices": [
+      {
+        "id": "restore-tank-chains",
+        "label": { "en": "Desilt linked village tanks with local labor" },
+        "effects": { "carbon": 3, "livelihoods": 8, "water": 13, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Restored tank chains store floodwater locally and provide fertile silt for farms." }
+      },
+      {
+        "id": "skip-tank-repair",
+        "label": { "en": "Skip tank repairs and rely on distant pumps" },
+        "effects": { "carbon": -6, "livelihoods": -3, "water": -10, "trust": -5 },
+        "delayed": [],
+        "insight": { "en": "Pumping water uphill uses huge electricity compared to local rain storage." }
+      }
+    ]
+  },
+  {
+    "id": "ach-14",
+    "band": "achiever",
+    "scale": "city",
+    "icon": "🗑️",
+    "reviewed": false,
+    "tags": ["waste", "pollution"],
+    "text": { "en": "A towering city landfill catches fire every summer, sending smoke over nearby schools." },
+    "choices": [
+      {
+        "id": "biomining-compost",
+        "label": { "en": "Biomine legacy dump and enforce ward composting" },
+        "effects": { "carbon": 8, "livelihoods": 5, "water": 8, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Decentralized composting stops fresh methane buildup and shrinks dumps." }
+      },
+      {
+        "id": "new-dump-site",
+        "label": { "en": "Truck mixed trash to a rural village" },
+        "effects": { "carbon": -6, "livelihoods": -4, "water": -9, "trust": -11 },
+        "delayed": [{ "afterCards": 2, "effects": { "trust": -8 } }],
+        "insight": { "en": "Dumping unsorted trash on rural neighbors spreads groundwater pollution and protests." }
+      }
+    ]
+  },
+  {
+    "id": "ach-15",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🧺",
+    "reviewed": false,
+    "tags": ["waste", "sustainable-living"],
+    "text": { "en": "Rythu Bazaars see mountains of thin plastic carry bags every Sunday." },
+    "choices": [
+      {
+        "id": "reusable-bag-deposit",
+        "label": { "en": "Start refundable cloth bag kiosks at gates" },
+        "effects": { "carbon": 5, "livelihoods": 6, "water": 5, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Deposit-return cloth bags work smoothly for shoppers who forget bags at home." }
+      },
+      {
+        "id": "oxodegradable-claim",
+        "label": { "en": "Switch to thin 'degradable' plastic bags" },
+        "effects": { "carbon": -4, "livelihoods": 2, "water": -6, "trust": -3 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -6 } }],
+        "insight": { "en": "Many 'degradable' plastics merely fragment into persistent microplastics." }
+      }
+    ]
+  },
+  {
+    "id": "ach-16",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🐘",
+    "reviewed": false,
+    "tags": ["biodiversity", "livelihoods"],
+    "text": { "en": "Elephants and wild boars raid forest-edge crops after forest corridors narrow." },
+    "choices": [
+      {
+        "id": "corridor-and-insurance",
+        "label": { "en": "Restore wildlife corridors and fast crop compensation" },
+        "effects": { "carbon": 4, "livelihoods": 5, "water": 6, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Safe corridors plus timely crop insurance lower human-wildlife conflict." }
+      },
+      {
+        "id": "live-wire-fences",
+        "label": { "en": "Allow illegal high-voltage farm fencing" },
+        "effects": { "carbon": 0, "livelihoods": 3, "water": -6, "trust": -10 },
+        "delayed": [{ "afterCards": 2, "effects": { "trust": -6 } }],
+        "insight": { "en": "Lethal electric fences injure wildlife and pose severe danger to villagers." }
+      }
+    ]
+  },
+  {
+    "id": "ach-17",
+    "band": "achiever",
+    "scale": "city",
+    "icon": "🏢",
+    "reviewed": false,
+    "tags": ["energy", "climate"],
+    "text": { "en": "Glass-facade office towers trap intense sunlight, forcing chillers to run at full blast." },
+    "choices": [
+      {
+        "id": "shading-code",
+        "label": { "en": "Require external shading and cool building codes" },
+        "effects": { "carbon": 9, "livelihoods": 4, "water": 3, "trust": 5 },
+        "delayed": [],
+        "insight": { "en": "External shading and ventilation cut cooling electricity dramatically." }
+      },
+      {
+        "id": "all-glass-towers",
+        "label": { "en": "Approve unshaded glass towers to look modern" },
+        "effects": { "carbon": -9, "livelihoods": 4, "water": -4, "trust": -2 },
+        "delayed": [{ "afterCards": 2, "effects": { "carbon": -5 } }],
+        "insight": { "en": "All-glass boxes in tropical cities act like greenhouses and spike peak power demand." }
+      }
+    ]
+  },
+  {
+    "id": "ach-18",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🏖️",
+    "reviewed": false,
+    "tags": ["water", "biodiversity"],
+    "text": { "en": "Illegal sand mining on a dry riverbed threatens village drinking-water wells." },
+    "choices": [
+      {
+        "id": "regulated-m-sand",
+        "label": { "en": "Enforce river limits and promote manufactured sand" },
+        "effects": { "carbon": 2, "livelihoods": 4, "water": 12, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Quarry-crushed M-sand supplies builders while keeping riverbed aquifers intact." }
+      },
+      {
+        "id": "unchecked-dredging",
+        "label": { "en": "Permit round-the-clock riverbed sand dredging" },
+        "effects": { "carbon": -3, "livelihoods": 6, "water": -14, "trust": -10 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -10, "livelihoods": -8 } }],
+        "insight": { "en": "Stripping riverbed sand causes wells along banks to collapse and dry out." }
+      }
+    ]
+  },
+  {
+    "id": "ach-19",
+    "band": "achiever",
+    "scale": "city",
+    "icon": "♻️",
+    "reviewed": false,
+    "tags": ["waste", "livelihoods"],
+    "text": { "en": "Informal waste pickers recover most recyclables yet lack safety gear or fair sorting sheds." },
+    "choices": [
+      {
+        "id": "integrate-pickers",
+        "label": { "en": "Register waste pickers with sheds and IDs" },
+        "effects": { "carbon": 6, "livelihoods": 10, "water": 4, "trust": 9 },
+        "delayed": [],
+        "insight": { "en": "Supporting informal recyclers boosts recovery rates and improves worker dignity." }
+      },
+      {
+        "id": "private-burn-plant",
+        "label": { "en": "Bar pickers and burn mixed city trash" },
+        "effects": { "carbon": -8, "livelihoods": -10, "water": -4, "trust": -10 },
+        "delayed": [],
+        "insight": { "en": "Burning mixed wet waste produces low energy, toxic ash, and destroys livelihoods." }
+      }
+    ]
+  },
+  {
+    "id": "ach-20",
+    "band": "achiever",
+    "scale": "state",
+    "icon": "🌬️",
+    "reviewed": false,
+    "tags": ["energy", "climate"],
+    "text": { "en": "Windy ridge corridors have strong clean energy potential, near old forest paths." },
+    "choices": [
+      {
+        "id": "low-impact-wind",
+        "label": { "en": "Site turbines along degraded ridges with bird radar" },
+        "effects": { "carbon": 10, "livelihoods": 5, "water": 2, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Smart siting harvests wind energy while avoiding sensitive forest habitats." }
+      },
+      {
+        "id": "clear-ridge-forest",
+        "label": { "en": "Clear mature ridge trees for wide access roads" },
+        "effects": { "carbon": 4, "livelihoods": 3, "water": -8, "trust": -9 },
+        "delayed": [],
+        "insight": { "en": "Destroying mature forests for energy roads undercuts biodiversity and watershed health." }
+      }
+    ]
+  },
+  {
+    "id": "ach-21",
+    "band": "achiever",
+    "scale": "city",
+    "icon": "🚿",
+    "reviewed": false,
+    "tags": ["water"],
+    "text": { "en": "City apartment complexes pump groundwater daily while discharging untreated greywater to drains." },
+    "choices": [
+      {
+        "id": "stp-reuse",
+        "label": { "en": "Mandate local wastewater treatment for flush reuse" },
+        "effects": { "carbon": 3, "livelihoods": 3, "water": 13, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Reusing treated greywater for landscaping and flushing slashes freshwater demand." }
+      },
+      {
+        "id": "tanker-reliance",
+        "label": { "en": "Let complexes buy rural water tankers indefinitely" },
+        "effects": { "carbon": -6, "livelihoods": -2, "water": -12, "trust": -6 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -8, "trust": -5 } }],
+        "insight": { "en": "Diesel water tankers drain surrounding villages and clog city roads." }
+      }
+    ]
+  },
+  {
+    "id": "ach-22",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🧪",
+    "reviewed": false,
+    "tags": ["pollution", "biodiversity"],
+    "text": { "en": "Excess urea fertilizer boosts green growth quickly but turns lake water thick with algae." },
+    "choices": [
+      {
+        "id": "soil-health-cards",
+        "label": { "en": "Test soil and subsidize bio-compost blends" },
+        "effects": { "carbon": 5, "livelihoods": 6, "water": 10, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Soil testing prevents wasted fertilizer money and keeps lakes clear." }
+      },
+      {
+        "id": "double-urea",
+        "label": { "en": "Push extra subsidized urea bags every season" },
+        "effects": { "carbon": -6, "livelihoods": 4, "water": -12, "trust": -3 },
+        "delayed": [{ "afterCards": 3, "effects": { "water": -8, "livelihoods": -6 } }],
+        "insight": { "en": "Fertilizer runoff chokes lakes with algal blooms and kills fish." }
+      }
+    ]
+  },
+  {
+    "id": "ach-23",
+    "band": "achiever",
+    "scale": "city",
+    "icon": "🛵",
+    "reviewed": false,
+    "tags": ["transport", "energy"],
+    "text": { "en": "Delivery riders spend half their earnings on petrol two-wheelers." },
+    "choices": [
+      {
+        "id": "battery-swap-network",
+        "label": { "en": "Support affordable EV battery-swap stations" },
+        "effects": { "carbon": 9, "livelihoods": 8, "water": 0, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Fast battery swaps cut rider fuel costs and urban tailpipe smog." }
+      },
+      {
+        "id": "ban-petrol-bikes",
+        "label": { "en": "Ban petrol delivery bikes without EV loans" },
+        "effects": { "carbon": 6, "livelihoods": -14, "water": 0, "trust": -12 },
+        "delayed": [],
+        "insight": { "en": "Banning vehicles before financing exists locks workers out of income." }
+      }
+    ]
+  },
+  {
+    "id": "ach-24",
+    "band": "achiever",
+    "scale": "state",
+    "icon": "❄️",
+    "reviewed": false,
+    "tags": ["food", "energy"],
+    "text": { "en": "Tomato and mango harvests spoil in hot mandis before reaching buyers." },
+    "choices": [
+      {
+        "id": "solar-cold-storage",
+        "label": { "en": "Build solar cold-storage rooms at rural mandis" },
+        "effects": { "carbon": 6, "livelihoods": 10, "water": 3, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Solar cold rooms cut food spoilage and raise farmer bargaining power." }
+      },
+      {
+        "id": "diesel-cold-vans",
+        "label": { "en": "Skip local storage and haul unchilled loads" },
+        "effects": { "carbon": -5, "livelihoods": -8, "water": -2, "trust": -4 },
+        "delayed": [],
+        "insight": { "en": "Spoiled produce wastes all the water and fertilizer used to grow it." }
+      }
+    ]
+  },
+  {
+    "id": "ach-25",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🪵",
+    "reviewed": false,
+    "tags": ["biodiversity", "climate"],
+    "text": { "en": "A highway widening project threatens hundreds of 80-year-old roadside banyan trees." },
+    "choices": [
+      {
+        "id": "median-alignment",
+        "label": { "en": "Split lanes around mature banyans and transplant" },
+        "effects": { "carbon": 5, "livelihoods": 3, "water": 4, "trust": 10 },
+        "delayed": [],
+        "insight": { "en": "Old trees store far more carbon and cool roads better than tiny saplings." }
+      },
+      {
+        "id": "fell-all-banyans",
+        "label": { "en": "Fell all old trees and promise saplings" },
+        "effects": { "carbon": -7, "livelihoods": 2, "water": -4, "trust": -12 },
+        "delayed": [],
+        "insight": { "en": "Replacing mature canopy with saplings takes decades and loses public trust." }
+      }
+    ]
+  },
+  {
+    "id": "ach-26",
+    "band": "achiever",
+    "scale": "city",
+    "icon": "🌧️",
+    "reviewed": false,
+    "tags": ["water", "climate"],
+    "text": { "en": "Urban stormwater nalas are narrowed by concrete retaining walls and debris." },
+    "choices": [
+      {
+        "id": "sponge-parks",
+        "label": { "en": "Widen nalas with vegetated flood-retention parks" },
+        "effects": { "carbon": 4, "livelihoods": 4, "water": 12, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Sponge parks absorb sudden downpours and provide green recreation year-round." }
+      },
+      {
+        "id": "narrow-box-drains",
+        "label": { "en": "Cover nalas with narrow concrete road slabs" },
+        "effects": { "carbon": -4, "livelihoods": 3, "water": -11, "trust": -6 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -8, "trust": -6 } }],
+        "insight": { "en": "Covering drains traps debris and causes flash floods over roads." }
+      }
+    ]
+  },
+  {
+    "id": "ach-27",
+    "band": "achiever",
+    "scale": "state",
+    "icon": "🧵",
+    "reviewed": false,
+    "tags": ["water", "livelihoods"],
+    "text": { "en": "Handloom weavers want eco-friendly markets but synthetic chemical dyes pollute village streams." },
+    "choices": [
+      {
+        "id": "natural-dye-cluster",
+        "label": { "en": "Fund natural-dye hubs and water recycling" },
+        "effects": { "carbon": 5, "livelihoods": 9, "water": 9, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Clean dyeing clusters protect streams and command premium prices for weavers." }
+      },
+      {
+        "id": "unchecked-dye-vats",
+        "label": { "en": "Dump cheap synthetic dye water into canals" },
+        "effects": { "carbon": -3, "livelihoods": 4, "water": -13, "trust": -8 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -6, "livelihoods": -6 } }],
+        "insight": { "en": "Dye effluent poisons downstream irrigation water and soil." }
+      }
+    ]
+  },
+  {
+    "id": "ach-28",
+    "band": "achiever",
+    "scale": "state",
+    "icon": "🚌",
+    "reviewed": false,
+    "tags": ["transport", "energy"],
+    "text": { "en": "State RTC bus depots run aging diesel fleets across district highways." },
+    "choices": [
+      {
+        "id": "solar-depot-ebus",
+        "label": { "en": "Electrify intercity buses with solar depot chargers" },
+        "effects": { "carbon": 11, "livelihoods": 5, "water": 1, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Solar-charged electric buses lower operating costs per kilometer and cut soot." }
+      },
+      {
+        "id": "cut-bus-routes",
+        "label": { "en": "Shrink rural bus routes to cut diesel bills" },
+        "effects": { "carbon": -5, "livelihoods": -9, "water": 0, "trust": -10 },
+        "delayed": [],
+        "insight": { "en": "Cutting rural buses isolates villages and pushes people onto private vehicles." }
+      }
+    ]
+  },
+  {
+    "id": "ach-29",
+    "band": "achiever",
+    "scale": "district",
+    "icon": "🏥",
+    "reviewed": false,
+    "tags": ["pollution", "waste"],
+    "text": { "en": "Small clinics in town lack reliable pickups for syringes and medical waste." },
+    "choices": [
+      {
+        "id": "shared-biomedical-van",
+        "label": { "en": "Create shared biomedical pickup and autoclave treatment" },
+        "effects": { "carbon": 3, "livelihoods": 4, "water": 10, "trust": 9 },
+        "delayed": [],
+        "insight": { "en": "Shared biomedical routing prevents infectious waste from entering municipal dumps." }
+      },
+      {
+        "id": "mix-with-municipal",
+        "label": { "en": "Let clinics bag medical waste with regular trash" },
+        "effects": { "carbon": -2, "livelihoods": -3, "water": -11, "trust": -12 },
+        "delayed": [],
+        "insight": { "en": "Mixing biomedical waste endangers sanitation workers and local water." }
+      }
+    ]
+  },
+  {
+    "id": "ach-30",
+    "band": "achiever",
+    "scale": "state",
+    "icon": "📊",
+    "reviewed": false,
+    "tags": ["sustainable-living", "climate"],
+    "text": { "en": "District water and air sensors exist, but residents cannot see local data." },
+    "choices": [
+      {
+        "id": "public-alerts",
+        "label": { "en": "Publish live local air and groundwater alerts" },
+        "effects": { "carbon": 3, "livelihoods": 3, "water": 5, "trust": 12 },
+        "delayed": [],
+        "insight": { "en": "Open environmental data helps communities act early and builds trust." }
+      },
+      {
+        "id": "hide-readings",
+        "label": { "en": "Keep poor pollution readings internal only" },
+        "effects": { "carbon": -2, "livelihoods": 0, "water": -3, "trust": -13 },
+        "delayed": [],
+        "insight": { "en": "Hiding pollution data erodes public confidence and delays health action." }
+      }
+    ]
+  }
+]

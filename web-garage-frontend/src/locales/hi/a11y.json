@@ -1,0 +1,42 @@
+{
+  "skipToMain": "मुख्य सामग्री पर जाएं",
+  "accountLoading": "आपका खाता लोड हो रहा है",
+  "nav": {
+    "primary": "मुख्य",
+    "mobile": "मोबाइल नेविगेशन",
+    "footer": "फ़ुटर",
+    "openMenu": "नेविगेशन मेन्यू खोलें",
+    "closeMenu": "नेविगेशन मेन्यू बंद करें"
+  },
+  "alert": {
+    "dismiss": "अलर्ट बंद करें"
+  },
+  "button": {
+    "working": "कार्य जारी है"
+  },
+  "meter": {
+    "progress": "प्रगति"
+  },
+  "dialog": {
+    "close": "डायलॉग बंद करें"
+  },
+  "spinner": {
+    "loading": "लोड हो रहा है"
+  },
+  "tabs": {
+    "sections": "अनुभाग"
+  },
+  "games": {
+    "meters": "मीटर",
+    "ecoMatchItems": "वस्तुएँ",
+    "ecoMatchMatches": "जोड़ियाँ",
+    "gardenSeasons": "मौसम चुनें",
+    "gardenCrops": "लगाने के लिए फसल चुनें",
+    "gardenBeds": "3 गुणा 3 बगीचे की क्यारियाँ",
+    "oceanSector": "समुद्र सफाई क्षेत्र",
+    "riverNodes": "नदी केंद्र",
+    "smogToggleCurves": "प्रदूषण रेखाएँ बदलें",
+    "smogChartLabel": "24 घंटे के प्रदूषण स्तर का उदाहरणात्मक चार्ट",
+    "foodWebGraph": "पारिस्थितिकी तंत्र खाद्य जाल ग्राफ़"
+  }
+}

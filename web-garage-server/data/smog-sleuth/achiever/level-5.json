@@ -1,0 +1,24 @@
+{
+  "gameId": "smog-sleuth",
+  "band": "achiever",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Overlapping Sources & Fixes",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Resolve 3 varied regional pollution episodes and match targeted controls.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseCount": 3
+  },
+  "scenarioIds": [
+    "smog-winter-biomass",
+    "smog-so2-industrial",
+    "smog-traffic-ozone"
+  ]
+}

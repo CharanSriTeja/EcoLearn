@@ -1,0 +1,171 @@
+[
+  {
+    "id": "td-wetland-explorer",
+    "band": "explorer",
+    "reviewed": false,
+    "title": {
+      "en": "Village Lake Food Web",
+      "te": "గ్రామ చెరువు ఆహార వలయం",
+      "hi": "गाँव की झील का खाद्य जाल"
+    },
+    "shock": {
+      "speciesId": "small_fish",
+      "deltaPct": -60,
+      "description": {
+        "en": "Excess soap & runoff cuts Small Fish population sharply!",
+        "te": "సబ్బు మరియు వ్యర్థాల నీరు చిన్న చేపల సంఖ్యను తగ్గించింది!",
+        "hi": "साबुन और गंदे बहाव से छोटी मछलियों की संख्या तेजी से घट गई!"
+      }
+    },
+    "species": [
+      { "id": "algae", "name": { "en": "Lake Algae", "te": "ఆల్గే", "hi": "शैवाल" }, "icon": "🟢", "pop": 65, "x": 50, "y": 82 },
+      { "id": "zooplankton", "name": { "en": "Water Fleas", "te": "సూక్ష్మజీవులు", "hi": "जूप्लैंकटन" }, "icon": "🦐", "pop": 60, "x": 25, "y": 56 },
+      { "id": "reed_snail", "name": { "en": "Pond Snails", "te": "చెరువు నత్తలు", "hi": "तालाब घोंघे" }, "icon": "🐌", "pop": 55, "x": 75, "y": 56 },
+      { "id": "small_fish", "name": { "en": "Small Fish", "te": "చిన్న చేపలు", "hi": "छोटी मछलियाँ" }, "icon": "🐟", "pop": 60, "x": 38, "y": 32 },
+      { "id": "kingfisher", "name": { "en": "Kingfisher", "te": "కింగ్‌ఫిషర్", "hi": "किंगफ़िशर" }, "icon": "🐦", "pop": 50, "x": 22, "y": 12 },
+      { "id": "heron", "name": { "en": "Pond Heron", "te": "కొంగ", "hi": "बगुला" }, "icon": "🦢", "pop": 50, "x": 72, "y": 14 }
+    ],
+    "edges": [
+      { "from": "algae", "to": "zooplankton" },
+      { "from": "algae", "to": "reed_snail" },
+      { "from": "zooplankton", "to": "small_fish" },
+      { "from": "reed_snail", "to": "heron" },
+      { "from": "small_fish", "to": "kingfisher" },
+      { "from": "small_fish", "to": "heron" }
+    ],
+    "interventions": [
+      {
+        "id": "stop-detergent",
+        "label": { "en": "Divert Laundry Drain", "te": "లాండ్రీ కాలువ మళ్లించు", "hi": "कपड़े धोने का नाला मोड़ें" },
+        "effects": { "small_fish": 28, "algae": -12, "zooplankton": 10 }
+      },
+      {
+        "id": "reed-buffer",
+        "label": { "en": "Plant Reed Bank", "te": "రెల్లు మొక్కలు నాటండి", "hi": "नदी किनारे सरकंडे लगाएं" },
+        "effects": { "algae": -15, "reed_snail": 12, "kingfisher": 10, "heron": 8 }
+      },
+      {
+        "id": "chemical-kill",
+        "label": { "en": "Spray Algicide", "te": "రసాయన స్ప్రే వాడు", "hi": "शैवालनाशी रसायन छिड़कें" },
+        "effects": { "algae": -40, "zooplankton": -25, "reed_snail": -20, "small_fish": -15 }
+      }
+    ]
+  },
+  {
+    "id": "td-deccan-achiever",
+    "band": "achiever",
+    "reviewed": false,
+    "title": {
+      "en": "Deccan Scrub & Wetland Web",
+      "te": "దక్కన్ మైదాన ఆహార వలయం",
+      "hi": "दक्कन घासभूमि खाद्य जाल"
+    },
+    "shock": {
+      "speciesId": "owls",
+      "deltaPct": -55,
+      "description": {
+        "en": "Secondary poisoning from rodenticides reduces Owls & Raptors!",
+        "te": "ఎలుకల మందు వల్ల గుడ్లగూబలు తీవ్రంగా తగ్గాయి!",
+        "hi": "चूहे मारने की दवा से उल्लुओं की संख्या तेजी से गिर गई!"
+      }
+    },
+    "species": [
+      { "id": "grasses", "name": { "en": "Native Grass", "te": "స్థానిక గడ్డి", "hi": "देशी घास" }, "icon": "🌾", "pop": 68, "x": 50, "y": 84 },
+      { "id": "insects", "name": { "en": "Grasshoppers", "te": "మిడతలు", "hi": "टिड्डे" }, "icon": "🦗", "pop": 58, "x": 22, "y": 60 },
+      { "id": "rodents", "name": { "en": "Field Mice", "te": "పొలం ఎలుకలు", "hi": "खेत के चूहे" }, "icon": "🐭", "pop": 52, "x": 76, "y": 60 },
+      { "id": "frogs", "name": { "en": "Field Frogs", "te": "కప్పలు", "hi": "मेंढक" }, "icon": "🐸", "pop": 54, "x": 20, "y": 36 },
+      { "id": "lizards", "name": { "en": "Garden Lizards", "te": "తొండలు", "hi": "गिरगिट" }, "icon": "🦎", "pop": 54, "x": 48, "y": 42 },
+      { "id": "snakes", "name": { "en": "Rat Snakes", "te": "జెర్రిపోతులు", "hi": "धामन सांप" }, "icon": "🐍", "pop": 50, "x": 76, "y": 34 },
+      { "id": "owls", "name": { "en": "Barn Owls", "te": "గుడ్లగూబలు", "hi": "उल्लू" }, "icon": "🦉", "pop": 50, "x": 56, "y": 14 },
+      { "id": "bees", "name": { "en": "Pollinators", "te": "పరాగ సంపర్కాలు", "hi": "परागणकर्ता" }, "icon": "🐝", "pop": 60, "x": 36, "y": 16 }
+    ],
+    "edges": [
+      { "from": "grasses", "to": "insects" },
+      { "from": "grasses", "to": "rodents" },
+      { "from": "grasses", "to": "bees" },
+      { "from": "insects", "to": "frogs" },
+      { "from": "insects", "to": "lizards" },
+      { "from": "rodents", "to": "snakes" },
+      { "from": "rodents", "to": "owls" },
+      { "from": "frogs", "to": "snakes" }
+    ],
+    "interventions": [
+      {
+        "id": "owl-perches",
+        "label": { "en": "Ban Toxic Bait & Add Perches", "te": "విషపు ఎరలు ఆపి గూళ్లు ఏర్పాటు చేయి", "hi": "जहरीला चारा रोकें और मचान लगाएं" },
+        "effects": { "owls": 30, "snakes": 12, "rodents": -18, "grasses": 10 }
+      },
+      {
+        "id": "hedgerow",
+        "label": { "en": "Restore Flowering Bunds", "te": "పూల గట్లు పెంచండి", "hi": "खेत की मेड़ों पर फूल लगाएं" },
+        "effects": { "bees": 20, "grasses": 12, "frogs": 12, "insects": 8 }
+      },
+      {
+        "id": "broad-pesticide",
+        "label": { "en": "Broad Insecticide Fogging", "te": "విస్తృత క్రిమిసంహారకం", "hi": "व्यापक कीटनाशक छिड़काव" },
+        "effects": { "insects": -35, "bees": -30, "frogs": -20, "lizards": -20 }
+      }
+    ]
+  },
+  {
+    "id": "td-estuary-innovator",
+    "band": "innovator",
+    "reviewed": false,
+    "title": {
+      "en": "Estuarine Mangrove Web",
+      "te": "నదీ ముఖద్వార మడ ఆహార వలయం",
+      "hi": "नदी मुहाना मैंग्रोव खाद्य जाल"
+    },
+    "shock": {
+      "speciesId": "mangroves",
+      "deltaPct": -50,
+      "description": {
+        "en": "Coastal clearing & blocked tidal creeks cut Mangrove cover!",
+        "te": "తీర నరికివేత వల్ల మడ అడవులు సగం తగ్గాయి!",
+        "hi": "तटीय कटाई से मैंग्रोव आवरण आधा घट गया!"
+      }
+    },
+    "species": [
+      { "id": "mangroves", "name": { "en": "Mangroves", "te": "మడ చెట్లు", "hi": "मैंग्रोव" }, "icon": "🌿", "pop": 66, "x": 50, "y": 84 },
+      { "id": "phytoplankton", "name": { "en": "Phytoplankton", "te": "ఫైటోప్లాంక్టన్", "hi": "पादप प्लवक" }, "icon": "🦠", "pop": 64, "x": 20, "y": 76 },
+      { "id": "detritus_crabs", "name": { "en": "Fiddler Crabs", "te": "పీతలు", "hi": "केकड़े" }, "icon": "🦀", "pop": 58, "x": 76, "y": 64 },
+      { "id": "bivalves", "name": { "en": "Clams & Oysters", "te": "నత్తగుల్లలు", "hi": "सीपियाँ" }, "icon": "🦪", "pop": 58, "x": 22, "y": 54 },
+      { "id": "shrimp", "name": { "en": "Juvenile Prawns", "te": "రొయ్యలు", "hi": "झींगे" }, "icon": "🦐", "pop": 60, "x": 52, "y": 54 },
+      { "id": "mullet", "name": { "en": "Estuary Mullet", "te": "బొంత చేపలు", "hi": "मलेट मछली" }, "icon": "🐟", "pop": 54, "x": 34, "y": 32 },
+      { "id": "otter", "name": { "en": "Smooth Otter", "te": "నీటి కుక్క", "hi": "ऊदबिलाव" }, "icon": "🦦", "pop": 48, "x": 74, "y": 28 },
+      { "id": "stork", "name": { "en": "Painted Stork", "te": "కొంగ", "hi": "सारस" }, "icon": "🦢", "pop": 50, "x": 42, "y": 12 },
+      { "id": "dolphin", "name": { "en": "Coastal Dolphin", "te": "సముద్ర డాల్ఫిన్", "hi": "तटीय डॉल्फ़िन" }, "icon": "🐬", "pop": 48, "x": 16, "y": 14 },
+      { "id": "mudskipper", "name": { "en": "Mudskipper", "te": "బురద చేప", "hi": "मडस्किपर" }, "icon": "🐠", "pop": 56, "x": 82, "y": 46 }
+    ],
+    "edges": [
+      { "from": "mangroves", "to": "detritus_crabs" },
+      { "from": "mangroves", "to": "shrimp" },
+      { "from": "mangroves", "to": "mudskipper" },
+      { "from": "phytoplankton", "to": "bivalves" },
+      { "from": "phytoplankton", "to": "shrimp" },
+      { "from": "shrimp", "to": "mullet" },
+      { "from": "detritus_crabs", "to": "otter" },
+      { "from": "mudskipper", "to": "stork" },
+      { "from": "mullet", "to": "dolphin" },
+      { "from": "mullet", "to": "otter" },
+      { "from": "bivalves", "to": "stork" }
+    ],
+    "interventions": [
+      {
+        "id": "open-creeks",
+        "label": { "en": "Reopen Tidal Channels", "te": "టైడల్ కాలువలు తెరవండి", "hi": "ज्वारीय नहरें खोलें" },
+        "effects": { "mangroves": 26, "shrimp": 18, "bivalves": 12, "detritus_crabs": 14 }
+      },
+      {
+        "id": "no-trawl-buffer",
+        "label": { "en": "Seasonal Estuary No-Take Zone", "te": "సంతానోత్పత్తి కాలపు నిషేధ ప్రాంతం", "hi": "मौसमी संरक्षण क्षेत्र" },
+        "effects": { "mullet": 20, "dolphin": 14, "otter": 12, "stork": 10 }
+      },
+      {
+        "id": "dredge-sandbar",
+        "label": { "en": "Deepen Mudflats Mechanically", "te": "బురద నేలలను డ్రెడ్జ్ చేయి", "hi": "दलदली तट की खुदाई" },
+        "effects": { "bivalves": -22, "detritus_crabs": -20, "mangroves": -12, "stork": -15 }
+      }
+    ]
+  }
+]

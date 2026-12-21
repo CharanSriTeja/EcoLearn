@@ -1,0 +1,22 @@
+{
+  "gameId": "smog-sleuth",
+  "band": "achiever",
+  "level": 1,
+  "reviewed": false,
+  "title": {
+    "en": "Level 1: Single Clear Source",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Diagnose one primary pollution source from hourly AQI curves.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseCount": 1
+  },
+  "scenarioIds": [
+    "smog-traffic-ozone"
+  ]
+}

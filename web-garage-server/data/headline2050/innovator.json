@@ -1,0 +1,752 @@
+[
+  {
+    "id": "inn-01",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🔋",
+    "reviewed": false,
+    "tags": ["energy", "climate"],
+    "text": { "en": "Midday solar power floods the national grid while evening peak demand still triggers coal ramps." },
+    "choices": [
+      {
+        "id": "bess-pumped-hydro",
+        "label": { "en": "Invest in grid batteries and off-river pumped hydro" },
+        "effects": { "carbon": 11, "livelihoods": 6, "water": 2, "trust": 7 },
+        "delayed": [{ "afterCards": 2, "effects": { "carbon": 5 } }],
+        "insight": { "en": "Grid storage shifts cheap midday solar into evening peak hours cleanly." }
+      },
+      {
+        "id": "curtail-solar",
+        "label": { "en": "Curtail solar plants and keep coal spinning" },
+        "effects": { "carbon": -10, "livelihoods": -2, "water": -5, "trust": -5 },
+        "delayed": [],
+        "insight": { "en": "Curtailing zero-fuel solar wastes clean energy and locks in coal emissions." }
+      }
+    ]
+  },
+  {
+    "id": "inn-02",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "⚗️",
+    "reviewed": false,
+    "tags": ["energy", "water"],
+    "text": { "en": "Heavy fertilizer and steel plants want green hydrogen, which needs dedicated clean power and pure water." },
+    "choices": [
+      {
+        "id": "desal-plus-dedicated-re",
+        "label": { "en": "Pair hydrogen hubs with new renewables and desalination" },
+        "effects": { "carbon": 10, "livelihoods": 7, "water": 2, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Using additional renewables and recycled/desalinated water prevents grid and aquifer strain." }
+      },
+      {
+        "id": "grid-power-freshwater",
+        "label": { "en": "Draw from coal-heavy grid and local river water" },
+        "effects": { "carbon": -8, "livelihoods": 5, "water": -12, "trust": -6 },
+        "delayed": [{ "afterCards": 3, "effects": { "water": -8, "trust": -6 } }],
+        "insight": { "en": "Grid-powered electrolysis can increase emissions while draining scarce river water." }
+      }
+    ]
+  },
+  {
+    "id": "inn-03",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🏭",
+    "reviewed": false,
+    "tags": ["climate", "livelihoods"],
+    "text": { "en": "Export partners announce carbon border fees on high-emission steel and aluminum." },
+    "choices": [
+      {
+        "id": "domestic-carbon-market",
+        "label": { "en": "Build domestic carbon credits funding clean furnaces" },
+        "effects": { "carbon": 9, "livelihoods": 7, "water": 2, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Domestic decarbonization keeps export value at home instead of paying foreign border taxes." }
+      },
+      {
+        "id": "ignore-border-rules",
+        "label": { "en": "Ignore industrial efficiency and absorb tariff hits" },
+        "effects": { "carbon": -8, "livelihoods": -9, "water": -3, "trust": -6 },
+        "delayed": [{ "afterCards": 2, "effects": { "livelihoods": -8 } }],
+        "insight": { "en": "Unmodernized plants lose export competitiveness as global carbon standards tighten." }
+      }
+    ]
+  },
+  {
+    "id": "inn-04",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🚗",
+    "reviewed": false,
+    "tags": ["transport", "energy"],
+    "text": { "en": "EV policy budget is limited. Automakers lobby for luxury electric SUV subsidies." },
+    "choices": [
+      {
+        "id": "two-wheeler-bus-ev",
+        "label": { "en": "Target two-wheelers, e-buses, and shared charging" },
+        "effects": { "carbon": 10, "livelihoods": 8, "water": 1, "trust": 9 },
+        "delayed": [],
+        "insight": { "en": "Electrifying buses and two-wheelers cuts more fuel per rupee and serves daily commuters." }
+      },
+      {
+        "id": "luxury-suv-subsidies",
+        "label": { "en": "Subsidize heavy private luxury electric SUVs" },
+        "effects": { "carbon": 2, "livelihoods": 2, "water": -4, "trust": -10 },
+        "delayed": [],
+        "insight": { "en": "Heavy luxury EVs require huge batteries while subsidizing wealthier households." }
+      }
+    ]
+  },
+  {
+    "id": "inn-05",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🔌",
+    "reviewed": false,
+    "tags": ["energy", "climate"],
+    "text": { "en": "High-voltage transmission lines lag behind western desert solar and wind construction." },
+    "choices": [
+      {
+        "id": "green-corridors",
+        "label": { "en": "Fast-track HVDC green energy corridors with smart sensors" },
+        "effects": { "carbon": 11, "livelihoods": 6, "water": 2, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Strong transmission corridors connect remote sun and wind to industrial load centers." }
+      },
+      {
+        "id": "delay-grid-lines",
+        "label": { "en": "Postpone transmission upgrades and build local diesel" },
+        "effects": { "carbon": -10, "livelihoods": -3, "water": -2, "trust": -5 },
+        "delayed": [],
+        "insight": { "en": "Without transmission capacity, cheap clean generation sits stranded." }
+      }
+    ]
+  },
+  {
+    "id": "inn-06",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🏗️",
+    "reviewed": false,
+    "tags": ["climate", "waste"],
+    "text": { "en": "Cement demand surges for bridges and housing, driving heavy limestone calcination emissions." },
+    "choices": [
+      {
+        "id": "lc3-blended-cement",
+        "label": { "en": "Standardize blended LC3 low-clinker cement codes" },
+        "effects": { "carbon": 10, "livelihoods": 5, "water": 3, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Limestone calcined clay cement cuts clinker emissions while keeping structural strength." }
+      },
+      {
+        "id": "opc-only-specs",
+        "label": { "en": "Mandate traditional high-clinker cement for all tenders" },
+        "effects": { "carbon": -9, "livelihoods": 2, "water": -3, "trust": -3 },
+        "delayed": [],
+        "insight": { "en": "Outdated tender rules block proven low-carbon materials from public works." }
+      }
+    ]
+  },
+  {
+    "id": "inn-07",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🧊",
+    "reviewed": false,
+    "tags": ["energy", "climate"],
+    "text": { "en": "District cooling demand rises rapidly. Old refrigerants carry high global warming potential." },
+    "choices": [
+      {
+        "id": "natural-refrigerants",
+        "label": { "en": "Phase in low-GWP refrigerants and district cooling" },
+        "effects": { "carbon": 10, "livelihoods": 4, "water": 2, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Low-GWP coolants and efficient chillers avoid potent super-pollutant leaks." }
+      },
+      {
+        "id": "cheap-hfc-units",
+        "label": { "en": "Allow leaky high-GWP HFC air conditioners" },
+        "effects": { "carbon": -11, "livelihoods": 2, "water": 0, "trust": -4 },
+        "delayed": [{ "afterCards": 2, "effects": { "carbon": -6 } }],
+        "insight": { "en": "High-GWP refrigerant leaks trap vastly more heat per kilogram than CO2." }
+      }
+    ]
+  },
+  {
+    "id": "inn-08",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🔋",
+    "reviewed": false,
+    "tags": ["waste", "energy"],
+    "text": { "en": "Early EV batteries reach end of automotive life, containing valuable lithium, nickel, and cobalt." },
+    "choices": [
+      {
+        "id": "second-life-recycling",
+        "label": { "en": "Mandate battery passports and hydrometallurgical recovery" },
+        "effects": { "carbon": 8, "livelihoods": 7, "water": 7, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Second-life grid use and clean recycling cut raw mining and toxic leaks." }
+      },
+      {
+        "id": "export-or-landfill",
+        "label": { "en": "Leave spent packs unregulated in scrapyards" },
+        "effects": { "carbon": -6, "livelihoods": -4, "water": -12, "trust": -9 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -6 } }],
+        "insight": { "en": "Unregulated battery dismantling causes fires and heavy-metal runoff." }
+      }
+    ]
+  },
+  {
+    "id": "inn-09",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🚆",
+    "reviewed": false,
+    "tags": ["transport", "climate"],
+    "text": { "en": "Long-haul highway trucks burn imported diesel while electrified rail freight corridors sit underused." },
+    "choices": [
+      {
+        "id": "multimodal-rail",
+        "label": { "en": "Build container hubs linking freight rail to e-trucks" },
+        "effects": { "carbon": 11, "livelihoods": 7, "water": 1, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Shifting bulk freight to electrified rail cuts diesel imports and highway smog." }
+      },
+      {
+        "id": "diesel-highway-subsidy",
+        "label": { "en": "Cut diesel tax for long-haul trucks only" },
+        "effects": { "carbon": -10, "livelihoods": 4, "water": -2, "trust": -3 },
+        "delayed": [{ "afterCards": 2, "effects": { "carbon": -5, "livelihoods": -4 } }],
+        "insight": { "en": "Cheaper diesel crowds out cleaner rail freight and raises fuel import bills." }
+      }
+    ]
+  },
+  {
+    "id": "inn-10",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "⏱️",
+    "reviewed": false,
+    "tags": ["energy"],
+    "text": { "en": "Evening peak demand forces utilities to buy expensive power while daytime power sits surplus." },
+    "choices": [
+      {
+        "id": "smart-tou-tariffs",
+        "label": { "en": "Roll out smart meters with lower midday tariffs" },
+        "effects": { "carbon": 8, "livelihoods": 6, "water": 1, "trust": 5 },
+        "delayed": [],
+        "insight": { "en": "Time-of-use pricing shifts EV charging and industry into sunny midday hours." }
+      },
+      {
+        "id": "flat-unmetered-rates",
+        "label": { "en": "Keep flat tariffs and add diesel peakers" },
+        "effects": { "carbon": -9, "livelihoods": -4, "water": -2, "trust": -4 },
+        "delayed": [],
+        "insight": { "en": "Flat pricing gives zero reward for shifting flexible loads to clean hours." }
+      }
+    ]
+  },
+  {
+    "id": "inn-11",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🌊",
+    "reviewed": false,
+    "tags": ["water", "energy"],
+    "text": { "en": "Thermal power plants and data centers compete with nearby cities for river cooling water." },
+    "choices": [
+      {
+        "id": "dry-cooling-treated",
+        "label": { "en": "Require treated sewage or dry cooling systems" },
+        "effects": { "carbon": 3, "livelihoods": 4, "water": 13, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Treated wastewater and dry cooling preserve freshwater rivers for drinking and farms." }
+      },
+      {
+        "id": "once-through-river",
+        "label": { "en": "Grant priority freshwater withdrawal to new plants" },
+        "effects": { "carbon": -4, "livelihoods": -4, "water": -14, "trust": -10 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -8, "livelihoods": -6 } }],
+        "insight": { "en": "Freshwater-intensive cooling stalls operations during summer droughts." }
+      }
+    ]
+  },
+  {
+    "id": "inn-12",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🛰️",
+    "reviewed": false,
+    "tags": ["climate", "pollution"],
+    "text": { "en": "Satellite scans detect silent methane leaks across gas pipelines and large landfills." },
+    "choices": [
+      {
+        "id": "ldar-mandate",
+        "label": { "en": "Mandate leak repair and landfill gas capture" },
+        "effects": { "carbon": 12, "livelihoods": 4, "water": 2, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Fixing methane leaks delivers fast near-term warming relief and captures usable fuel." }
+      },
+      {
+        "id": "ignore-fugitive-gas",
+        "label": { "en": "Skip leak rules to avoid pipeline downtime" },
+        "effects": { "carbon": -12, "livelihoods": 1, "water": -2, "trust": -8 },
+        "delayed": [],
+        "insight": { "en": "Unchecked methane emissions accelerate short-term climate warming rapidly." }
+      }
+    ]
+  },
+  {
+    "id": "inn-13",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🌾",
+    "reviewed": false,
+    "tags": ["climate", "sustainable-living"],
+    "text": { "en": "Soil carbon and precision fertilizer startups offer farmers satellite-guided nutrient dosing." },
+    "choices": [
+      {
+        "id": "precision-ag-open",
+        "label": { "en": "Fund open-access soil and weather advisories" },
+        "effects": { "carbon": 7, "livelihoods": 9, "water": 8, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Precision dosing cuts nitrous oxide emissions and saves farmers fertilizer money." }
+      },
+      {
+        "id": "flat-input-subsidy",
+        "label": { "en": "Subsidize unlimited bulk chemical inputs instead" },
+        "effects": { "carbon": -7, "livelihoods": 3, "water": -10, "trust": -4 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -6 } }],
+        "insight": { "en": "Over-applying nitrogen releases nitrous oxide and pollutes groundwater." }
+      }
+    ]
+  },
+  {
+    "id": "inn-14",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "☀️",
+    "reviewed": false,
+    "tags": ["waste", "energy"],
+    "text": { "en": "First-generation solar panels face hail damage and end-of-life glass/silicon disposal." },
+    "choices": [
+      {
+        "id": "epr-solar-recycling",
+        "label": { "en": "Enforce producer take-back and silicon recovery" },
+        "effects": { "carbon": 6, "livelihoods": 6, "water": 6, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Extended producer responsibility recovers silver, copper, and glass cleanly." }
+      },
+      {
+        "id": "dump-old-panels",
+        "label": { "en": "Allow crushed panels in unlined dumps" },
+        "effects": { "carbon": -2, "livelihoods": 1, "water": -10, "trust": -9 },
+        "delayed": [],
+        "insight": { "en": "Dumping panels wastes materials and risks lead/cadmium leaching in some modules." }
+      }
+    ]
+  },
+  {
+    "id": "inn-15",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🌊",
+    "reviewed": false,
+    "tags": ["energy", "biodiversity"],
+    "text": { "en": "Large coastal offshore wind arrays are proposed near key fishing grounds." },
+    "choices": [
+      {
+        "id": "co-design-fishers",
+        "label": { "en": "Co-design turbine corridors with fishing unions" },
+        "effects": { "carbon": 10, "livelihoods": 6, "water": 3, "trust": 9 },
+        "delayed": [],
+        "insight": { "en": "Shared marine spatial planning protects catch routes alongside clean wind power." }
+      },
+      {
+        "id": "exclude-fishers",
+        "label": { "en": "Close entire fishing zone without compensation" },
+        "effects": { "carbon": 10, "livelihoods": -12, "water": 2, "trust": -14 },
+        "delayed": [],
+        "insight": { "en": "Excluding traditional fishers sparks justified opposition and legal delays." }
+      }
+    ]
+  },
+  {
+    "id": "inn-16",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🏭",
+    "reviewed": false,
+    "tags": ["energy", "climate"],
+    "text": { "en": "Coal power plants have 15 years left on contracts while renewables undercut their fuel cost." },
+    "choices": [
+      {
+        "id": "phased-repurposing",
+        "label": { "en": "Retire oldest units early and repurpose substations" },
+        "effects": { "carbon": 11, "livelihoods": 5, "water": 6, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Reusing existing substations for solar-plus-storage speeds clean transition." }
+      },
+      {
+        "id": "build-new-coal",
+        "label": { "en": "Sign 30-year contracts for new coal plants" },
+        "effects": { "carbon": -14, "livelihoods": 2, "water": -8, "trust": -8 },
+        "delayed": [{ "afterCards": 3, "effects": { "livelihoods": -6, "trust": -6 } }],
+        "insight": { "en": "New 30-year coal locks in stranded assets and higher future tariffs." }
+      }
+    ]
+  },
+  {
+    "id": "inn-17",
+    "band": "innovator",
+    "scale": "city",
+    "icon": "🚦",
+    "reviewed": false,
+    "tags": ["transport", "climate"],
+    "text": { "en": "Tier-1 cities choke on PM2.5 smog from private cars and construction dust." },
+    "choices": [
+      {
+        "id": "congestion-to-transit",
+        "label": { "en": "Ring-fence congestion fees to fund clean transit" },
+        "effects": { "carbon": 10, "livelihoods": 5, "water": 1, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Charging peak car entry works best when commuters get immediate bus/metro upgrades." }
+      },
+      {
+        "id": "car-ban-no-transit",
+        "label": { "en": "Ban older vehicles overnight with no bus expansion" },
+        "effects": { "carbon": 6, "livelihoods": -12, "water": 0, "trust": -14 },
+        "delayed": [],
+        "insight": { "en": "Restricting vehicles without affordable alternatives strands working families." }
+      }
+    ]
+  },
+  {
+    "id": "inn-18",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🧪",
+    "reviewed": false,
+    "tags": ["water", "pollution"],
+    "text": { "en": "PFAS forever chemicals and microplastics show up in industrial wastewater studies." },
+    "choices": [
+      {
+        "id": "chemical-disclosure",
+        "label": { "en": "Enforce chemical disclosure and advanced filtration" },
+        "effects": { "carbon": 2, "livelihoods": 2, "water": 13, "trust": 9 },
+        "delayed": [],
+        "insight": { "en": "Source substitution is far cheaper than trying to filter persistent chemicals later." }
+      },
+      {
+        "id": "defer-standards",
+        "label": { "en": "Delay limits ten years to save costs" },
+        "effects": { "carbon": -2, "livelihoods": 4, "water": -13, "trust": -9 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -8 } }],
+        "insight": { "en": "Persistent chemicals accumulate in bloodstreams and soils for decades." }
+      }
+    ]
+  },
+  {
+    "id": "inn-19",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "📦",
+    "reviewed": false,
+    "tags": ["waste", "sustainable-living"],
+    "text": { "en": "E-commerce packaging floods urban apartments with multi-layer mailers and foam." },
+    "choices": [
+      {
+        "id": "reusable-mailer-epr",
+        "label": { "en": "Mandate reusable mailers and strict EPR targets" },
+        "effects": { "carbon": 7, "livelihoods": 5, "water": 5, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Extended producer responsibility pushes platforms toward standardized reusable packaging." }
+      },
+      {
+        "id": "voluntary-pledges",
+        "label": { "en": "Rely on unverified voluntary green packaging pledges" },
+        "effects": { "carbon": -5, "livelihoods": 2, "water": -4, "trust": -6 },
+        "delayed": [],
+        "insight": { "en": "Voluntary pledges without audits rarely slow single-use packaging growth." }
+      }
+    ]
+  },
+  {
+    "id": "inn-20",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🌲",
+    "reviewed": false,
+    "tags": ["biodiversity", "climate"],
+    "text": { "en": "Corporations buy cheap tree-planting offsets while delaying cuts to their own smokestacks." },
+    "choices": [
+      {
+        "id": "abatement-first",
+        "label": { "en": "Require direct emission cuts before offset claims" },
+        "effects": { "carbon": 11, "livelihoods": 4, "water": 4, "trust": 9 },
+        "delayed": [],
+        "insight": { "en": "Offsets cannot substitute for cutting fossil fuel combustion at the source." }
+      },
+      {
+        "id": "unlimited-offsets",
+        "label": { "en": "Allow 100% offsetting with monoculture tree credits" },
+        "effects": { "carbon": -9, "livelihoods": 2, "water": -7, "trust": -10 },
+        "delayed": [{ "afterCards": 2, "effects": { "carbon": -5, "trust": -5 } }],
+        "insight": { "en": "Forest fires or poor survival can reverse offset credits while emissions stay high." }
+      }
+    ]
+  },
+  {
+    "id": "inn-21",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🚢",
+    "reviewed": false,
+    "tags": ["transport", "climate"],
+    "text": { "en": "Coastal ports face heavy diesel emissions from idling cargo ships and port cranes." },
+    "choices": [
+      {
+        "id": "shore-power-ports",
+        "label": { "en": "Electrify port cranes and offer green shore power" },
+        "effects": { "carbon": 9, "livelihoods": 6, "water": 3, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Shore power lets docked vessels shut down smoky auxiliary diesel engines." }
+      },
+      {
+        "id": "bunker-fuel-status",
+        "label": { "en": "Allow heavy bunker fuel idling in port basins" },
+        "effects": { "carbon": -8, "livelihoods": 2, "water": -6, "trust": -6 },
+        "delayed": [],
+        "insight": { "en": "Heavy bunker fuel emits high sulfur and soot directly over port cities." }
+      }
+    ]
+  },
+  {
+    "id": "inn-22",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🏠",
+    "reviewed": false,
+    "tags": ["energy", "climate"],
+    "text": { "en": "Millions of new affordable apartments will be built by 2040, locking in energy demand for 50 years." },
+    "choices": [
+      {
+        "id": "passive-cooling-mandate",
+        "label": { "en": "Enforce cross-ventilation, insulation, and solar readiness" },
+        "effects": { "carbon": 10, "livelihoods": 6, "water": 4, "trust": 8 },
+        "delayed": [{ "afterCards": 3, "effects": { "carbon": 5, "livelihoods": 4 } }],
+        "insight": { "en": "Passive cooling design prevents decades of high electricity bills for low-income families." }
+      },
+      {
+        "id": "skip-thermal-codes",
+        "label": { "en": "Waive thermal codes to shave upfront concrete costs" },
+        "effects": { "carbon": -9, "livelihoods": 3, "water": -2, "trust": -6 },
+        "delayed": [{ "afterCards": 3, "effects": { "carbon": -6, "livelihoods": -6 } }],
+        "insight": { "en": "Poorly insulated flats turn into heat traps requiring costly air conditioning." }
+      }
+    ]
+  },
+  {
+    "id": "inn-23",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "💻",
+    "reviewed": false,
+    "tags": ["energy", "water"],
+    "text": { "en": "Rapid AI and cloud data center growth spikes round-the-clock power and water demand." },
+    "choices": [
+      {
+        "id": "hourly-cfe-matching",
+        "label": { "en": "Require 24/7 clean power and closed-loop cooling" },
+        "effects": { "carbon": 9, "livelihoods": 6, "water": 8, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "24/7 clean matching and closed-loop cooling avoid shifting data center stress onto local grids." }
+      },
+      {
+        "id": "annual-paper-recs",
+        "label": { "en": "Allow fossil grid draw offset by annual certificates" },
+        "effects": { "carbon": -8, "livelihoods": 5, "water": -9, "trust": -6 },
+        "delayed": [],
+        "insight": { "en": "Annual paper credits mask nighttime fossil generation and local water depletion." }
+      }
+    ]
+  },
+  {
+    "id": "inn-24",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🌊",
+    "reviewed": false,
+    "tags": ["water", "climate"],
+    "text": { "en": "Sea-level rise and storm surges threaten coastal rail lines and power substations." },
+    "choices": [
+      {
+        "id": "nature-plus-elevate",
+        "label": { "en": "Elevate substations and restore coastal wetland buffers" },
+        "effects": { "carbon": 5, "livelihoods": 6, "water": 11, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Pairing elevated critical gear with coastal wetlands beats concrete walls alone." }
+      },
+      {
+        "id": "seawall-only",
+        "label": { "en": "Build hard concrete seawalls over beaches" },
+        "effects": { "carbon": -6, "livelihoods": 2, "water": -8, "trust": -5 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -6, "livelihoods": -4 } }],
+        "insight": { "en": "Hard seawalls reflect wave energy and erode neighboring coastal villages." }
+      }
+    ]
+  },
+  {
+    "id": "inn-25",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "✈️",
+    "reviewed": false,
+    "tags": ["transport", "climate"],
+    "text": { "en": "Short domestic flights surge while high-speed electric intercity rail faces budget competition." },
+    "choices": [
+      {
+        "id": "high-speed-rail",
+        "label": { "en": "Prioritize clean high-speed rail on busy corridors" },
+        "effects": { "carbon": 10, "livelihoods": 7, "water": 1, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Electric rail moves far more passengers per unit of energy than short-haul jets." }
+      },
+      {
+        "id": "subsidize-short-flights",
+        "label": { "en": "Cut aviation fuel taxes for 300 km hops" },
+        "effects": { "carbon": -10, "livelihoods": 3, "water": -1, "trust": -4 },
+        "delayed": [],
+        "insight": { "en": "Short flights spend high fuel during takeoff and climb per passenger kilometer." }
+      }
+    ]
+  },
+  {
+    "id": "inn-26",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🔩",
+    "reviewed": false,
+    "tags": ["waste", "climate"],
+    "text": { "en": "Primary steelmaking emits heavy CO2 while electric arc furnaces can melt domestic scrap steel." },
+    "choices": [
+      {
+        "id": "scrap-eaf-green",
+        "label": { "en": "Build formal scrap collection and renewable EAF mills" },
+        "effects": { "carbon": 10, "livelihoods": 7, "water": 5, "trust": 6 },
+        "delayed": [],
+        "insight": { "en": "Recycling scrap in electric arc furnaces uses far less energy than virgin ore." }
+      },
+      {
+        "id": "new-blast-furnaces",
+        "label": { "en": "Expand unmitigated coal blast furnaces only" },
+        "effects": { "carbon": -11, "livelihoods": 4, "water": -6, "trust": -5 },
+        "delayed": [],
+        "insight": { "en": "Coal blast furnaces lock in decades of hard-to-abate industrial emissions." }
+      }
+    ]
+  },
+  {
+    "id": "inn-27",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🌡️",
+    "reviewed": false,
+    "tags": ["climate", "water"],
+    "text": { "en": "Glacial melt variability threatens northern river flows during peak summer irrigation." },
+    "choices": [
+      {
+        "id": "basin-efficiency",
+        "label": { "en": "Coordinate basin water budgets and drought-tolerant crops" },
+        "effects": { "carbon": 4, "livelihoods": 6, "water": 12, "trust": 7 },
+        "delayed": [],
+        "insight": { "en": "Basin-wide water efficiency cushions cities and farms against erratic river flows." }
+      },
+      {
+        "id": "interstate-pumping",
+        "label": { "en": "Ignore efficiency and pump deeper aquifers" },
+        "effects": { "carbon": -5, "livelihoods": 2, "water": -14, "trust": -8 },
+        "delayed": [{ "afterCards": 2, "effects": { "water": -8, "livelihoods": -6 } }],
+        "insight": { "en": "Unchecked pumping depletes backup aquifers needed during multi-year droughts." }
+      }
+    ]
+  },
+  {
+    "id": "inn-28",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "🔌",
+    "reviewed": false,
+    "tags": ["waste", "sustainable-living"],
+    "text": { "en": "Laptops and appliances fail early because glued batteries and parts block repair." },
+    "choices": [
+      {
+        "id": "right-to-repair",
+        "label": { "en": "Enact right-to-repair scores and modular spare rules" },
+        "effects": { "carbon": 7, "livelihoods": 8, "water": 4, "trust": 9 },
+        "delayed": [],
+        "insight": { "en": "Right-to-repair laws extend device lifespans, lower consumer costs, and cut e-waste." }
+      },
+      {
+        "id": "sealed-disposables",
+        "label": { "en": "Permit proprietary glued devices with no spares" },
+        "effects": { "carbon": -6, "livelihoods": -5, "water": -5, "trust": -7 },
+        "delayed": [],
+        "insight": { "en": "Planned obsolescence wastes rare minerals and forces unnecessary replacements." }
+      }
+    ]
+  },
+  {
+    "id": "inn-29",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "☀️",
+    "reviewed": false,
+    "tags": ["energy", "livelihoods"],
+    "text": { "en": "Rural microgrids sit idle when state grids arrive, leaving local operators stranded." },
+    "choices": [
+      {
+        "id": "grid-interactive-microgrids",
+        "label": { "en": "Connect microgrids to feed surplus clean power back" },
+        "effects": { "carbon": 8, "livelihoods": 8, "water": 1, "trust": 8 },
+        "delayed": [],
+        "insight": { "en": "Bidirectional microgrids boost rural resilience during storms and earn local revenue." }
+      },
+      {
+        "id": "abandon-microgrids",
+        "label": { "en": "Decommission rural microgrids completely" },
+        "effects": { "carbon": -5, "livelihoods": -7, "water": 0, "trust": -7 },
+        "delayed": [],
+        "insight": { "en": "Abandoning local generation removes backup power when long lines fail." }
+      }
+    ]
+  },
+  {
+    "id": "inn-30",
+    "band": "innovator",
+    "scale": "national",
+    "icon": "⚖️",
+    "reviewed": false,
+    "tags": ["climate", "sustainable-living"],
+    "text": { "en": "A carbon pricing bill raises fuel prices slightly, worrying lower-income commuters." },
+    "choices": [
+      {
+        "id": "carbon-dividend",
+        "label": { "en": "Return carbon revenue equally as household dividends" },
+        "effects": { "carbon": 10, "livelihoods": 7, "water": 2, "trust": 10 },
+        "delayed": [],
+        "insight": { "en": "Fee-and-dividend returns revenue to households so low-emitting families come out ahead." }
+      },
+      {
+        "id": "regressive-tax-only",
+        "label": { "en": "Keep fuel taxes without rebates or transit help" },
+        "effects": { "carbon": 6, "livelihoods": -10, "water": 0, "trust": -14 },
+        "delayed": [],
+        "insight": { "en": "Carbon taxes without household rebates hit lower incomes hardest and spark backlash." }
+      }
+    ]
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "bands": {
+    "explorer": "एक्सप्लोरर",
+    "achiever": "अचीवर",
+    "innovator": "इनोवेटर"
+  },
+  "student": {
+    "pageTitle": "विद्यार्थी डैशबोर्ड",
+    "loading": "डैशबोर्ड लोड हो रहा है...",
+    "loadingLabel": "डैशबोर्ड लोड हो रहा है",
+    "logoutConfirm": "क्या आप वाकई लॉग आउट करना चाहते हैं?",
+    "welcome": "वापस स्वागत है, {{name}}!",
+    "subtitle": "क्या आप आज बदलाव लाने के लिए तैयार हैं?",
+    "streak_one": "{{count}} दिन की स्ट्रीक!",
+    "streak_other": "{{count}} दिनों की स्ट्रीक!",
+    "summaryStatsLabel": "सारांश आँकड़े",
+    "ecoPoints": "इको पॉइंट्स",
+    "badgesEarned": "मिले बैज",
+    "quickActions": {
+      "heading": "त्वरित कार्य",
+      "takeQuiz": "क्विज़ खेलें",
+      "viewLeaderboard": "लीडरबोर्ड देखें"
+    },
+    "badges": {
+      "heading": "आपके इको बैज",
+      "empty": "कोई बैज नहीं मिला"
+    },
+    "tasks": {
+      "heading": "शिक्षक द्वारा दिए गए टास्क",
+      "viewAll": "सभी टास्क देखें ({{count}})",
+      "pointsBadge": "{{points}} अंक",
+      "actionResubmit": "सुधार कर फिर से सबमिट करें",
+      "actionView": "टास्क देखें",
+      "actionOpen": "टास्क खोलें",
+      "emptyTitle": "अभी कोई टास्क नहीं दिया गया",
+      "emptyDescription": "आपके शिक्षक ने अभी कोई टास्क नहीं दिया है।"
+    },
+    "impact": {
+      "heading": "आपका पर्यावरणीय प्रभाव",
+      "co2Saved": "बचाई गई CO₂",
+      "kgValue": "{{value}} kg",
+      "treesEquiv_one": "इस महीने {{count}} पेड़ लगाने के बराबर!",
+      "treesEquiv_other": "इस महीने {{count}} पेड़ लगाने के बराबर!",
+      "plasticReduced": "प्लास्टिक में कमी",
+      "bottlesDiverted_one": "{{count}} प्लास्टिक बोतल कचरे में जाने से बचाई गई!",
+      "bottlesDiverted_other": "{{count}} प्लास्टिक बोतलें कचरे में जाने से बचाई गईं!",
+      "weeklyGoal": "साप्ताहिक लक्ष्य प्रगति",
+      "keepGoing": "बढ़ते रहें! आप इस सप्ताह बहुत अच्छा कर रहे हैं।"
+    }
+  },
+  "profile": {
+    "pageTitle": "विद्यार्थी प्रोफ़ाइल",
+    "heading": "विद्यार्थी प्रोफ़ाइल",
+    "subtitle": "अपनी व्यक्तिगत जानकारी और शिक्षा स्तर प्रबंधित करें।",
+    "loading": "प्रोफ़ाइल लोड हो रही है...",
+    "loadingLabel": "प्रोफ़ाइल लोड हो रही है",
+    "fields": {
+      "fullName": "पूरा नाम",
+      "email": "ईमेल पता",
+      "schoolName": "स्कूल/कॉलेज का नाम",
+      "category": "श्रेणी"
+    },
+    "actions": {
+      "edit": "प्रोफ़ाइल संपादित करें",
+      "save": "बदलाव सहेजें",
+      "cancel": "रद्द करें"
+    },
+    "avatar": {
+      "alt": "प्रोफ़ाइल",
+      "defaultLabel": "डिफ़ॉल्ट प्रोफ़ाइल चित्र",
+      "uploadButton": "प्रोफ़ाइल फ़ोटो अपलोड करें",
+      "chooseFile": "प्रोफ़ाइल फ़ोटो फ़ाइल चुनें"
+    },
+    "messages": {
+      "loadError": "प्रोफ़ाइल विवरण लोड नहीं हो सके।",
+      "saveSuccess": "प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई!",
+      "saveError": "प्रोफ़ाइल अपडेट नहीं हो सकी। कृपया पुनः प्रयास करें।",
+      "invalidImage": "कृपया एक मान्य छवि फ़ाइल चुनें।",
+      "imageTooLarge": "प्रोफ़ाइल फ़ोटो 2 MB से छोटा होना चाहिए।"
+    }
+  },
+  "leaderboard": {
+    "pageTitle": "इको लीडरबोर्ड",
+    "heading": "इको लीडरबोर्ड",
+    "subtitle": "बदलाव लाने वाले शीर्ष पर्यावरण योद्धा",
+    "loading": "लीडरबोर्ड लोड हो रहा है...",
+    "loadingLabel": "लीडरबोर्ड लोड हो रहा है",
+    "errorTitle": "लीडरबोर्ड लोड नहीं हो सका",
+    "errorMessage": "लीडरबोर्ड लोड नहीं हो सका। कृपया थोड़ी देर बाद पुनः प्रयास करें।",
+    "tableCaption": "विद्यार्थी इको पॉइंट्स लीडरबोर्ड",
+    "studentCount_one": "{{count}} विद्यार्थी",
+    "studentCount_other": "{{count}} विद्यार्थी",
+    "totalPoints": "कुल {{points}} अंक",
+    "classValue": "कक्षा {{name}}",
+    "columns": {
+      "globalRank": "ग्लोबल रैंक",
+      "collegeRank": "स्कूल / कॉलेज रैंक",
+      "student": "विद्यार्थी",
+      "school": "स्कूल",
+      "class": "कक्षा",
+      "ecoPoints": "इको पॉइंट्स"
+    },
+    "filters": {
+      "searchLabel": "विद्यार्थियों को खोजें",
+      "searchPlaceholder": "विद्यार्थियों को खोजें...",
+      "schoolLabel": "स्कूल के अनुसार फ़िल्टर करें",
+      "allSchools": "सभी स्कूल",
+      "classLabel": "कक्षा के अनुसार फ़िल्टर करें",
+      "classPlaceholder": "कक्षा के अनुसार फ़िल्टर करें..."
+    },
+    "emptyTitle": "कोई विद्यार्थी नहीं मिला",
+    "emptyDescription": "अपने फ़िल्टर या खोज शब्द को बदलकर प्रयास करें"
+  },
+  "notifications": {
+    "pageTitle": "आपकी सूचनाएँ",
+    "heading": "आपकी सूचनाएँ",
+    "subtitle": "आज देय या अंतिम तिथि पार कर चुके टास्क।",
+    "loading": "आपकी सूचनाएँ लोड हो रही हैं...",
+    "loadingLabel": "सूचनाएँ लोड हो रही हैं",
+    "errorTitle": "सूचनाएँ उपलब्ध नहीं हैं",
+    "errorMessage": "अभी सूचनाएँ लोड नहीं हो सकीं।",
+    "overdueBadge": "विलंबित टास्क",
+    "dueTodayBadge": "आज देय टास्क",
+    "pointsAtStake_one": "{{count}} इको पॉइंट्स दाँव पर",
+    "pointsAtStake_other": "{{count}} इको पॉइंट्स दाँव पर",
+    "completeAction": "पूरा करें",
+    "emptyTitle": "सब पूरा हो गया!",
+    "emptyDescription": "अभी आपके पास कोई ज़रूरी टास्क या सूचना नहीं है।",
+    "returnAction": "डैशबोर्ड पर वापस जाएं"
+  }
+}

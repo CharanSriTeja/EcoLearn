@@ -1,0 +1,18 @@
+{
+  "boundary": {
+    "heading": "Something went wrong",
+    "title": "Unexpected display error",
+    "message": "We hit an unexpected issue while displaying this page. Your saved progress is safe.",
+    "reload": "Reload Page",
+    "goHome": "Go Home"
+  },
+  "notFound": {
+    "pageTitle": "Page Not Found",
+    "title": "Page not found",
+    "description": "The page you requested does not exist or may have moved.",
+    "backHome": "Back to Home"
+  },
+  "games": {
+    "submissionFailed": "Submission failed"
+  }
+}

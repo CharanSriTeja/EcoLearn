@@ -1,0 +1,27 @@
+{
+  "gameId": "garden-planner",
+  "band": "explorer",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Water Budget",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Keep total plot water demand within a sustainable 24-unit budget.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "allowedSeasons": [
+      "spring",
+      "summer",
+      "fall",
+      "winter"
+    ],
+    "maxWaterUnits": 24,
+    "requireVariety": false,
+    "weatherShift": null
+  }
+}

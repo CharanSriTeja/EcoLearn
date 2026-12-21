@@ -1,0 +1,54 @@
+{
+  "gameId": "headline-2050",
+  "band": "explorer",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: National Horizon",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "25 national-scale cards with a tighter healthy meter target (40-70).",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "cardCount": 25,
+    "delayedBoost": 1,
+    "healthyMin": 40,
+    "healthyMax": 70
+  },
+  "cardIds": [
+    "exp-01",
+    "exp-03",
+    "exp-04",
+    "exp-05",
+    "exp-07",
+    "exp-08",
+    "exp-09",
+    "exp-12",
+    "exp-14",
+    "exp-17",
+    "exp-18",
+    "exp-25",
+    "exp-29",
+    "exp-02",
+    "exp-06",
+    "exp-10",
+    "exp-11",
+    "exp-13",
+    "exp-15",
+    "exp-16",
+    "exp-19",
+    "exp-20",
+    "exp-21",
+    "exp-22",
+    "exp-23",
+    "exp-24",
+    "exp-26",
+    "exp-27",
+    "exp-28",
+    "exp-30"
+  ]
+}

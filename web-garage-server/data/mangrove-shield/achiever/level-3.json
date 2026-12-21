@@ -1,0 +1,21 @@
+{
+  "gameId": "mangrove-shield",
+  "band": "achiever",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Species Zonation",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Ensure tide-zone species matching builds on stabilized mudflats.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "stepCount": 5,
+    "waveHeightBefore": 3.2
+  },
+  "scenarioId": "ms-godavari-delta"
+}

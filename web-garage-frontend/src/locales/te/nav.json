@@ -1,0 +1,36 @@
+{
+  "pageTitle": "{{title}} | EcoLearn",
+  "public": {
+    "login": "లాగిన్",
+    "logIn": "లాగిన్",
+    "getStarted": "ప్రారంభించండి",
+    "backToDashboard": "డ్యాష్‌బోర్డ్‌కు తిరిగి వెళ్ళండి"
+  },
+  "student": {
+    "dashboard": "డ్యాష్‌బోర్డ్",
+    "tasks": "టాస్క్‌లు",
+    "study": "అధ్యయనం",
+    "challenges": "సవాళ్లు",
+    "leaderboard": "లీడర్‌బోర్డ్",
+    "ecoGuide": "EcoGuide",
+    "notifications": "నోటిఫికేషన్లు",
+    "profile": "ప్రొఫైల్",
+    "logout": "లాగ్ అవుట్"
+  },
+  "footer": {
+    "aboutUs": "మా గురించి",
+    "contact": "సంప్రదించండి",
+    "privacyPolicy": "గోప్యతా విధానం",
+    "termsOfService": "సేవా నిబంధనలు",
+    "copyright": "© {{year}} EcoLearn ప్లాట్‌ఫారమ్. అన్ని హక్కులు రిజర్వ్ చేయబడినవి."
+  },
+  "language": {
+    "label": "భాష",
+    "en": "EN",
+    "te": "TE",
+    "hi": "HI",
+    "enName": "ఆంగ్లం",
+    "teName": "తెలుగు",
+    "hiName": "హిందీ"
+  }
+}

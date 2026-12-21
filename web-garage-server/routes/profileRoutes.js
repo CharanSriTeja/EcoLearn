@@ -6,6 +6,7 @@ const auth = require('../middleware/authMiddleware');
 const Student = require('../models/Student');
 const Teacher = require('../models/Teacher');
 const School = require('../models/School');
+const { deriveBand } = require('../utils/studentBand');
 
 
 
@@ -30,11 +31,12 @@ router.get('/', auth, async (req, res) => {
     // Find the user in the correct collection based on their role
     if (userRole === 'student') {
       userProfile = await Student.findById(userId).select('-password');
-    } else if (userRole === 'teacher' || userRole === 'school_admin') {
-      // Assuming admins might be in the Teacher collection or a separate one
+    } else if (userRole === 'teacher') {
       userProfile = await Teacher.findById(userId).select('-password');
+    } else if (userRole === 'school_admin') {
+      userProfile = await School.findById(userId).select('-password');
     } else {
-        return res.status(404).json({ msg: 'User role not recognized.' });
+      return res.status(404).json({ msg: 'User role not recognized.' });
     }
 
     if (!userProfile) {
@@ -60,14 +62,32 @@ router.put('/', auth, async (req, res) => {
     let updatedProfile;
     const profileFields = {};
 
+    const MAX_AVATAR_DATA_URL_LEN = 1_500_000;
+    const isValidAvatar = (val) =>
+      val === '' ||
+      val === null ||
+      (typeof val === 'string' &&
+        val.length <= MAX_AVATAR_DATA_URL_LEN &&
+        /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(val));
+
     // Build the profileFields object based on the role and incoming data
     if (role === 'student') {
-      if (body.name) profileFields.name = body.name;
-      if (body.email) profileFields.email = body.email;
-      if (body.school) profileFields.school = body.school;
+      if (typeof body.name === 'string' && body.name.trim()) profileFields.name = body.name.trim();
+      if (typeof body.email === 'string' && body.email.trim()) profileFields.email = body.email.trim();
+      // school is intentionally fixed after signup and cannot be modified here
       if (body.age) profileFields.age = body.age;
-      if (body.educationType) profileFields.educationType = body.educationType;
-      
+      if (body.educationType) {
+        profileFields.educationType = body.educationType;
+        const nextBand = deriveBand(body.educationType, body.grade);
+        if (nextBand) profileFields.band = nextBand;
+      }
+      if (body.profilePicture !== undefined) {
+        if (!isValidAvatar(body.profilePicture)) {
+          return res.status(400).json({ msg: 'Invalid or oversized profile picture. Please upload a smaller PNG/JPG/WebP image.' });
+        }
+        profileFields.profilePicture = body.profilePicture || '';
+      }
+
       updatedProfile = await Student.findByIdAndUpdate(
         id,
         { $set: profileFields },
@@ -75,9 +95,15 @@ router.put('/', auth, async (req, res) => {
       ).select('-password');
 
     } else if (role === 'teacher') {
-      if (body.name) profileFields.name = body.name;
-      if (body.email) profileFields.email = body.email;
-      if (body.school) profileFields.school = body.school; // Assuming Teacher has a school field
+      if (typeof body.name === 'string' && body.name.trim()) profileFields.name = body.name.trim();
+      if (typeof body.email === 'string' && body.email.trim()) profileFields.email = body.email.trim();
+      // school is intentionally fixed after signup and cannot be modified here
+      if (body.profilePicture !== undefined) {
+        if (!isValidAvatar(body.profilePicture)) {
+          return res.status(400).json({ msg: 'Invalid or oversized profile picture. Please upload a smaller PNG/JPG/WebP image.' });
+        }
+        profileFields.profilePicture = body.profilePicture || '';
+      }
 
       updatedProfile = await Teacher.findByIdAndUpdate(
         id,
@@ -124,42 +150,11 @@ router.put('/', auth, async (req, res) => {
 
 // @route   PATCH /api/profile/points
 // @desc    Add points to a student's total
-router.patch('/points', auth, async (req, res) => {
-  const { points } = req.body;
-  const { role, id } = req.user;
-
-  if (role !== 'student') {
-    return res.status(403).json({ msg: 'Forbidden: Only students can earn points.' });
-  }
-  
-  if (typeof points !== 'number' || points <= 0) {
-    return res.status(400).json({ msg: 'Invalid points value.' });
-  }
-
-  try {
-    // --- THE FIX IS HERE ---
-    // Use the correct field name from your model: 'ecoPoints'
-    const student = await Student.findByIdAndUpdate(
-      id,
-      { $inc: { ecoPoints: points } }, // Change totalPoints to ecoPoints
-      { new: true }
-    );
-
-    if (!student) {
-      return res.status(404).json({ msg: 'Student not found.' });
-    }
-
-    // --- AND THE FIX IS HERE ---
-    // Send back the correct field in the response
-    res.json({ 
-      message: `Successfully awarded ${points} points.`,
-      newTotalPoints: student.ecoPoints // Change totalPoints to ecoPoints
-    });
-
-  } catch (err) {
-    console.error('Error in PATCH /api/profile/points:', err.message);
-    res.status(500).send('Server Error');
-  }
+// Disabled: points are server-authoritative via POST /api/game-results
+router.patch('/points', auth, (req, res) => {
+  return res.status(410).json({
+    error: 'PATCH /api/profile/points is disabled. Submit game results to POST /api/game-results instead.',
+  });
 });
 
 

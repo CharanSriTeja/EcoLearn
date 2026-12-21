@@ -1,0 +1,632 @@
+[
+  {
+    "id": "plastic-bottle-clean",
+    "name": { "en": "Clean PET Water Bottle", "te": "శుభ్రమైన ప్లాస్టిక్ నీటి సీసా", "hi": "साफ़ प्लास्टिक की पानी की बोतल" },
+    "icon": "🥤",
+    "bin": "plastic",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Empty, rinsed PET bottles are widely accepted in dry plastic recycling.",
+      "te": "ఖాళీగా మరియు శుభ్రంగా ఉన్న PET సీసాలను ప్లాస్టిక్ రీసైక్లింగ్‌లో వేయవచ్చు.",
+      "hi": "खाली और धुली हुई पीईटी बोतलों को सूखे प्लास्टिक रीसाइक्लिंग में लिया जाता है।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "banana-peel",
+    "name": { "en": "Banana Peel", "te": "అరటి తొక్క", "hi": "केले का छिलका" },
+    "icon": "🍌",
+    "bin": "compost",
+    "explorerBin": "compost",
+    "condition": null,
+    "reason": {
+      "en": "Fruit peels are wet organic waste that break down naturally into nutrient-rich compost.",
+      "te": "పండ్ల తొక్కలు తడి సేంద్రీయ వ్యర్థాలు, ఇవి సహజంగా కంపోస్ట్‌గా మారతాయి.",
+      "hi": "फलों के छिलके गीला जैविक कचरा हैं जो आसानी से खाद बन जाते हैं।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "glass-jar-clean",
+    "name": { "en": "Rinsed Glass Pickle Jar", "te": "కడిగిన గాజు జాడీ", "hi": "धुला हुआ कांच का जार" },
+    "icon": "🍯",
+    "bin": "glass",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Clean glass jars can be recycled repeatedly without losing material quality.",
+      "te": "శుభ్రమైన గాజు జాడీలను నాణ్యత కోల్పోకుండా అనేకసార్లు రీసైకిల్ చేయవచ్చు.",
+      "hi": "साफ़ कांच के जार को गुणवत्ता खोए बिना बार-बार रीसाइकिल किया जा सकता है।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "soiled-paper-towel",
+    "name": { "en": "Food-Soiled Paper Towel", "te": "ఆహారం అంటిన పేపర్ టవల్", "hi": "सने हुए पेपर टॉवल" },
+    "icon": "🧻",
+    "bin": "compost",
+    "explorerBin": "compost",
+    "condition": "dirty",
+    "reason": {
+      "en": "Food-soiled paper cannot be recycled with clean paper; compost it if unbleached and free of chemicals.",
+      "te": "ఆహారం అంటిన కాగితాన్ని రీసైకిల్ చేయలేము; రసాయనాలు లేకపోతే కంపోస్ట్ చేయండి.",
+      "hi": "भोजन से सने कागज़ को रीसाइकिल नहीं किया जा सकता; रसायन-मुक्त होने पर इसे कम्पोस्ट करें।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "aluminum-can",
+    "name": { "en": "Rinsed Aluminum Soda Can", "te": "కడిగిన అల్యూమినియం క్యాన్", "hi": "धुला हुआ एल्युमीनियम कैन" },
+    "icon": "🥫",
+    "bin": "metal",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Aluminum cans are highly recyclable and recycling them saves large amounts of energy.",
+      "te": "అల్యూమినియం క్యాన్లను రీసైకిల్ చేయడం ద్వారా చాలా విద్యుత్ ఆదా అవుతుంది.",
+      "hi": "एल्युमीनियम कैन अत्यधिक रीसाइक्लिंग योग्य हैं और इन्हें रीसाइकिल करने से भारी ऊर्जा बचती है।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "styrofoam-cup",
+    "name": { "en": "Thermocol / Styrofoam Cup", "te": "థర్మాకోల్ కప్పు", "hi": "थर्मोकोल कप" },
+    "icon": "☕",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Expanded polystyrene (thermocol) is rarely accepted in household recycling and usually goes to reject/landfill waste.",
+      "te": "థర్మాకోల్ సాధారణంగా రీసైకిల్ కాదు కాబట్టి సాధారణ చెత్తలో వేయాలి.",
+      "hi": "थर्मोकोल आम तौर पर घरेलू रीसाइक्लिंग में नहीं लिया जाता और सामान्य कचरे में जाता है।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "cardboard-box-clean",
+    "name": { "en": "Dry Flattened Cardboard Box", "te": "పొడి కార్డ్‌బోర్డ్ పెట్టె", "hi": "सूखा चपटा कार्डबोर्ड बॉक्स" },
+    "icon": "📦",
+    "bin": "paper",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Clean, dry, flattened cardboard is ideal for paper recycling.",
+      "te": "శుభ్రమైన మరియు పొడిగా ఉన్న కార్డ్‌బోర్డ్ కాగితపు రీసైక్లింగ్‌కు అనువైనది.",
+      "hi": "साफ़ और सूखा कार्डबोर्ड कागज़ रीसाइक्लिंग के लिए सबसे उपयुक्त होता है।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "apple-core",
+    "name": { "en": "Apple Core", "te": "యాపిల్ ముక్క", "hi": "सेब का बचा हिस्सा" },
+    "icon": "🍎",
+    "bin": "compost",
+    "explorerBin": "compost",
+    "condition": null,
+    "reason": {
+      "en": "Fruit scraps decompose naturally and belong in wet/compost waste.",
+      "te": "పండ్ల వ్యర్థాలు త్వరగా కుళ్ళిపోయి కంపోస్ట్‌గా మారతాయి.",
+      "hi": "फलों के बचे हिस्से प्राकृतिक रूप से खाद में बदल जाते हैं।"
+    },
+    "bands": ["explorer", "achiever"],
+    "difficulty": 1
+  },
+  {
+    "id": "newspaper",
+    "name": { "en": "Old Newspaper", "te": "పాత వార్తాపత్రిక", "hi": "पुराना अख़बार" },
+    "icon": "📰",
+    "bin": "paper",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Dry newspapers are one of the easiest paper products to recycle or sell to local kabadiwalas.",
+      "te": "పొడి వార్తాపత్రికలను సులభంగా రీసైకిల్ చేయవచ్చు.",
+      "hi": "सूखे अख़बार आसानी से रीसाइकिल हो जाते हैं।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "greasy-pizza-box",
+    "name": { "en": "Greasy Pizza Box", "te": "నూనె మరకలున్న పిజ్జా పెట్టె", "hi": "तेल लगा पिज़्ज़ा बॉक्स" },
+    "icon": "🍕",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": "dirty",
+    "reason": {
+      "en": "Heavy oil and cheese soak into paper fibers and ruin paper recycling batches (tear off clean lid if possible; greasy base goes to compost/trash depending on local rules).",
+      "te": "నూనె మరకలున్న కార్డ్‌బోర్డ్ పేపర్ రీసైక్లింగ్‌ను పాడు చేస్తుంది కాబట్టి రీసైకిల్ బిన్‌లో వేయకూడదు.",
+      "hi": "तेल और चीज़ से सना कार्डबोर्ड रीसाइक्लिंग बैच को खराब कर देता है, इसलिए इसे रीसाइकिल में न डालें।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "milk-packet-rinsed",
+    "name": { "en": "Rinsed & Dried Milk Packet (LDPE)", "te": "కడిగి ఆరబెట్టిన పాల ప్యాకెట్", "hi": "धुला और सूखा दूध का पैकेट" },
+    "icon": "🥛",
+    "bin": "plastic",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "In many Indian cities, rinsed and dried single-layer LDPE milk pouches can be recycled in dry plastic collection, though local rules vary.",
+      "te": "కడిగి ఆరబెట్టిన పాల ప్యాకెట్లను చాలా నగరాల్లో పొడి ప్లాస్టిక్ రీసైక్లింగ్‌లో తీసుకుంటారు.",
+      "hi": "धोकर सुखाए गए दूध के पैकेट कई भारतीय शहरों में सूखे प्लास्टिक रीसाइक्लिंग में लिए जाते हैं (स्थानीय नियम भिन्न हो सकते हैं)।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "milk-packet-unrinsed",
+    "name": { "en": "Unrinsed Spoiled Milk Packet", "te": "కడగని పాలు మిగిలిన ప్యాకెట్", "hi": "बिना धुला दूध का पैकेट" },
+    "icon": "🧀",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": "dirty",
+    "reason": {
+      "en": "Leftover spoiled milk contaminates dry recyclables and attracts pests; it must be rinsed before recycling or placed in reject trash.",
+      "te": "మిగిలిన పాలు పొడి వ్యర్థాలను కలుషితం చేస్తాయి; కడగకపోతే చెత్తలో వేయాలి.",
+      "hi": "बचा हुआ दूध सूखे कचरे को दूषित करता है; धुले बिना यह रीसाइक्लिंग योग्य नहीं रहता।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "tetra-pak-rinsed",
+    "name": { "en": "Rinsed Tetra Pak Juice Carton", "te": "కడిగిన టెట్రా ప్యాక్ డబ్బా", "hi": "धुला हुआ टेट्रा पैक कार्टन" },
+    "icon": "🧃",
+    "bin": "paper",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Tetra Pak cartons are mostly paperboard with thin plastic/aluminum layers; when rinsed and flattened, specialized recyclers accept them (check local drop-offs; rules vary).",
+      "te": "కడిగి నొక్కిన టెట్రా ప్యాక్‌లను ప్రత్యేక రీసైక్లింగ్ కేంద్రాలకు ఇవ్వవచ్చు (స్థానిక నియమాలు మారవచ్చు).",
+      "hi": "धोए और चपटे किए गए टेट्रा पैक विशेष रीसाइक्लिंग केंद्रों पर स्वीकार किए जाते हैं (स्थानीय नियम भिन्न हो सकते हैं)।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 3
+  },
+  {
+    "id": "shampoo-sachet",
+    "name": { "en": "Multi-Layer Shampoo Sachet", "te": "షాంపూ సాచెట్", "hi": "शैम्पू का पाउच (सैशे)" },
+    "icon": "🧴",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Multi-layer metallized sachets fuse plastic and foil layers together and generally cannot be mechanically recycled in municipal bins.",
+      "te": "బహుళ-పొరల సాచెట్లు సాధారణ మున్సిపల్ బిన్లలో రీసైకిల్ కావు.",
+      "hi": "मल्टी-लेयर सैशे आम तौर पर नगरपालिका रीसाइक्लिंग में अलग नहीं किए जा सकते और अस्वीकृत कचरे में जाते हैं।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "coconut-shell",
+    "name": { "en": "Tender Coconut Shell", "te": "కొబ్బరి బోండాం / చిప్ప", "hi": "नारियल का खोल" },
+    "icon": "🥥",
+    "bin": "compost",
+    "explorerBin": "compost",
+    "condition": null,
+    "reason": {
+      "en": "Coconut shells are organic biomass; they take longer than peels to break down and are best shredded for compost or garden mulch.",
+      "te": "కొబ్బరి చిప్పలు సేంద్రీయ పదార్థం; చిన్న ముక్కలుగా చేసి కంపోస్ట్ చేయవచ్చు.",
+      "hi": "नारियल के खोल जैविक होते हैं; छोटे टुकड़ों में काटकर खाद या मल्च में उपयोग किए जा सकते हैं।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "used-aa-battery",
+    "name": { "en": "Used AA / AAA Batteries", "te": "వాడిన బ్యాటరీలు", "hi": "इस्तेमाल की हुई AA/AAA बैटरी" },
+    "icon": "🔋",
+    "bin": "hazardous",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Batteries contain heavy metals and corrosive electrolytes that can leak into soil and groundwater; drop them at hazardous or e-waste collection points.",
+      "te": "బ్యాటరీలలో విషపూరిత రసాయనాలు ఉంటాయి; వీటిని ప్రమాదకర వ్యర్థాల సేకరణ కేంద్రాలకు ఇవ్వాలి.",
+      "hi": "बैटरी में भारी धातुएं और रसायन होते हैं जो मिट्टी व पानी को प्रदूषित कर सकते हैं; इन्हें खतरनाक कचरा संग्रहण केंद्र में दें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "cfl-bulb",
+    "name": { "en": "Fused CFL / Fluorescent Bulb", "te": "పాడైన CFL బల్బ్", "hi": "ख़राब CFL बल्ब" },
+    "icon": "💡",
+    "bin": "hazardous",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "CFL bulbs contain small amounts of toxic mercury vapor; handle carefully without breaking and dispose of via hazardous/e-waste drop-off.",
+      "te": "CFL బల్బులలో పాదరసం ఉంటుంది; పగలకుండా జాగ్రత్తగా ప్రమాదకర వ్యర్థాల కేంద్రానికి ఇవ్వండి.",
+      "hi": "CFL बल्ब में पारा (मरकरी) होता है; इसे तोड़े बिना सुरक्षित रूप से खतरनाक/ई-कचरा केंद्र में दें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "medicine-blister-strip",
+    "name": { "en": "Empty Medicine Blister Strip", "te": "ఖాళీ మందుల స్ట్రిప్", "hi": "दवा की खाली पट्टी (ब्लिस्टर)" },
+    "icon": "💊",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Blister packs bond aluminum foil to PVC plastic, making them hard to recycle in standard bins; treat as dry reject waste unless a pharmacy take-back exists.",
+      "te": "మందుల స్ట్రిప్స్‌లో ప్లాస్టిక్ మరియు అల్యూమినియం కలిసి ఉంటాయి కాబట్టి సాధారణంగా రీసైకిల్ కావు.",
+      "hi": "ब्लिस्टर पैक में प्लास्टिक और फॉयल जुड़े होते हैं जो सामान्य रीसाइक्लिंग में अलग नहीं होते।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "expired-medicines",
+    "name": { "en": "Expired Syrups & Tablets", "te": "గడువు ముగిసిన మందులు", "hi": "एक्सपायर्ड दवाइयां और सिरप" },
+    "icon": "🩺",
+    "bin": "hazardous",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Never flush medicines or mix them into compost; active pharmaceuticals pollute waterways and should go to medical/hazardous take-back or domestic hazardous bins.",
+      "te": "గడువు ముగిసిన మందులను డ్రెయిన్‌లో పోయవద్దు; ప్రత్యేక వైద్య/ప్రమాదకర వ్యర్థాలలో వేయండి.",
+      "hi": "एक्सपायर्ड दवाइयों को नाली में न बहाएं; इन्हें घरेलू खतरनाक या मेडिकल वेस्ट संग्रहण में दें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "old-phone-charger",
+    "name": { "en": "Broken Phone Charger & Cable", "te": "పాడైన ఫోన్ ఛార్జర్ & కేబుల్", "hi": "टूटा हुआ फोन चार्जर और केबल" },
+    "icon": "🔌",
+    "bin": "e-waste",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Cables and chargers contain copper and electronic components; hand them over to authorized e-waste recyclers.",
+      "te": "ఛార్జర్లు మరియు కేబుల్స్‌లో రాగి మరియు ఎలక్ట్రానిక్ భాగాలు ఉంటాయి; వీటిని ఇ-వేస్ట్‌లో ఇవ్వాలి.",
+      "hi": "चार्जर और केबल में तांबा व इलेक्ट्रॉनिक हिस्से होते हैं; इन्हें अधिकृत ई-वेस्ट रीसाइक्लर को दें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "broken-smartphone",
+    "name": { "en": "Dead Smartphone", "te": "పనిచేయని స్మార్ట్‌ఫోన్", "hi": "ख़राब स्मार्टफोन" },
+    "icon": "📱",
+    "bin": "e-waste",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Phones hold valuable metals and lithium batteries that catch fire if crushed in regular trash; recycle through certified e-waste channels.",
+      "te": "స్మార్ట్‌ఫోన్లలో విలువైన లోహాలు మరియు లిథియం బ్యాటరీ ఉంటుంది; తప్పనిసరిగా ఇ-వేస్ట్‌లో వేయాలి.",
+      "hi": "स्मार्टफोन में कीमती धातुएं और लिथियम बैटरी होती है; इसे हमेशा प्रमाणित ई-वेस्ट में दें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "used-tea-leaves",
+    "name": { "en": "Used Chai / Tea Leaves", "te": "వాడిన టీ పొడి", "hi": "इस्तेमाल की हुई चाय की पत्ती" },
+    "icon": "🍵",
+    "bin": "compost",
+    "explorerBin": "compost",
+    "condition": null,
+    "reason": {
+      "en": "Loose tea leaves and coffee grounds are nitrogen-rich organic waste great for home composting.",
+      "te": "వాడిన టీ పొడి కంపోస్ట్ ఎరువుకు చాలా మంచిది.",
+      "hi": "चाय की पत्ती और कॉफी के अवशेष घर की खाद के लिए बहुत अच्छे होते हैं।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "ceramic-plate",
+    "name": { "en": "Chipped Ceramic Plate", "te": "పగిలిన సిరామిక్ ప్లేట్", "hi": "टूटी हुई सिरेमिक प्लेट" },
+    "icon": "🍽️",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Ceramics melt at a much higher temperature than bottle glass and ruin glass recycling batches, so wrap safely and put in trash.",
+      "te": "సిరామిక్ వస్తువులను గాజు రీసైక్లింగ్‌లో కలపకూడదు; జాగ్రత్తగా చుట్టి చెత్తలో వేయాలి.",
+      "hi": "सिरेमिक और कांच का गलनांक अलग होता है; यह कांच की रीसाइक्लिंग खराब कर देता है, इसलिए इसे कचरे में डालें।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "glass-sauce-bottle",
+    "name": { "en": "Empty Glass Sauce Bottle", "te": "ఖాళీ గాజు సాస్ సీసా", "hi": "कांच की खाली सॉस की बोतल" },
+    "icon": "🍾",
+    "bin": "glass",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Rinsed glass bottles can be melted down endlessly to make new glass containers.",
+      "te": "శుభ్రమైన గాజు సీసాలను కరిగించి కొత్త గాజు సీసాలుగా తయారు చేయవచ్చు.",
+      "hi": "धुली हुई कांच की बोतलों को पिघलाकर बार-बार नई बोतलें बनाई जा सकती हैं।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "vegetable-peels",
+    "name": { "en": "Onion & Potato Peels", "te": "ఉల్లి మరియు బంగాళదుంప తొక్కలు", "hi": "प्याज़ और आलू के छिलके" },
+    "icon": "🥔",
+    "bin": "compost",
+    "explorerBin": "compost",
+    "condition": null,
+    "reason": {
+      "en": "Raw kitchen vegetable scraps turn into rich compost and should stay separate from dry recyclables.",
+      "te": "కూరగాయల తొక్కలు తడి చెత్త; వీటిని కంపోస్ట్ బిన్‌లో వేయాలి.",
+      "hi": "सब्ज़ियों के छिलके गीला कचरा हैं और इन्हें कम्पोस्ट में डालना चाहिए।"
+    },
+    "bands": ["explorer", "achiever"],
+    "difficulty": 1
+  },
+  {
+    "id": "puja-flowers",
+    "name": { "en": "Withered Puja Flowers & Leaves", "te": "వాడిపోయిన పూలు మరియు ఆకులు", "hi": "सूखे पूजा के फूल और पत्तियां" },
+    "icon": "🌼",
+    "bin": "compost",
+    "explorerBin": "compost",
+    "condition": null,
+    "reason": {
+      "en": "Natural flowers and leaves are biodegradable; composting them keeps rivers clean and feeds garden soil (remove plastic ribbons first).",
+      "te": "పూలు మరియు ఆకులు సహజంగా కుళ్ళిపోతాయి; ప్లాస్టిక్ తొలగించి కంపోస్ట్ చేయండి.",
+      "hi": "प्राकृतिक फूल और पत्तियां जैविक हैं; प्लास्टिक हटाकर इन्हें कम्पोस्ट करें ताकि नदियां साफ़ रहें।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "thin-plastic-bag",
+    "name": { "en": "Thin Single-Use Plastic Carry Bag", "te": "పలుచని ప్లాస్టిక్ కవర్", "hi": "पतली सिंगल-यूज़ प्लास्टिक थैली" },
+    "icon": "🛍️",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Thin plastic film bags frequently jam sorting machines and are rarely accepted in curbside recycling (avoid or return only to dedicated film drop-offs where available).",
+      "te": "పలుచని ప్లాస్టిక్ కవర్లు రీసైక్లింగ్ యంత్రాలలో ఇరుక్కుపోతాయి; వాడకాన్ని తగ్గించండి.",
+      "hi": "पतली प्लास्टिक थैलियां रीसाइक्लिंग मशीनों में फंस जाती हैं और सामान्य रीसाइक्लिंग में नहीं ली जातीं।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "shiny-magazine",
+    "name": { "en": "Old Magazine & Notebook Paper", "te": "పాత మ్యాగజైన్ మరియు నోట్‌బుక్ కాగితం", "hi": "पुरानी मैगज़ीन और कॉपी के पन्ने" },
+    "icon": "📖",
+    "bin": "paper",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Dry paper notebooks and magazines are recyclable in the paper stream.",
+      "te": "పొడిగా ఉన్న పుస్తకాలు మరియు మ్యాగజైన్లను కాగితపు రీసైక్లింగ్‌లో వేయవచ్చు.",
+      "hi": "सूखी कॉपियां और मैगज़ीन पेपर रीसाइक्लिंग के लिए उपयुक्त हैं।"
+    },
+    "bands": ["explorer", "achiever"],
+    "difficulty": 1
+  },
+  {
+    "id": "tin-food-can",
+    "name": { "en": "Rinsed Steel / Tin Food Can", "te": "కడిగిన టిన్ క్యాన్", "hi": "धुला हुआ टिन का डिब्बा" },
+    "icon": "🥫",
+    "bin": "metal",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Rinsed steel and tin cans are easily separated by magnets and recycled.",
+      "te": "శుభ్రమైన టిన్ క్యాన్లను సులభంగా వేరు చేసి రీసైకిల్ చేయవచ్చు.",
+      "hi": "धुले हुए टिन और स्टील के डिब्बों को आसानी से रीसाइकिल किया जा सकता है।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "plastic-cling-wrap",
+    "name": { "en": "Used Plastic Cling Wrap", "te": "వాడిన ప్లాస్టిక్ రాప్", "hi": "इस्तेमाल की हुई प्लास्टिक क्लिंग रैप" },
+    "icon": "🎁",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Stretchy food cling film clogs sorting equipment and is usually soiled with food, so it goes to trash.",
+      "te": "ప్లాస్టిక్ రాప్ యంత్రాలలో ఇరుక్కుపోతుంది మరియు శుభ్రం చేయడం కష్టం కాబట్టి చెత్తలో వేయాలి.",
+      "hi": "फूड क्लिंग रैप मशीनों में उलझ जाती है और गंदी होने के कारण सामान्य कचरे में जाती है।"
+    },
+    "bands": ["explorer", "achiever"],
+    "difficulty": 2
+  },
+  {
+    "id": "chips-biscuit-wrapper",
+    "name": { "en": "Foil-Lined Chips Packet", "te": "చిప్స్ ప్యాకెట్ కవర్", "hi": "चिप्स या बिस्कुट का रैपर" },
+    "icon": "🍟",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Metallized multi-layer snack wrappers are non-recyclable in standard household streams; keep them out of wet and clean dry recyclables unless your city runs specialized MLP collection.",
+      "te": "చిప్స్ ప్యాకెట్లు బహుళ పొరలతో ఉంటాయి కాబట్టి సాధారణంగా రీసైకిల్ కావు.",
+      "hi": "चिप्स के मल्टी-लेयर रैपर आम घरेलू रीसाइक्लिंग में रीसाइकिल नहीं होते (कुछ शहरों में विशेष MLP संग्रहण हो सकता है)।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "eggshells",
+    "name": { "en": "Crushed Eggshells", "te": "గుడ్డు పెంకులు", "hi": "अंडे के छिलके" },
+    "icon": "🥚",
+    "bin": "compost",
+    "explorerBin": "compost",
+    "condition": null,
+    "reason": {
+      "en": "Eggshells are organic and add calcium to compost when crushed.",
+      "te": "గుడ్డు పెంకులను నలిపి కంపోస్ట్‌లో వేస్తే మట్టికి కాల్షియం లభిస్తుంది.",
+      "hi": "अंडे के छिलकों को कुचलकर खाद में डालने से मिट्टी को कैल्शियम मिलता है।"
+    },
+    "bands": ["explorer", "achiever"],
+    "difficulty": 1
+  },
+  {
+    "id": "broken-earphones",
+    "name": { "en": "Broken Wired Earphones", "te": "పాడైన ఇయర్‌ఫోన్లు", "hi": "टूटे हुए ईयरफोन" },
+    "icon": "🎧",
+    "bin": "e-waste",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Earphones contain small speakers, wiring, and circuit bits that belong in e-waste recycling.",
+      "te": "ఇయర్‌ఫోన్లలో చిన్న వైర్లు మరియు ఎలక్ట్రానిక్ భాగాలు ఉంటాయి; వీటిని ఇ-వేస్ట్‌లో ఇవ్వాలి.",
+      "hi": "ईयरफोन में तार और छोटे इलेक्ट्रॉनिक हिस्से होते हैं; इन्हें ई-वेस्ट में दें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "paint-can-leftover",
+    "name": { "en": "Leftover Chemical Paint Tin", "te": "మిగిలిన పెయింట్ డబ్బా", "hi": "बचे हुए केमिकल पेंट का डिब्बा" },
+    "icon": "🎨",
+    "bin": "hazardous",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Solvent-based paints and thinners are toxic and flammable; dispose of them as household hazardous waste.",
+      "te": "పెయింట్ మరియు థిన్నర్లు విషపూరితమైనవి; ప్రమాదకర వ్యర్థాల విభాగంలో వేయాలి.",
+      "hi": "पेंट और थिनर जहरीले व ज्वलनशील होते हैं; इन्हें घरेलू खतरनाक कचरे में डालें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "sanitary-diaper-waste",
+    "name": { "en": "Used Diaper / Sanitary Waste", "te": "వాడిన డైపర్ / శానిటరీ వ్యర్థం", "hi": "इस्तेमाल किया हुआ डायपर / सैनिटरी कचरा" },
+    "icon": "🩹",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Sanitary waste is bio-contaminated and non-recyclable; wrap in newspaper or a marked pouch and place in domestic reject/sanitary trash.",
+      "te": "శానిటరీ వ్యర్థాలను కాగితంలో చుట్టి ప్రత్యేక చెత్త/ట్రాష్ బిన్‌లో వేయాలి.",
+      "hi": "सैनिटरी कचरा रीसाइकिल नहीं होता; इसे कागज़ में लपेटकर घरेलू रिजेक्ट/सैनिटरी कचरे में डालें।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "oily-takeout-container",
+    "name": { "en": "Oily Unwashed Plastic Takeout Box", "te": "నూనె అంటిన ప్లాస్టిక్ బాక్స్", "hi": "तेल लगा बिना धुला प्लास्टिक डिब्बा" },
+    "icon": "🥡",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": "dirty",
+    "reason": {
+      "en": "Food grease and curry stains contaminate plastic recycling batches; wash thoroughly before recycling or place in trash if heavily soiled.",
+      "te": "నూనె మరియు ఆహార మరకలు ప్లాస్టిక్ రీసైక్లింగ్‌ను పాడుచేస్తాయి; కడగకపోతే చెత్తలో వేయాలి.",
+      "hi": "तेल और खाने के दाग प्लास्टिक रीसाइक्लिंग को खराब करते हैं; बिना धुले इसे रीसाइक्लिंग में न डालें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "clean-hdpe-detergent-bottle",
+    "name": { "en": "Rinsed HDPE Detergent Bottle", "te": "కడిగిన డిటర్జెంట్ సీసా", "hi": "धुली हुई डिटर्जेंट की बोतल" },
+    "icon": "🧴",
+    "bin": "plastic",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Rigid HDPE (#2) bottles are among the most widely recycled household plastics once emptied and rinsed.",
+      "te": "ఖాళీ చేసి కడిగిన గట్టి HDPE ప్లాస్టిక్ సీసాలు సులభంగా రీసైకిల్ అవుతాయి.",
+      "hi": "खाली और धुली हुई सख्त HDPE (#2) बोतलें आसानी से रीसाइकिल हो जाती हैं।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "steel-scrap-lid",
+    "name": { "en": "Broken Stainless Steel Lid", "te": "విరిగిన స్టీల్ మూత", "hi": "टूटा हुआ स्टील का ढक्कन" },
+    "icon": "🪙",
+    "bin": "metal",
+    "explorerBin": "recycle",
+    "condition": null,
+    "reason": {
+      "en": "Scrap stainless steel and iron items are valuable recyclable metals.",
+      "te": "పాత స్టీల్ మరియు ఇనుప వస్తువులను మెటల్ రీసైక్లింగ్‌లో వేయవచ్చు.",
+      "hi": "ख़राब स्टील और लोहे की वस्तुएं मूल्यवान रीसाइकिल होने वाली धातु हैं।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "paper-grocery-bag",
+    "name": { "en": "Clean Brown Paper Grocery Bag", "te": "శుభ్రమైన బ్రౌన్ పేపర్ బ్యాగ్", "hi": "साफ़ भूरा कागज़ का थैला" },
+    "icon": "🛍️",
+    "bin": "paper",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Clean kraft paper bags can be reused or recycled with paper waste.",
+      "te": "శుభ్రమైన కాగితపు సంచులను మళ్ళీ వాడవచ్చు లేదా పేపర్ రీసైక్లింగ్‌లో వేయవచ్చు.",
+      "hi": "साफ़ कागज़ के थैलों का दोबारा उपयोग किया जा सकता है या इन्हें पेपर रीसाइक्लिंग में दिया जा सकता है।"
+    },
+    "bands": ["explorer", "achiever", "innovator"],
+    "difficulty": 1
+  },
+  {
+    "id": "clean-aluminum-foil",
+    "name": { "en": "Clean Balled Aluminum Foil", "te": "శుభ్రమైన అల్యూమినియం ఫాయిల్", "hi": "साफ़ एल्युमीनियम फॉयल" },
+    "icon": "🧆",
+    "bin": "metal",
+    "explorerBin": "recycle",
+    "condition": "clean",
+    "reason": {
+      "en": "Clean aluminum foil rolled into a ball can be recycled with metals in many cities; food-crusted foil cannot.",
+      "te": "ఆహారం అంటని శుభ్రమైన అల్యూమినియం ఫాయిల్‌ను ముద్దగా చేసి మెటల్ రీసైక్లింగ్‌లో వేయవచ్చు.",
+      "hi": "साफ़ एल्युमीनियम फॉयल को गोला बनाकर धातु रीसाइक्लिंग में दिया जा सकता है; गंदे फॉयल को नहीं।"
+    },
+    "bands": ["innovator"],
+    "difficulty": 3
+  },
+  {
+    "id": "thermometer-mercury",
+    "name": { "en": "Old Mercury Thermometer", "te": "పాత పాదరసం థర్మామీటర్", "hi": "पुराना पारा थर्मामीटर" },
+    "icon": "🌡️",
+    "bin": "hazardous",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Mercury is highly toxic to humans and aquatic ecosystems; never throw it in regular trash—use hazardous waste disposal.",
+      "te": "పాదరసం చాలా ప్రమాదకరమైన విషపదార్థం; దీనిని ప్రమాదకర వ్యర్థాలలో మాత్రమే ఇవ్వాలి.",
+      "hi": "पारा अत्यधिक विषैला होता है; इसे सामान्य कचरे में कभी न फेंकें, केवल खतरनाक कचरा संग्रहण में दें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 2
+  },
+  {
+    "id": "broken-window-glass",
+    "name": { "en": "Broken Window Pane Glass", "te": "పగిలిన కిటికీ అద్దం", "hi": "टूटा हुआ खिड़की का शीशा" },
+    "icon": "🪟",
+    "bin": "trash",
+    "explorerBin": "trash",
+    "condition": null,
+    "reason": {
+      "en": "Window glass is treated differently from bottle/jar glass and melts at a different temperature; wrap securely in thick paper and place in trash.",
+      "te": "కిటికీ అద్దం సీసా గాజు కంటే భిన్నంగా ఉంటుంది; కాగితంలో సురక్షితంగా చుట్టి చెత్తలో వేయాలి.",
+      "hi": "खिड़की का शीशा बोतल के कांच से अलग होता है; इसे मोटे कागज़ में सुरक्षित लपेटकर कचरे में डालें।"
+    },
+    "bands": ["achiever", "innovator"],
+    "difficulty": 3
+  }
+]

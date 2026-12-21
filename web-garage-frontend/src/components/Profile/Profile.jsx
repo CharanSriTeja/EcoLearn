@@ -1,224 +1,330 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Edit, Save, X, Camera, User, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { useTranslation } from 'react-i18next';
+import api from '../../utils/api';
+import { AppShell } from '../layout/AppShell';
+import { Alert, Button, Card, Input, PageHeader, Skeleton, Spinner } from '../ui';
+import { buildStudyNavItems, performLogout } from '../../pages/study/studyNav';
 
 const Profile = () => {
-  // Styles object from your original code
-  const styles = {
-    profileContainer: { maxWidth: '600px', margin: '2rem auto', padding: '1rem', fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" },
-    profileCard: { background: 'white', borderRadius: '12px', padding: '2rem', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)', border: '1px solid #e5e7eb', transition: 'all 0.3s ease' },
-    header: { textAlign: 'center', marginBottom: '2rem', color: '#1f2937' },
-    title: { fontSize: '1.8rem', fontWeight: '700', margin: '0', color: '#1f2937' },
-    profileImageSection: { display: 'flex', justifyContent: 'center', marginBottom: '2rem' },
-    imageContainer: { position: 'relative', display: 'inline-block' },
-    profileImage: { width: '120px', height: '120px', borderRadius: '50%', objectFit: 'cover', border: '4px solid #10b981', boxShadow: '0 4px 16px rgba(16, 185, 129, 0.2)', transition: 'all 0.3s ease' },
-    defaultAvatar: { width: '120px', height: '120px', borderRadius: '50%', backgroundColor: '#6ee7b7', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '4px solid #10b981', boxShadow: '0 4px 16px rgba(16, 185, 129, 0.2)' },
-    cameraButton: { position: 'absolute', bottom: '0', right: '0', background: '#10b981', color: 'white', border: 'none', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 8px rgba(16, 185, 129, 0.4)', transition: 'all 0.3s ease' },
-    hiddenInput: { display: 'none' },
-    formGrid: { display: 'grid', gap: '1.5rem' },
-    fieldGroup: { display: 'flex', flexDirection: 'column' },
-    label: { fontSize: '0.9rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' },
-    input: { padding: '0.75rem 1rem', border: '1px solid #d1d5db', borderRadius: '8px', fontSize: '1rem', transition: 'all 0.2s ease', backgroundColor: 'white', outline: 'none' },
-    inputFocus: { borderColor: '#10b981', boxShadow: '0 0 0 3px rgba(16, 185, 129, 0.1)' },
-    select: { padding: '0.75rem 1rem', border: '1px solid #d1d5db', borderRadius: '8px', fontSize: '1rem', backgroundColor: 'white', cursor: 'pointer', outline: 'none', transition: 'all 0.2s ease' },
-    displayValue: { padding: '0.75rem 1rem', backgroundColor: '#f9fafb', border: '1px solid transparent', borderRadius: '8px', fontSize: '1rem', color: '#1f2937', minHeight: '1.25rem' },
-    buttonGroup: { display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2rem' },
-    button: { display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1.5rem', border: 'none', borderRadius: '8px', fontSize: '1rem', fontWeight: '600', cursor: 'pointer', transition: 'all 0.2s ease', textTransform: 'none' },
-    editButton: { background: '#10b981', color: 'white', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' },
-    saveButton: { background: '#10b981', color: 'white', boxShadow: '0 2px 4px rgba(16, 185, 129, 0.2)' },
-    cancelButton: { background: '#f3f4f6', color: '#374151', boxShadow: '0 2px 4px rgba(0, 0, 0, 0.05)' },
-    buttonHover: { transform: 'translateY(-2px)', boxShadow: '0 6px 20px rgba(76, 175, 80, 0.4)' },
-    // NECESSARY CHANGE: Style for centering the spinner
-    spinnerContainer: { display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }
-  };
-  
-  // NECESSARY CHANGE: Add spinner animation and styles within a style tag
-  const componentStyles = `
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .spinner {
-      border: 5px solid #e8f5e8; /* Light green */
-      border-top: 5px solid #4caf50; /* Dark green */
-      border-radius: 50%;
-      width: 50px;
-      height: 50px;
-      animation: spin 1s linear infinite;
-    }
-    @media (max-width: 768px) {
-      /* Your responsive styles */
-    }
-  `;
-
+  const { t } = useTranslation(['dashboard', 'nav', 'auth']);
   const [profileData, setProfileData] = useState(null);
   const [editData, setEditData] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
-  const [focusedInput, setFocusedInput] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  
+  const [isSaving, setIsSaving] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+
   const fileInputRef = useRef(null);
-  const categories = ['School', 'College','UG','PG'];
+  const categories = [
+    { value: 'school', label: t('auth:educationLevels.school') },
+    { value: 'intermediate', label: t('auth:educationLevels.intermediate') },
+    { value: 'ug', label: t('auth:educationLevels.ug') },
+    { value: 'pg', label: t('auth:educationLevels.pg') },
+  ];
+  const categoryLabelMap = Object.fromEntries(categories.map((c) => [c.value, c.label]));
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchProfileData = async () => {
       const token = localStorage.getItem('token');
       if (token) {
-        axios.defaults.headers.common['x-auth-token'] = token;
         try {
-          const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/profile`);
+          const res = await api.get('/profile');
+          const normalizedEdu = String(res.data.educationType || 'school').toLowerCase();
+          const mappedCategory = ['school', 'intermediate', 'ug', 'pg'].includes(normalizedEdu)
+            ? normalizedEdu
+            : normalizedEdu === 'college'
+              ? 'ug'
+              : 'school';
           const userData = {
             ...res.data,
-            category: res.data.educationType
+            category: mappedCategory,
           };
           setProfileData(userData);
           setEditData(userData);
         } catch (error) {
-          console.error("Failed to fetch profile data:", error);
+          console.error('Failed to fetch profile data:', error);
+          setFeedback({ tone: 'danger', text: t('dashboard:profile.messages.loadError') });
         }
       }
       setIsLoading(false);
     };
     fetchProfileData();
-  }, []);
+  }, [t]);
 
   const handleEdit = () => {
+    setFeedback(null);
     setEditData(profileData);
     setIsEditing(true);
   };
 
   const handleSave = async () => {
+    setIsSaving(true);
+    setFeedback(null);
     try {
-      const dataToSave = { ...editData, educationType: editData.category };
-      const res = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/profile`, dataToSave);
-      const updatedData = { ...res.data, category: res.data.educationType };
+      const dataToSave = {
+        name: editData.name,
+        email: editData.email,
+        educationType: editData.category,
+        profilePicture: editData.profilePicture ?? '',
+      };
+      const res = await api.put('/profile', dataToSave);
+      const updatedData = { ...res.data, category: res.data.educationType || editData.category };
       setProfileData(updatedData);
       setEditData(updatedData);
       setIsEditing(false);
-      alert('Profile updated successfully!');
+      setFeedback({ tone: 'success', text: t('dashboard:profile.messages.saveSuccess') });
     } catch (error) {
       console.error('Error updating profile:', error);
-      alert('Failed to update profile. Please try again.');
+      setFeedback({
+        tone: 'danger',
+        text: error.response?.data?.msg || t('dashboard:profile.messages.saveError'),
+      });
+    } finally {
+      setIsSaving(false);
     }
   };
 
   const handleCancel = () => {
+    setFeedback(null);
     setEditData(profileData);
     setIsEditing(false);
-    setFocusedInput(null);
   };
 
   const handleInputChange = (field, value) => {
-    setEditData(prev => ({ ...prev, [field]: value }));
+    setEditData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleImageUpload = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        setEditData(prev => ({ ...prev, profilePicture: e.target.result }));
-      };
-      reader.readAsDataURL(file);
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setFeedback({ tone: 'danger', text: t('dashboard:profile.messages.invalidImage') });
+      return;
     }
+    if (file.size > 5 * 1024 * 1024) {
+      setFeedback({ tone: 'danger', text: t('dashboard:profile.messages.imageTooLarge') });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX_DIM = 256;
+        const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        setFeedback(null);
+        setEditData((prev) => ({ ...prev, profilePicture: compressedDataUrl }));
+      };
+      img.onerror = () => {
+        setFeedback({ tone: 'danger', text: t('dashboard:profile.messages.invalidImage') });
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
   };
 
   const triggerImageUpload = () => {
     fileInputRef.current?.click();
   };
 
-  // NECESSARY CHANGE: Display spinner while loading
+  const studentNav = buildStudyNavItems(
+    () => performLogout(t('dashboard:student.logoutConfirm')),
+    { t }
+  );
+
   if (isLoading || !profileData) {
     return (
-      <div style={styles.spinnerContainer}>
-        <div className="spinner"></div>
-      </div>
+      <AppShell
+        pageTitle={t('dashboard:profile.pageTitle')}
+        brandTo="/student-dashboard"
+        navItems={studentNav}
+      >
+        <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6" aria-busy={isLoading || undefined}>
+          {feedback ? (
+            <Alert tone={feedback.tone}>{feedback.text}</Alert>
+          ) : (
+            <Card className="space-y-4">
+              <div className="flex items-center gap-3">
+                <Spinner size="md" label={t('dashboard:profile.loadingLabel')} />
+                <p className="m-0 text-base font-semibold">{t('dashboard:profile.loading')}</p>
+              </div>
+              <Skeleton variant="circle" />
+              <Skeleton variant="line" />
+              <Skeleton variant="line" />
+            </Card>
+          )}
+        </div>
+      </AppShell>
     );
   }
-  
+
   const currentData = isEditing ? editData : profileData;
 
   return (
-    <>
-      {/* NECESSARY CHANGE: Inject the styles into the document head */}
-      <style>{componentStyles}</style>
-      <div style={styles.profileContainer} className="profileContainer">
-        
-        {/* Back Button */}
-        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '1.5rem' }}>
-          <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#6b7280', fontSize: '1rem', padding: 0, fontWeight: '500' }}>
-            <ArrowLeft size={20} /> Back to Dashboard
-          </button>
-        </div>
+    <AppShell
+      pageTitle={t('dashboard:profile.pageTitle')}
+      brandTo="/student-dashboard"
+      navItems={studentNav}
+    >
+      <div className="mx-auto max-w-2xl space-y-6 px-4 py-8 sm:px-6">
+        <PageHeader
+          title={t('dashboard:profile.heading')}
+          subtitle={t('dashboard:profile.subtitle')}
+          backAction={
+            <Button variant="ghost" size="sm" onClick={() => navigate('/student-dashboard')}>
+              <ArrowLeft size={18} aria-hidden="true" />
+              <span>{t('nav:public.backToDashboard')}</span>
+            </Button>
+          }
+        />
 
-        <div style={styles.profileCard}>
-          <div style={styles.header}>
-            <h1 style={styles.title}>Student Profile</h1>
-          </div>
-          <div style={styles.profileImageSection}>
-            <div style={styles.imageContainer}>
+        {feedback && (
+          <Alert tone={feedback.tone} onDismiss={() => setFeedback(null)}>
+            {feedback.text}
+          </Alert>
+        )}
+
+        <Card tone="elevated" className="space-y-6">
+          <div className="flex justify-center">
+            <div className="relative inline-block">
               {currentData.profilePicture ? (
-                <img src={currentData.profilePicture} alt="Profile" style={styles.profileImage} />
+                <img
+                  src={currentData.profilePicture}
+                  alt={t('dashboard:profile.avatar.alt')}
+                  className="h-28 w-28 rounded-full border-4 border-primary object-cover shadow-eco-md"
+                />
               ) : (
-                <div style={styles.defaultAvatar}><User size={48} color="white" /></div>
+                <div
+                  aria-label={t('dashboard:profile.avatar.defaultLabel')}
+                  className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-primary bg-primary-soft text-on-primary-soft shadow-eco-md"
+                >
+                  <User size={48} aria-hidden="true" />
+                </div>
               )}
+
               {isEditing && (
                 <>
-                  <button style={styles.cameraButton} onClick={triggerImageUpload}>
-                    <Camera size={16} />
+                  <button
+                    type="button"
+                    onClick={triggerImageUpload}
+                    aria-label={t('dashboard:profile.avatar.uploadButton')}
+                    className="absolute -bottom-1 -right-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border-2 border-surface bg-primary text-on-primary shadow-eco-md hover:bg-primary-hover"
+                  >
+                    <Camera size={18} aria-hidden="true" />
                   </button>
-                  <input type="file" ref={fileInputRef} onChange={handleImageUpload} accept="image/*" style={styles.hiddenInput} />
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleImageUpload}
+                    accept="image/*"
+                    className="sr-only"
+                    aria-label={t('dashboard:profile.avatar.chooseFile')}
+                  />
                 </>
               )}
             </div>
           </div>
-          <div style={styles.formGrid}>
-            <div style={styles.fieldGroup}>
-              <label style={styles.label}>Full Name</label>
-              {isEditing ? (
-                <input type="text" value={editData.name} onChange={(e) => handleInputChange('name', e.target.value)} style={styles.input} />
-              ) : (
-                <div style={styles.displayValue}>{currentData.name}</div>
-              )}
-            </div>
-            <div style={styles.fieldGroup}>
-              <label style={styles.label}>Email Address</label>
-              <div style={styles.displayValue}>{currentData.email}</div>
-            </div>
-            <div style={styles.fieldGroup}>
-              <label style={styles.label}>School/College Name</label>
-              {isEditing ? (
-                <input type="text" value={editData.school} onChange={(e) => handleInputChange('school', e.target.value)} style={styles.input} />
-              ) : (
-                <div style={styles.displayValue}>{currentData.school}</div>
-              )}
-            </div>
-            <div style={styles.fieldGroup}>
-              <label style={styles.label}>Category</label>
-              {isEditing ? (
-                <select value={editData.category} onChange={(e) => handleInputChange('category', e.target.value)} style={styles.select}>
-                  {categories.map(category => (<option key={category} value={category}>{category}</option>))}
-                </select>
-              ) : (
-                <div style={styles.displayValue}>{currentData.category}</div>
-              )}
-            </div>
-          </div>
-          <div style={styles.buttonGroup}>
+
+          <div className="space-y-4">
             {isEditing ? (
-              <>
-                <button style={{...styles.button, ...styles.saveButton}} onClick={handleSave}><Save size={18} /> Save Changes</button>
-                <button style={{...styles.button, ...styles.cancelButton}} onClick={handleCancel}><X size={18} /> Cancel</button>
-              </>
+              <Input
+                id="profile-name"
+                label={t('dashboard:profile.fields.fullName')}
+                type="text"
+                autoComplete="name"
+                value={editData.name}
+                onChange={(e) => handleInputChange('name', e.target.value)}
+              />
             ) : (
-              <button style={{...styles.button, ...styles.editButton}} onClick={handleEdit}><Edit size={18} /> Edit Profile</button>
+              <div className="space-y-1">
+                <p className="m-0 text-sm font-semibold text-text-muted">
+                  {t('dashboard:profile.fields.fullName')}
+                </p>
+                <div className="rounded-control border border-border-subtle bg-surface-muted px-3.5 py-2.5 text-base text-text">
+                  {currentData.name}
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-1">
+              <p className="m-0 text-sm font-semibold text-text-muted">
+                {t('dashboard:profile.fields.email')}
+              </p>
+              <div className="rounded-control border border-border-subtle bg-surface-muted px-3.5 py-2.5 text-base text-text">
+                {currentData.email}
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <p className="m-0 text-sm font-semibold text-text-muted">
+                {t('dashboard:profile.fields.schoolName')}
+              </p>
+              <div className="rounded-control border border-border-subtle bg-surface-muted px-3.5 py-2.5 text-base text-text">
+                {currentData.school}
+              </div>
+              {isEditing && (
+                <p className="m-0 text-xs text-text-muted">
+                  School/college is fixed after signup.
+                </p>
+              )}
+            </div>
+
+            {isEditing ? (
+              <Input
+                as="select"
+                id="profile-category"
+                label={t('dashboard:profile.fields.category')}
+                value={editData.category}
+                onChange={(e) => handleInputChange('category', e.target.value)}
+              >
+                {categories.map((category) => (
+                  <option key={category.value} value={category.value}>
+                    {category.label}
+                  </option>
+                ))}
+              </Input>
+            ) : (
+              <div className="space-y-1">
+                <p className="m-0 text-sm font-semibold text-text-muted">
+                  {t('dashboard:profile.fields.category')}
+                </p>
+                <div className="rounded-control border border-border-subtle bg-surface-muted px-3.5 py-2.5 text-base text-text">
+                  {categoryLabelMap[currentData.category] || currentData.category}
+                </div>
+              </div>
             )}
           </div>
-        </div>
+
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            {isEditing ? (
+              <>
+                <Button variant="primary" loading={isSaving} onClick={handleSave}>
+                  <Save size={18} aria-hidden="true" />
+                  <span>{t('dashboard:profile.actions.save')}</span>
+                </Button>
+                <Button variant="secondary" onClick={handleCancel}>
+                  <X size={18} aria-hidden="true" />
+                  <span>{t('dashboard:profile.actions.cancel')}</span>
+                </Button>
+              </>
+            ) : (
+              <Button variant="primary" onClick={handleEdit}>
+                <Edit size={18} aria-hidden="true" />
+                <span>{t('dashboard:profile.actions.edit')}</span>
+              </Button>
+            )}
+          </div>
+        </Card>
       </div>
-    </>
+    </AppShell>
   );
 };
 

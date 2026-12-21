@@ -1,0 +1,22 @@
+{
+  "gameId": "hidden-water",
+  "band": "explorer",
+  "level": 5,
+  "reviewed": false,
+  "title": {
+    "en": "Level 5: Drought Year",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Severe drought cuts rainfall budget by 20% across 5 food estimates and 4 farm plots.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "itemCount": 5,
+    "rainfallMultiplier": 0.8,
+    "calorieMultiplier": 1,
+    "incomeMultiplier": 1
+  }
+}

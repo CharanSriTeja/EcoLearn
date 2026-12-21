@@ -1,0 +1,24 @@
+{
+  "gameId": "river-forensic",
+  "band": "achiever",
+  "level": 2,
+  "reviewed": false,
+  "title": {
+    "en": "Level 2: Two Competing Suspects",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Differentiate acidic metal effluent from normal tributaries (4 tests).",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseIds": [
+      "rf-plating-acid-metals"
+    ],
+    "maxBudget": 4,
+    "forceDilution": false,
+    "suspectLimit": 3
+  }
+}

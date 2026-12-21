@@ -1,0 +1,24 @@
+{
+  "gameId": "river-forensic",
+  "band": "innovator",
+  "level": 3,
+  "reviewed": false,
+  "title": {
+    "en": "Level 3: Non-Point Runoff",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "ruleHint": {
+    "en": "Spot nitrate fertilizer runoff feeding algal night-time crashes.",
+    "te": "TODO te",
+    "hi": "TODO hi"
+  },
+  "params": {
+    "caseIds": [
+      "rf-fertilizer-algal"
+    ],
+    "maxBudget": 4,
+    "forceDilution": false,
+    "suspectLimit": 3
+  }
+}

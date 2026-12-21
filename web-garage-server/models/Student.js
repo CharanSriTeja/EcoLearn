@@ -2,6 +2,8 @@ const mongoose = require('mongoose');
 const { Schema } = mongoose;
 const bcrypt = require('bcryptjs');
 
+const { VALID_BANDS } = require('../utils/studentBand');
+
 const StudentSchema = new Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
@@ -9,7 +11,10 @@ const StudentSchema = new Schema({
   age: { type: Number },
   address: { type: String },
   educationType: { type: String },
+  grade: { type: Number, min: 5, max: 12 },
+  band: { type: String, enum: VALID_BANDS, default: 'explorer' },
   school: { type: String, required: true },
+  profilePicture: { type: String, default: '' },
   ecoPoints: { type: Number, default: 0 },
   streak: { type: Number, default: 0 },
   lastActive: { type: Date },

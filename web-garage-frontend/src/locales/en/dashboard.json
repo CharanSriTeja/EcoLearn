@@ -1,0 +1,131 @@
+{
+  "bands": {
+    "explorer": "Explorer",
+    "achiever": "Achiever",
+    "innovator": "Innovator"
+  },
+  "student": {
+    "pageTitle": "Student Dashboard",
+    "loading": "Loading dashboard...",
+    "loadingLabel": "Loading dashboard",
+    "logoutConfirm": "Are you sure you want to logout?",
+    "welcome": "Welcome back, {{name}}!",
+    "subtitle": "Ready to make a difference today?",
+    "streak_one": "{{count}} Day Streak!",
+    "streak_other": "{{count}} Day Streak!",
+    "summaryStatsLabel": "Summary statistics",
+    "ecoPoints": "Eco Points",
+    "badgesEarned": "Badges Earned",
+    "quickActions": {
+      "heading": "Quick Actions",
+      "takeQuiz": "Take a Quiz",
+      "viewLeaderboard": "View LeaderBoard"
+    },
+    "badges": {
+      "heading": "Your Eco Badges",
+      "empty": "No Badges Earned"
+    },
+    "tasks": {
+      "heading": "Teacher-Assigned Tasks",
+      "viewAll": "View All Tasks ({{count}})",
+      "pointsBadge": "{{points}} pts",
+      "actionResubmit": "Edit & Resubmit",
+      "actionView": "View Task",
+      "actionOpen": "Open Task",
+      "emptyTitle": "No tasks assigned yet",
+      "emptyDescription": "No tasks have been assigned by your teacher yet."
+    },
+    "impact": {
+      "heading": "Your Environmental Impact",
+      "co2Saved": "CO₂ Saved",
+      "kgValue": "{{value}} kg",
+      "treesEquiv_one": "Equivalent to planting {{count}} tree this month!",
+      "treesEquiv_other": "Equivalent to planting {{count}} trees this month!",
+      "plasticReduced": "Plastic Reduced",
+      "bottlesDiverted_one": "{{count}} plastic bottle diverted from landfills!",
+      "bottlesDiverted_other": "{{count}} plastic bottles diverted from landfills!",
+      "weeklyGoal": "Weekly Goal Progress",
+      "keepGoing": "Keep going! You're doing great this week."
+    }
+  },
+  "profile": {
+    "pageTitle": "Student Profile",
+    "heading": "Student Profile",
+    "subtitle": "Manage your personal information and education level.",
+    "loading": "Loading profile...",
+    "loadingLabel": "Loading profile",
+    "fields": {
+      "fullName": "Full Name",
+      "email": "Email Address",
+      "schoolName": "School/College Name",
+      "category": "Category"
+    },
+    "actions": {
+      "edit": "Edit Profile",
+      "save": "Save Changes",
+      "cancel": "Cancel"
+    },
+    "avatar": {
+      "alt": "Profile",
+      "defaultLabel": "Default profile avatar",
+      "uploadButton": "Upload profile photo",
+      "chooseFile": "Choose profile photo file"
+    },
+    "messages": {
+      "loadError": "Could not load profile details.",
+      "saveSuccess": "Profile updated successfully!",
+      "saveError": "Failed to update profile. Please try again.",
+      "invalidImage": "Please select a valid image file.",
+      "imageTooLarge": "Profile photo must be smaller than 2 MB."
+    }
+  },
+  "leaderboard": {
+    "pageTitle": "Eco Leaderboard",
+    "heading": "Eco Leaderboard",
+    "subtitle": "Top eco warriors making a difference",
+    "loading": "Loading Leaderboard...",
+    "loadingLabel": "Loading leaderboard",
+    "errorTitle": "Could not load leaderboard",
+    "errorMessage": "Could not load the leaderboard. Please try again later.",
+    "tableCaption": "Student Eco Points Leaderboard",
+    "studentCount_one": "{{count}} Student",
+    "studentCount_other": "{{count}} Students",
+    "totalPoints": "{{points}} Total Points",
+    "classValue": "Class {{name}}",
+    "columns": {
+      "globalRank": "Global Rank",
+      "collegeRank": "School / College Rank",
+      "student": "Student",
+      "school": "School",
+      "class": "Class",
+      "ecoPoints": "Eco Points"
+    },
+    "filters": {
+      "searchLabel": "Search students",
+      "searchPlaceholder": "Search students...",
+      "schoolLabel": "Filter by school",
+      "allSchools": "All Schools",
+      "classLabel": "Filter by class",
+      "classPlaceholder": "Filter by class..."
+    },
+    "emptyTitle": "No students found",
+    "emptyDescription": "Try adjusting your filters or search term"
+  },
+  "notifications": {
+    "pageTitle": "Your Notifications",
+    "heading": "Your Notifications",
+    "subtitle": "Tasks due today or past their due date.",
+    "loading": "Loading your notifications...",
+    "loadingLabel": "Loading notifications",
+    "errorTitle": "Notifications unavailable",
+    "errorMessage": "Could not load notifications right now.",
+    "overdueBadge": "Overdue Task",
+    "dueTodayBadge": "Task Due Today",
+    "pointsAtStake_one": "{{count}} Eco Point at stake",
+    "pointsAtStake_other": "{{count}} Eco Points at stake",
+    "completeAction": "Go Complete It",
+    "emptyTitle": "All caught up!",
+    "emptyDescription": "You have no urgent tasks or notifications right now.",
+    "returnAction": "Return to Dashboard"
+  }
+}
