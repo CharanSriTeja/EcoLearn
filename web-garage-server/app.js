@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
@@ -87,6 +88,19 @@ app.get('/api/test', (req, res) => {
   res.json({ message: 'Server is running' });
 });
 
+// Readiness / health check endpoint (checks MongoDB connection state)
+app.get('/api/health', (req, res) => {
+  const readyState = mongoose.connection.readyState;
+  const dbConnected = readyState === 1;
+  const statusCode = dbConnected ? 200 : 503;
+
+  return res.status(statusCode).json({
+    status: dbConnected ? 'ok' : 'degraded',
+    db: dbConnected ? 'connected' : 'disconnected',
+    uptimeSeconds: Math.floor(process.uptime()),
+  });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/schools', schoolRoutes);
 app.use('/api/profile', profileRoutes);
@@ -118,13 +132,22 @@ app.use('/api/garden-planner', gardenPlannerRoutes);
 app.use('/api/study', studyRoutes);
 app.use('/api/task-photos', taskPhotoRoutes);
 
-// Consistent JSON error handler
+// Consistent JSON error handler (hide internal details for 500s in production)
 app.use((err, req, res, next) => {
   if (res.headersSent) {
     return next(err);
   }
   const status = err.statusCode || err.status || 500;
-  return res.status(status).json({ error: err.message || 'Server Error' });
+  const isProd = process.env.NODE_ENV === 'production';
+
+  if (status >= 500) {
+    console.error(`[HTTP ${status}] ${req.method} ${req.originalUrl}:`, isProd ? err.message : err);
+  }
+
+  const clientMessage =
+    status >= 500 && isProd ? 'Internal server error' : err.message || 'Server Error';
+
+  return res.status(status).json({ error: clientMessage });
 });
 
 module.exports = app;

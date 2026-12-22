@@ -1,0 +1,25 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and build outputs
+node_modules
+dist
+build
+coverage
+
+# Git and editor files
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+
+# Dev, tests, docs, and one-off scripts
+tests
+jest.config.js
+*.log
+*.md
+Dockerfile
+.dockerignore
+docker-compose.yml

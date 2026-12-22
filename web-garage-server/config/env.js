@@ -1,7 +1,6 @@
 const REQUIRED_ENV_VARS = [
   'JWT_SECRET',
   'MONGO_URI',
-  'GEMINI_API_KEY',
   'CLIENT_ORIGIN',
 ];
 
