@@ -63,7 +63,7 @@ Fill in real values for:
 - `GEMINI_API_KEY=...`
 - `CLIENT_ORIGIN=https://ecolearn.me` *(comma-separated if adding `https://www.ecolearn.me`)*
 - `RAG_SERVICE_URL=http://ecolearn-rag:8000` *(or `https://rag.ecolearn.me`)*
-- `RAG_API_KEY=...` *(must match the `RAG_API_KEY` set in `ecolearn-rag`)*
+- *(Optional)* `RAG_API_KEY=...` *(only needed if you also set `RAG_API_KEY` in `ecolearn-rag`)*
 
 Lock permissions:
 

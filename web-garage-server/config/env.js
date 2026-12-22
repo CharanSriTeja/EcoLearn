@@ -6,7 +6,6 @@ const REQUIRED_ENV_VARS = [
 
 const RAG_ENV_VARS = [
   'RAG_SERVICE_URL',
-  'RAG_API_KEY',
 ];
 
 /**
